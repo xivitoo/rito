@@ -694,7 +694,11 @@ export class CanvasBracket {
         : this.isDark
           ? '#e2e8f0'
           : '#1e293b';
-    const scoreStr = series.status === 'upcoming' ? '–' : String(score);
+    const scoreStr =
+      series.status === 'upcoming' ||
+      (series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0)
+        ? '–'
+        : String(score);
     ctx.fillText(scoreStr, x + w - 13, by + badgeSize / 2 + 0.5);
   }
 

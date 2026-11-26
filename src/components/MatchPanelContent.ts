@@ -118,7 +118,9 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
   const teamScoreBlock =
     series.status === 'upcoming'
       ? `<span class="font-mono-tabular text-lg font-bold text-slate-500 dark:text-slate-400">vs</span>`
-      : `<span class="font-mono-tabular text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">${series.scoreA} <span class="text-slate-400 dark:text-slate-500">-</span> ${series.scoreB}</span>`;
+      : series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0
+        ? `<span class="font-mono-tabular text-sm font-semibold text-slate-500 dark:text-slate-400">Finalizado</span>`
+        : `<span class="font-mono-tabular text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">${series.scoreA} <span class="text-slate-400 dark:text-slate-500">-</span> ${series.scoreB}</span>`;
 
   const renderPlayersTable = (map: MapBreakdown, side: 'A' | 'B') => {
     const team = side === 'A' ? series.teamA : series.teamB;
@@ -390,7 +392,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
               </div>`
             : `
               <div class="space-y-4">
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                   ${maps
                     .map(
                       (m, idx) => `

@@ -218,7 +218,7 @@ class RitoApp {
           <div id="canvas-stage" class="absolute inset-0"></div>
 
           <!-- FLOATING TOP BAR OVER MAIN STAGE (Zero narrow max-width limit on desktop) -->
-          <div class="pointer-events-none absolute top-0 left-0 right-0 z-20 px-3 sm:px-5 pt-safe-overlay space-y-2">
+          <div id="stage-top-bar" class="pointer-events-none absolute top-0 left-0 right-0 z-20 px-3 sm:px-5 pt-safe-overlay space-y-2">
             <div class="flex items-start justify-between gap-2 sm:gap-4">
               <!-- Left Controls -->
               <div class="pointer-events-auto flex flex-wrap items-center gap-2">
@@ -303,11 +303,22 @@ class RitoApp {
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div id="game-switcher-compact" class="pointer-events-auto xl:hidden inline-flex items-center p-1 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md shadow-sm"></div>
 
-              <div id="stage-status-line" class="pointer-events-auto text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-[#242c3c]/85 backdrop-blur-sm px-2.5 py-1 rounded-lg border border-slate-200/60 dark:border-[#343e52]/80"></div>
+              <div class="pointer-events-auto inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/85 dark:bg-[#242c3c]/88 backdrop-blur-md px-2.5 py-1 rounded-xl border border-slate-200/70 dark:border-[#343e52] shadow-sm">
+                <span id="stage-status-line"></span>
+                <button
+                  type="button"
+                  id="btn-refresh-data"
+                  title="Actualizar datos"
+                  aria-label="Actualizar datos"
+                  class="p-0.5 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 active:scale-[0.95] transition"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg>
+                </button>
+              </div>
             </div>
 
             <!-- Tournament selector strip inside Bracket mode -->
-            <div id="bracket-tournament-strip" class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+            <div id="bracket-tournament-strip" class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
           </div>
 
           <!-- Canvas Zoom Controls (+ / -) -->
@@ -329,8 +340,8 @@ class RitoApp {
           <!-- MOBILE DRAGGABLE BOTTOM SHEET (< lg) -->
           <section
             id="mobile-bottom-sheet"
-            class="lg:hidden fixed left-0 right-0 bottom-[64px] z-30 flex flex-col rounded-t-3xl border-t border-slate-200/90 dark:border-[#343e52] bg-white/96 dark:bg-[#242c3c]/97 backdrop-blur-md shadow-2xl sheet-transition"
-            style="top: 108px;"
+            class="lg:hidden fixed left-0 right-0 bottom-[64px] z-30 flex flex-col rounded-t-[24px] border-t border-slate-200/90 dark:border-[#343e52] bg-white/98 dark:bg-[#242c3c]/98 backdrop-blur-xl shadow-[0_-12px_36px_rgba(15,23,42,0.14)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.4)] sheet-transition"
+            style="top: 142px;"
             aria-label="Panel de partidos"
           >
             <!-- Drag Handle & Snap Indicator Button -->
@@ -468,6 +479,22 @@ class RitoApp {
             : 'full';
       this.applySheetSnap(next);
     });
+
+    this.root.querySelector('#btn-refresh-data')?.addEventListener('click', async () => {
+      const icon = this.root.querySelector('#btn-refresh-data svg');
+      icon?.classList.add('rito-spinner');
+      const res = await loadSchedule(true);
+      this.state.schedule = res.schedule;
+      this.state.freshness = res.status;
+      this.state.errorBanner = res.errorMessage || null;
+      icon?.classList.remove('rito-spinner');
+      this.syncAll();
+    });
+
+    window.addEventListener('resize', () => {
+      this.updateMobileSheetTop();
+      this.applySheetSnap(this.state.sheetSnap);
+    });
   }
 
   private setupMobileSheetGestures(): void {
@@ -518,13 +545,23 @@ class RitoApp {
     return Math.max(120, h - 84);
   }
 
+  private updateMobileSheetTop(): void {
+    const sheet = this.mobileSheetEl;
+    const topBar = this.root.querySelector<HTMLElement>('#stage-top-bar');
+    if (!sheet || !topBar || window.innerWidth >= 1024) return;
+    const rect = topBar.getBoundingClientRect();
+    const minTop = Math.max(112, Math.min(Math.round(rect.bottom + 8), Math.round(window.innerHeight * 0.34)));
+    sheet.style.top = `${minTop}px`;
+  }
+
   private applySheetSnap(snap: SheetSnap): void {
+    this.updateMobileSheetTop();
     this.state.sheetSnap = snap;
     const sheet = this.mobileSheetEl;
     const btn = this.root.querySelector<HTMLButtonElement>('#btn-sheet-snap');
     if (!sheet) return;
 
-    const sheetH = sheet.getBoundingClientRect().height || Math.max(320, window.innerHeight - 172);
+    const sheetH = sheet.getBoundingClientRect().height || Math.max(320, window.innerHeight - 200);
     let translate = 0;
     if (snap === 'mid') {
       translate = Math.round(sheetH * 0.48);
@@ -830,6 +867,8 @@ class RitoApp {
         });
       }
     }
+
+    requestAnimationFrame(() => this.updateMobileSheetTop());
   }
 
   private renderStatusBanners(): void {
@@ -1145,14 +1184,14 @@ class RitoApp {
           }
         </div>
 
-        <div class="space-y-2.5" data-role="series-list">
+        <div class="space-y-3" data-role="series-list">
           ${
             filtered.length === 0
-              ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-6 text-center space-y-2">
+              ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#2a3346]/60 p-6 text-center space-y-2">
                   <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Sin partidos con este filtro</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Prueba cambiando el estado, el buscador o la liga activa.</p>
                 </div>`
-              : filtered.map((s) => this.renderSeriesCardHtml(s, isDark)).join('')
+              : this.renderGroupedSeriesHtml(filtered, isDark)
           }
         </div>
       </div>
@@ -1185,6 +1224,34 @@ class RitoApp {
     this.wireSeriesCards(container, filtered);
   }
 
+  private renderGroupedSeriesHtml(list: SeriesSummary[], isDark: boolean): string {
+    if (this.state.statusFilter !== 'all') {
+      return `<div class="space-y-2.5">${list.map((s) => this.renderSeriesCardHtml(s, isDark)).join('')}</div>`;
+    }
+
+    const live = list.filter((s) => s.status === 'live');
+    const upcoming = list.filter((s) => s.status === 'upcoming');
+    const finished = list.filter((s) => s.status === 'finished');
+
+    const sections: Array<{title: string; items: SeriesSummary[]}> = [];
+    if (live.length) sections.push({title: 'En vivo ahora', items: live});
+    if (upcoming.length) sections.push({title: 'Próximos partidos', items: upcoming});
+    if (finished.length) sections.push({title: 'Resultados recientes', items: finished});
+
+    return sections
+      .map(
+        (sec) => `
+        <section class="space-y-2">
+          <h3 class="px-1 text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">${sec.title} · ${sec.items.length}</h3>
+          <div class="space-y-2.5">
+            ${sec.items.map((s) => this.renderSeriesCardHtml(s, isDark)).join('')}
+          </div>
+        </section>
+      `
+      )
+      .join('');
+  }
+
   private renderSeriesCardHtml(s: SeriesSummary, isDark: boolean): string {
     const colors = getGameBadgeColors(s.game, isDark);
     const isSelected = this.state.selectedSeries?.id === s.id;
@@ -1214,16 +1281,23 @@ class RitoApp {
     const teamAFollowed = followedTeamIds.has(s.teamA.id);
     const teamBFollowed = followedTeamIds.has(s.teamB.id);
 
+    const scoreDisplay =
+      s.status === 'upcoming'
+        ? '– : –'
+        : s.status === 'finished' && s.scoreA === 0 && s.scoreB === 0
+          ? 'Final'
+          : `${s.scoreA} - ${s.scoreB}`;
+
     return `
-      <article class="rounded-2xl border transition ${
+      <article class="rounded-2xl border transition-all duration-150 ${
         isSelected
-          ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50/50 dark:bg-[#2a3346]'
-          : 'border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#1e2432]/65 hover:bg-slate-50 dark:hover:bg-[#2a3346]/70'
+          ? 'border-sky-600/60 dark:border-[#93c5fd]/65 bg-sky-50/75 dark:bg-[#2a3346] shadow-sm'
+          : 'border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#2a3346]/55 hover:bg-slate-50 dark:hover:bg-[#2a3346] hover:border-slate-300/90 dark:hover:border-[#43506a]'
       }">
-        <button type="button" data-series-card="${escapeHtml(s.id)}" class="w-full p-3.5 text-left space-y-2.5 focus-visible:outline-2 focus-visible:outline-sky-500 rounded-2xl active:scale-[0.99] transition">
+        <button type="button" data-series-card="${escapeHtml(s.id)}" class="w-full p-3.5 text-left space-y-2.5 focus-visible:outline-2 focus-visible:outline-sky-500 rounded-2xl active:scale-[0.985] transition-transform duration-150">
           <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span class="truncate font-medium">
-              <span style="color:${colors.text};">${s.game === 'lol' ? 'LoL' : 'VAL'}</span> · ${escapeHtml(
+              <span class="font-semibold" style="color:${colors.text};">${s.game === 'lol' ? 'LoL' : 'VAL'}</span> · ${escapeHtml(
       s.leagueName
     )} · ${escapeHtml(s.roundLabel)}
             </span>
@@ -1236,8 +1310,10 @@ class RitoApp {
                 ${renderTeamMonogram(s.teamA.id, s.teamA.shortName, isDark, 'h-8 w-8')}
                 <span class="text-sm ${
                   s.winnerId === s.teamA.id
-                    ? 'font-bold text-slate-900 dark:text-slate-100'
-                    : 'font-semibold text-slate-800 dark:text-slate-200'
+                    ? 'font-bold text-slate-900 dark:text-slate-50'
+                    : s.status === 'finished' && s.winnerId
+                      ? 'font-medium text-slate-500 dark:text-slate-400'
+                      : 'font-semibold text-slate-800 dark:text-slate-100'
                 } truncate">${escapeHtml(s.teamA.name)}</span>
                 ${teamAFollowed ? `<span class="text-[11px]" title="Equipo seguido">⭐</span>` : ''}
               </div>
@@ -1245,8 +1321,10 @@ class RitoApp {
                 ${renderTeamMonogram(s.teamB.id, s.teamB.shortName, isDark, 'h-8 w-8')}
                 <span class="text-sm ${
                   s.winnerId === s.teamB.id
-                    ? 'font-bold text-slate-900 dark:text-slate-100'
-                    : 'font-semibold text-slate-800 dark:text-slate-200'
+                    ? 'font-bold text-slate-900 dark:text-slate-50'
+                    : s.status === 'finished' && s.winnerId
+                      ? 'font-medium text-slate-500 dark:text-slate-400'
+                      : 'font-semibold text-slate-800 dark:text-slate-100'
                 } truncate">${escapeHtml(s.teamB.name)}</span>
                 ${teamBFollowed ? `<span class="text-[11px]" title="Equipo seguido">⭐</span>` : ''}
               </div>
@@ -1254,13 +1332,13 @@ class RitoApp {
 
             <div class="text-right shrink-0 space-y-1">
               <div class="font-mono-tabular text-base font-bold text-slate-900 dark:text-slate-100">
-                ${s.status === 'upcoming' ? '– : –' : `${s.scoreA} - ${s.scoreB}`}
+                ${scoreDisplay}
               </div>
               <div class="font-mono-tabular text-[11px] font-semibold ${statusColor}">${escapeHtml(statusText)}</div>
             </div>
           </div>
 
-          <div class="pt-1.5 border-t border-slate-200/60 dark:border-[#343e52]/60 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div class="pt-1.5 border-t border-slate-200/60 dark:border-[#343e52]/70 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <span>${escapeHtml(s.city)}</span>
             <span class="font-mono-tabular">${escapeHtml(formatLocalMatchTime(s.startTime))}</span>
           </div>
@@ -1279,15 +1357,24 @@ class RitoApp {
     });
 
     const featured = [...matchingGame]
-      .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
-      .slice(0, 6);
+      .sort((a, b) => {
+        if (a.status === 'live' && b.status !== 'live') return -1;
+        if (b.status === 'live' && a.status !== 'live') return 1;
+        const timeDiff = new Date(b.startTime).getTime() - new Date(a.startTime).getTime();
+        if (Math.abs(timeDiff) > 3600 * 1000) return timeDiff;
+        return (a.featuredRank ?? 99) - (b.featuredRank ?? 99);
+      })
+      .slice(0, 10);
 
-    const mvps = matchingGame.filter((s) => Boolean(s.mvp)).slice(0, 8);
+    const mvps = matchingGame
+      .filter((s) => Boolean(s.mvp))
+      .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime())
+      .slice(0, 8);
 
     container.innerHTML = `
       <div class="p-4 space-y-5">
         <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Series destacadas recientes</h2>
+          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Resultados y series recientes</h2>
           <div class="space-y-2.5">
             ${
               featured.length === 0

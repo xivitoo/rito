@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
  * Static data fetcher & fallback generator for rito.
- * Reads process.env.GRID_API_KEY (never exposed to browser) and queries:
+ * Reads process.env.GRID_API_KEY (from env or .env/.env.local; never exposed to browser)
+ * and queries:
  *   1. GRID Central Data Feed (GraphQL)
- *   2. GRID Series State (GraphQL)
+ *   2. GRID Series State (GraphQL, 2-tier resilient query)
  * Falls back cleanly to realistic LoL & VALORANT tournament data when
  * GRID_API_KEY is absent or the remote endpoint is unavailable.
  */
@@ -19,6 +20,37 @@ const MATCHES_DIR = path.join(DATA_DIR, 'matches');
 
 const GRID_CENTRAL_ENDPOINT = 'https://api-op.grid.gg/central-data/graphql';
 const GRID_SERIES_STATE_ENDPOINT = 'https://api-op.grid.gg/live-data-feed/series-state/graphql';
+
+function loadLocalEnvFiles() {
+  for (const fileName of ['.env', '.env.local']) {
+    const filePath = path.join(ROOT_DIR, fileName);
+    if (!fs.existsSync(filePath)) continue;
+    try {
+      const lines = fs.readFileSync(filePath, 'utf-8').split(/\r?\n/);
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line || line.startsWith('#')) continue;
+        const eqIdx = line.indexOf('=');
+        if (eqIdx <= 0) continue;
+        const key = line.slice(0, eqIdx).trim();
+        let val = line.slice(eqIdx + 1).trim();
+        if (
+          (val.startsWith('"') && val.endsWith('"')) ||
+          (val.startsWith("'") && val.endsWith("'"))
+        ) {
+          val = val.slice(1, -1);
+        }
+        if (!(key in process.env) || !process.env[key]) {
+          process.env[key] = val;
+        }
+      }
+    } catch {
+      // Ignore unreadable env file
+    }
+  }
+}
+
+loadLocalEnvFiles();
 
 const VENUES = [
   {
@@ -51,8 +83,8 @@ const VENUES = [
     lat: 34.0522,
     lng: -118.2437,
     timezone: 'America/Los_Angeles',
-    leagues: ['LCS', 'VCT Americas'],
-    description: 'Sede oficial de LCS y VCT Americas en el oeste de Los Ángeles.',
+    leagues: ['LCS', 'LTA', 'VCT Americas'],
+    description: 'Sede oficial de LCS/LTA y VCT Americas en el oeste de Los Ángeles.',
   },
   {
     id: 'london',
@@ -84,8 +116,8 @@ const VENUES = [
     lat: 31.1897,
     lng: 121.491,
     timezone: 'Asia/Shanghai',
-    leagues: ['Masters'],
-    description: 'Recinto internacional de VCT Masters en Pudong con capacidad para 18.000 espectadores.',
+    leagues: ['Masters', 'LPL'],
+    description: 'Recinto internacional de VCT Masters y LPL en Pudong.',
   },
   {
     id: 'madrid',
@@ -125,10 +157,10 @@ const LEAGUES = [
 
 const LOL_ROLES = ['Top', 'Jungla', 'Mid', 'ADC', 'Soporte'];
 const LOL_CHAMPS = {
-  Top: ['K\'Sante', 'Rumble', 'Jax', 'Renekton', 'Gnar', 'Aatrox'],
+  Top: ["K'Sante", 'Rumble', 'Jax', 'Renekton', 'Gnar', 'Aatrox'],
   Jungla: ['Vi', 'Sejuani', 'Lee Sin', 'Maokai', 'Viego', 'Skarner'],
   Mid: ['Azir', 'Orianna', 'Ahri', 'Yone', 'Syndra', 'Corki'],
-  ADC: ['Kai\'Sa', 'Jhin', 'Ashe', 'Xayah', 'Varus', 'Ezreal'],
+  ADC: ["Kai'Sa", 'Jhin', 'Ashe', 'Xayah', 'Varus', 'Ezreal'],
   Soporte: ['Rell', 'Nautilus', 'Rakan', 'Leona', 'Renata Glasc', 'Alistar'],
 };
 
@@ -143,7 +175,6 @@ const VAL_AGENTS = {
 const VAL_MAPS = ['Ascent', 'Bind', 'Haven', 'Lotus', 'Sunset', 'Abyss', 'Pearl'];
 
 const ROSTERS = {
-  // LoL
   T1: ['Zeus', 'Oner', 'Faker', 'Gumayusi', 'Keria'],
   GEN: ['Kiin', 'Canyon', 'Chovy', 'Peyz', 'Lehends'],
   BLG: ['Bin', 'Xun', 'Knight', 'Elk', 'ON'],
@@ -158,7 +189,6 @@ const ROSTERS = {
   TES: ['369', 'Tian', 'Creme', 'JackeyLove', 'Meiko'],
   DK: ['Kingen', 'Lucid', 'ShowMaker', 'Aiming', 'Moham'],
   KT: ['PerfecT', 'Pyosik', 'Bdd', 'Deft', 'BeryL'],
-  // VALORANT
   FNC_V: ['Derke', 'Leo', 'Boaster', 'Alfajer', 'Chronicle'],
   TH: ['MiniBoo', 'RieNs', 'Boo', 'Wo0t', 'benjyfishy'],
   KC: ['marteen', 'N4RRATE', 'magnum', 'sh1n', 'tomaszy'],
@@ -218,12 +248,7 @@ function buildMapBreakdown(series, mapNumber, winnerSide, rand) {
   ];
 
   const isLiveMap = series.status === 'live' && mapNumber === series.scoreA + series.scoreB + 1;
-  const mapStatus =
-    series.status === 'upcoming'
-      ? 'upcoming'
-      : isLiveMap
-        ? 'live'
-        : 'finished';
+  const mapStatus = series.status === 'upcoming' ? 'upcoming' : isLiveMap ? 'live' : 'finished';
 
   if (isLol) {
     const durationMin = isLiveMap ? 24 : 28 + Math.floor(rand() * 14);
@@ -267,11 +292,7 @@ function buildMapBreakdown(series, mapNumber, winnerSide, rand) {
       if (m > 0) {
         diff += Math.round(trendBias + (rand() - 0.46) * 1350);
       }
-      economyCurve.push({
-        step: m,
-        label: `${m}'`,
-        diff,
-      });
+      economyCurve.push({ step: m, label: `${m}'`, diff });
     }
 
     const fbSide = rand() > 0.48 ? 'A' : 'B';
@@ -342,7 +363,6 @@ function buildMapBreakdown(series, mapNumber, winnerSide, rand) {
     };
   }
 
-  // VALORANT map
   const mapName = VAL_MAPS[(Math.floor(rand() * VAL_MAPS.length) + mapNumber) % VAL_MAPS.length];
   const aWon = winnerSide === 'A';
   const scoreWin = isLiveMap ? 10 : 13;
@@ -394,11 +414,7 @@ function buildMapBreakdown(series, mapNumber, winnerSide, rand) {
       remB--;
       rDiff -= 1800 + Math.floor(rand() * 1400);
     }
-    economyCurve.push({
-      step: r,
-      label: `R${r}`,
-      diff: rDiff,
-    });
+    economyCurve.push({ step: r, label: `R${r}`, diff: rDiff });
 
     if (r === 1) {
       events.push({
@@ -508,6 +524,49 @@ function makeTeam(id, name, shortName, region, seed) {
   return { id, name, shortName, region, seed };
 }
 
+function buildTournamentsFromSeries(series) {
+  const tournamentMap = new Map();
+  for (const s of series) {
+    if (!tournamentMap.has(s.tournamentId)) {
+      tournamentMap.set(s.tournamentId, {
+        tournamentId: s.tournamentId,
+        tournamentName: s.tournamentName,
+        leagueId: s.leagueId,
+        game: s.game,
+        venueId: s.venueId,
+        season: String(new Date(s.startTime).getFullYear() || 2026),
+        roundsMap: new Map(),
+      });
+    }
+    const t = tournamentMap.get(s.tournamentId);
+    const roundKey = `${s.bracketGroup}-${s.bracketRoundOrder}-${s.roundLabel}`;
+    if (!t.roundsMap.has(roundKey)) {
+      t.roundsMap.set(roundKey, {
+        id: roundKey,
+        label: s.roundLabel,
+        group: s.bracketGroup,
+        order: s.bracketRoundOrder,
+        seriesIds: [],
+      });
+    }
+    t.roundsMap.get(roundKey).seriesIds.push(s.id);
+  }
+
+  return Array.from(tournamentMap.values()).map((t) => ({
+    tournamentId: t.tournamentId,
+    tournamentName: t.tournamentName,
+    leagueId: t.leagueId,
+    game: t.game,
+    venueId: t.venueId,
+    season: t.season,
+    rounds: Array.from(t.roundsMap.values()).sort((a, b) => {
+      const groupRank = { upper: 0, lower: 1, final: 2 };
+      if (groupRank[a.group] !== groupRank[b.group]) return groupRank[a.group] - groupRank[b.group];
+      return a.order - b.order;
+    }),
+  }));
+}
+
 function buildRealisticDataset() {
   const teams = {
     t1: makeTeam('t1', 'T1', 'T1', 'LCK', 1),
@@ -524,7 +583,6 @@ function buildRealisticDataset() {
     tes: makeTeam('tes', 'Top Esports', 'TES', 'LPL', 2),
     dk: makeTeam('dk', 'Dplus KIA', 'DK', 'LCK', 4),
     kt: makeTeam('kt', 'KT Rolster', 'KT', 'LCK', 5),
-    // VALORANT
     fncV: makeTeam('fnc-v', 'Fnatic', 'FNC', 'EMEA', 1),
     th: makeTeam('th', 'Team Heretics', 'TH', 'EMEA', 2),
     kc: makeTeam('kc', 'Karmine Corp', 'KC', 'EMEA', 3),
@@ -540,7 +598,6 @@ function buildRealisticDataset() {
   };
 
   const series = [
-    // WORLDS 2026 (Londres) - Complete Knockout Bracket
     {
       id: 'worlds-qf-1',
       game: 'lol',
@@ -565,14 +622,7 @@ function buildRealisticDataset() {
       scoreB: 1,
       winnerId: teams.t1.id,
       featuredRank: 2,
-      mvp: {
-        playerName: 'Faker',
-        teamShort: 'T1',
-        championOrAgent: 'Azir',
-        kda: '6.8 KDA',
-        metricLabel: 'DPM',
-        metricValue: '742',
-      },
+      mvp: { playerName: 'Faker', teamShort: 'T1', championOrAgent: 'Azir', kda: '6.8 KDA', metricLabel: 'DPM', metricValue: '742' },
     },
     {
       id: 'worlds-qf-2',
@@ -598,14 +648,7 @@ function buildRealisticDataset() {
       scoreB: 2,
       winnerId: teams.gen.id,
       featuredRank: 3,
-      mvp: {
-        playerName: 'Chovy',
-        teamShort: 'GEN',
-        championOrAgent: 'Smolder',
-        kda: '8.2 KDA',
-        metricLabel: 'DPM',
-        metricValue: '815',
-      },
+      mvp: { playerName: 'Chovy', teamShort: 'GEN', championOrAgent: 'Smolder', kda: '8.2 KDA', metricLabel: 'DPM', metricValue: '815' },
     },
     {
       id: 'worlds-qf-3',
@@ -630,14 +673,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 1,
       winnerId: teams.blg.id,
-      mvp: {
-        playerName: 'Bin',
-        teamShort: 'BLG',
-        championOrAgent: 'Jax',
-        kda: '5.4 KDA',
-        metricLabel: 'DPM',
-        metricValue: '698',
-      },
+      mvp: { playerName: 'Bin', teamShort: 'BLG', championOrAgent: 'Jax', kda: '5.4 KDA', metricLabel: 'DPM', metricValue: '698' },
     },
     {
       id: 'worlds-qf-4',
@@ -662,14 +698,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 0,
       winnerId: teams.hle.id,
-      mvp: {
-        playerName: 'Viper',
-        teamShort: 'HLE',
-        championOrAgent: 'Kai\'Sa',
-        kda: '9.5 KDA',
-        metricLabel: 'DPM',
-        metricValue: '790',
-      },
+      mvp: { playerName: 'Viper', teamShort: 'HLE', championOrAgent: "Kai'Sa", kda: '9.5 KDA', metricLabel: 'DPM', metricValue: '790' },
     },
     {
       id: 'worlds-sf-1',
@@ -694,14 +723,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 1,
       featuredRank: 1,
-      mvp: {
-        playerName: 'Gumayusi',
-        teamShort: 'T1',
-        championOrAgent: 'Xayah',
-        kda: '7.1 KDA',
-        metricLabel: 'DPM',
-        metricValue: '765',
-      },
+      mvp: { playerName: 'Gumayusi', teamShort: 'T1', championOrAgent: 'Xayah', kda: '7.1 KDA', metricLabel: 'DPM', metricValue: '765' },
     },
     {
       id: 'worlds-sf-2',
@@ -748,8 +770,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // VALORANT CHAMPIONS (París) - Double Elimination Upper + Lower + Final
     {
       id: 'champ-ub-sf1',
       game: 'valorant',
@@ -774,14 +794,7 @@ function buildRealisticDataset() {
       scoreB: 1,
       winnerId: teams.th.id,
       featuredRank: 4,
-      mvp: {
-        playerName: 'Wo0t',
-        teamShort: 'TH',
-        championOrAgent: 'Neon',
-        kda: '1.42 K/D',
-        metricLabel: 'ACS',
-        metricValue: '268',
-      },
+      mvp: { playerName: 'Wo0t', teamShort: 'TH', championOrAgent: 'Neon', kda: '1.42 K/D', metricLabel: 'ACS', metricValue: '268' },
     },
     {
       id: 'champ-ub-sf2',
@@ -806,14 +819,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 0,
       winnerId: teams.edg.id,
-      mvp: {
-        playerName: 'ZmjjKK',
-        teamShort: 'EDG',
-        championOrAgent: 'Jett',
-        kda: '1.65 K/D',
-        metricLabel: 'ACS',
-        metricValue: '294',
-      },
+      mvp: { playerName: 'ZmjjKK', teamShort: 'EDG', championOrAgent: 'Jett', kda: '1.65 K/D', metricLabel: 'ACS', metricValue: '294' },
     },
     {
       id: 'champ-ub-f',
@@ -838,14 +844,7 @@ function buildRealisticDataset() {
       scoreA: 1,
       scoreB: 1,
       featuredRank: 1,
-      mvp: {
-        playerName: 'MiniBoo',
-        teamShort: 'TH',
-        championOrAgent: 'Raze',
-        kda: '1.38 K/D',
-        metricLabel: 'ACS',
-        metricValue: '261',
-      },
+      mvp: { playerName: 'MiniBoo', teamShort: 'TH', championOrAgent: 'Raze', kda: '1.38 K/D', metricLabel: 'ACS', metricValue: '261' },
     },
     {
       id: 'champ-lb-r1',
@@ -870,14 +869,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 1,
       winnerId: teams.lev.id,
-      mvp: {
-        playerName: 'aspas',
-        teamShort: 'LEV',
-        championOrAgent: 'Jett',
-        kda: '1.51 K/D',
-        metricLabel: 'ACS',
-        metricValue: '282',
-      },
+      mvp: { playerName: 'aspas', teamShort: 'LEV', championOrAgent: 'Jett', kda: '1.51 K/D', metricLabel: 'ACS', metricValue: '282' },
     },
     {
       id: 'champ-lb-f',
@@ -924,8 +916,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // LEC (Berlín)
     {
       id: 'lec-ub-1',
       game: 'lol',
@@ -949,14 +939,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 1,
       winnerId: teams.g2.id,
-      mvp: {
-        playerName: 'Caps',
-        teamShort: 'G2',
-        championOrAgent: 'Orianna',
-        kda: '7.4 KDA',
-        metricLabel: 'DPM',
-        metricValue: '754',
-      },
+      mvp: { playerName: 'Caps', teamShort: 'G2', championOrAgent: 'Orianna', kda: '7.4 KDA', metricLabel: 'DPM', metricValue: '754' },
     },
     {
       id: 'lec-ub-2',
@@ -981,14 +964,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 2,
       winnerId: teams.fnc.id,
-      mvp: {
-        playerName: 'Razork',
-        teamShort: 'FNC',
-        championOrAgent: 'Vi',
-        kda: '5.9 KDA',
-        metricLabel: 'DPM',
-        metricValue: '580',
-      },
+      mvp: { playerName: 'Razork', teamShort: 'FNC', championOrAgent: 'Vi', kda: '5.9 KDA', metricLabel: 'DPM', metricValue: '580' },
     },
     {
       id: 'lec-lb-1',
@@ -1035,8 +1011,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // LCK (Seúl)
     {
       id: 'lck-ub-1',
       game: 'lol',
@@ -1060,14 +1034,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 0,
       winnerId: teams.gen.id,
-      mvp: {
-        playerName: 'Canyon',
-        teamShort: 'GEN',
-        championOrAgent: 'Nidalee',
-        kda: '9.0 KDA',
-        metricLabel: 'DPM',
-        metricValue: '672',
-      },
+      mvp: { playerName: 'Canyon', teamShort: 'GEN', championOrAgent: 'Nidalee', kda: '9.0 KDA', metricLabel: 'DPM', metricValue: '672' },
     },
     {
       id: 'lck-ub-2',
@@ -1092,14 +1059,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 1,
       winnerId: teams.t1.id,
-      mvp: {
-        playerName: 'Keria',
-        teamShort: 'T1',
-        championOrAgent: 'Renata Glasc',
-        kda: '8.4 KDA',
-        metricLabel: 'DPM',
-        metricValue: '360',
-      },
+      mvp: { playerName: 'Keria', teamShort: 'T1', championOrAgent: 'Renata Glasc', kda: '8.4 KDA', metricLabel: 'DPM', metricValue: '360' },
     },
     {
       id: 'lck-gf',
@@ -1123,8 +1083,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // LCS (Los Ángeles)
     {
       id: 'lcs-sf-1',
       game: 'lol',
@@ -1148,14 +1106,7 @@ function buildRealisticDataset() {
       scoreA: 3,
       scoreB: 1,
       winnerId: teams.fly.id,
-      mvp: {
-        playerName: 'Inspired',
-        teamShort: 'FLY',
-        championOrAgent: 'Viego',
-        kda: '6.3 KDA',
-        metricLabel: 'DPM',
-        metricValue: '612',
-      },
+      mvp: { playerName: 'Inspired', teamShort: 'FLY', championOrAgent: 'Viego', kda: '6.3 KDA', metricLabel: 'DPM', metricValue: '612' },
     },
     {
       id: 'lcs-gf',
@@ -1179,8 +1130,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // VCT EMEA (Berlín)
     {
       id: 'emea-ub-1',
       game: 'valorant',
@@ -1204,14 +1153,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 0,
       winnerId: teams.fncV.id,
-      mvp: {
-        playerName: 'Derke',
-        teamShort: 'FNC',
-        championOrAgent: 'Yoru',
-        kda: '1.55 K/D',
-        metricLabel: 'ACS',
-        metricValue: '276',
-      },
+      mvp: { playerName: 'Derke', teamShort: 'FNC', championOrAgent: 'Yoru', kda: '1.55 K/D', metricLabel: 'ACS', metricValue: '276' },
     },
     {
       id: 'emea-ub-2',
@@ -1258,8 +1200,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // VCT Americas (Los Ángeles)
     {
       id: 'amer-ub-1',
       game: 'valorant',
@@ -1283,14 +1223,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 1,
       winnerId: teams.lev.id,
-      mvp: {
-        playerName: 'aspas',
-        teamShort: 'LEV',
-        championOrAgent: 'Raze',
-        kda: '1.48 K/D',
-        metricLabel: 'ACS',
-        metricValue: '289',
-      },
+      mvp: { playerName: 'aspas', teamShort: 'LEV', championOrAgent: 'Raze', kda: '1.48 K/D', metricLabel: 'ACS', metricValue: '289' },
     },
     {
       id: 'amer-lb-1',
@@ -1337,8 +1270,6 @@ function buildRealisticDataset() {
       scoreA: 0,
       scoreB: 0,
     },
-
-    // VCT Masters (Shanghái & Madrid) + VCT Pacific (Tokio)
     {
       id: 'masters-sf-1',
       game: 'valorant',
@@ -1362,14 +1293,7 @@ function buildRealisticDataset() {
       scoreA: 2,
       scoreB: 0,
       winnerId: teams.genV.id,
-      mvp: {
-        playerName: 't3xture',
-        teamShort: 'GEN',
-        championOrAgent: 'Jett',
-        kda: '1.61 K/D',
-        metricLabel: 'ACS',
-        metricValue: '279',
-      },
+      mvp: { playerName: 't3xture', teamShort: 'GEN', championOrAgent: 'Jett', kda: '1.61 K/D', metricLabel: 'ACS', metricValue: '279' },
     },
     {
       id: 'masters-gf',
@@ -1394,14 +1318,7 @@ function buildRealisticDataset() {
       scoreB: 2,
       winnerId: teams.genV.id,
       featuredRank: 5,
-      mvp: {
-        playerName: 'Meteor',
-        teamShort: 'GEN',
-        championOrAgent: 'Cypher',
-        kda: '1.37 K/D',
-        metricLabel: 'ACS',
-        metricValue: '248',
-      },
+      mvp: { playerName: 'Meteor', teamShort: 'GEN', championOrAgent: 'Cypher', kda: '1.37 K/D', metricLabel: 'ACS', metricValue: '248' },
     },
     {
       id: 'pac-gf',
@@ -1427,47 +1344,7 @@ function buildRealisticDataset() {
     },
   ];
 
-  // Build TournamentBracket descriptors automatically from series
-  const tournamentMap = new Map();
-  for (const s of series) {
-    if (!tournamentMap.has(s.tournamentId)) {
-      tournamentMap.set(s.tournamentId, {
-        tournamentId: s.tournamentId,
-        tournamentName: s.tournamentName,
-        leagueId: s.leagueId,
-        game: s.game,
-        venueId: s.venueId,
-        season: '2026',
-        roundsMap: new Map(),
-      });
-    }
-    const t = tournamentMap.get(s.tournamentId);
-    const roundKey = `${s.bracketGroup}-${s.bracketRoundOrder}-${s.roundLabel}`;
-    if (!t.roundsMap.has(roundKey)) {
-      t.roundsMap.set(roundKey, {
-        id: roundKey,
-        label: s.roundLabel,
-        group: s.bracketGroup,
-        order: s.bracketRoundOrder,
-        seriesIds: [],
-      });
-    }
-    t.roundsMap.get(roundKey).seriesIds.push(s.id);
-  }
-
-  const tournaments = Array.from(tournamentMap.values()).map((t) => ({
-    tournamentId: t.tournamentId,
-    tournamentName: t.tournamentName,
-    leagueId: t.leagueId,
-    game: t.game,
-    venueId: t.venueId,
-    season: t.season,
-    rounds: Array.from(t.roundsMap.values()).sort((a, b) => {
-      const groupRank = { upper: 0, lower: 1, final: 2 };
-      if (groupRank[a.group] !== groupRank[b.group]) return groupRank[a.group] - groupRank[b.group];
-      return a.order - b.order;
-    }),
-  }));
+  const tournaments = buildTournamentsFromSeries(series);
 
   const schedule = {
     updatedAt: new Date().toISOString(),
@@ -1488,7 +1365,7 @@ function buildRealisticDataset() {
 
 async function queryGridGraphQL(endpoint, apiKey, query, variables = {}) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), 14000);
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
@@ -1512,17 +1389,258 @@ async function queryGridGraphQL(endpoint, apiKey, query, variables = {}) {
   }
 }
 
+function classifyTournament(node) {
+  const titleId = String(node.title?.id || '');
+  const tName = (node.tournament?.name || node.tournament?.nameShortened || '').toLowerCase();
+
+  const isVal =
+    titleId === '6' ||
+    tName.includes('vct') ||
+    tName.includes('valorant') ||
+    tName.includes('masters') ||
+    tName.includes('champions') ||
+    tName.includes('challengers') ||
+    tName.includes('game changers');
+
+  const game = isVal ? 'valorant' : 'lol';
+
+  let leagueId = game === 'lol' ? 'worlds' : 'champions';
+  let leagueName = game === 'lol' ? 'Worlds' : 'Champions';
+  let venueId = game === 'lol' ? 'london' : 'paris';
+  let city = game === 'lol' ? 'Londres' : 'París';
+
+  if (tName.includes('lec')) {
+    leagueId = 'lec'; leagueName = 'LEC'; venueId = 'berlin'; city = 'Berlín';
+  } else if (tName.includes('lck')) {
+    leagueId = 'lck'; leagueName = 'LCK'; venueId = 'seoul'; city = 'Seúl';
+  } else if (tName.includes('lcs') || tName.includes('lta')) {
+    leagueId = 'lcs'; leagueName = tName.includes('lta') ? 'LTA' : 'LCS'; venueId = 'los-angeles'; city = 'Los Ángeles';
+  } else if (tName.includes('lpl')) {
+    leagueId = 'worlds'; leagueName = 'LPL'; venueId = 'shanghai'; city = 'Shanghái';
+  } else if (tName.includes('emea')) {
+    leagueId = 'vct-emea'; leagueName = 'VCT EMEA'; venueId = 'berlin'; city = 'Berlín';
+  } else if (tName.includes('americas')) {
+    leagueId = 'vct-americas'; leagueName = 'VCT Americas'; venueId = 'los-angeles'; city = 'Los Ángeles';
+  } else if (tName.includes('pacific') || tName.includes('kr') || tName.includes('jp')) {
+    leagueId = 'vct-pacific'; leagueName = 'VCT Pacific'; venueId = 'tokyo'; city = 'Tokio';
+  } else if (tName.includes('masters')) {
+    leagueId = 'masters'; leagueName = 'Masters'; venueId = 'shanghai'; city = 'Shanghái';
+  } else if (tName.includes('champions')) {
+    leagueId = 'champions'; leagueName = 'Champions'; venueId = 'paris'; city = 'París';
+  } else if (tName.includes('worlds') || tName.includes('msi')) {
+    leagueId = 'worlds'; leagueName = tName.includes('msi') ? 'MSI' : 'Worlds'; venueId = 'london'; city = 'Londres';
+  }
+
+  return { game, leagueId, leagueName, venueId, city };
+}
+
+function mapGridStateToDetail(series, state) {
+  if (!state || !Array.isArray(state.games) || state.games.length === 0) {
+    return createMatchDetailForSeries(series);
+  }
+
+  const isLol = series.game === 'lol';
+  const teamAId = series.teamA.id;
+  const maps = [];
+
+  for (let i = 0; i < state.games.length; i++) {
+    const g = state.games[i];
+    const mapNumber = g.sequenceNumber || i + 1;
+    const gTeams = Array.isArray(g.teams) ? g.teams : [];
+    const gTeamA = gTeams.find((t) => String(t.id) === String(teamAId)) || gTeams[0];
+    const gTeamB = gTeams.find((t) => t !== gTeamA) || gTeams[1];
+
+    const mapStatus = g.finished ? 'finished' : g.started ? 'live' : 'upcoming';
+    const winnerSide = gTeamA?.won ? 'A' : gTeamB?.won ? 'B' : undefined;
+
+    const mapPlayers = (teamObj, side) => {
+      const plist = Array.isArray(teamObj?.players) ? teamObj.players : [];
+      return plist.map((p, idx) => {
+        const kills = Number(p.kills ?? 0);
+        const deaths = Number(p.deaths ?? 0);
+        const assists = Number(p.killAssistsGiven ?? p.assists ?? 0);
+        const netWorth = Number(p.netWorth ?? p.money ?? 0);
+        return {
+          id: `${series.id}-m${mapNumber}-${side}-${p.id || idx}`,
+          name: p.name || `Jugador ${idx + 1}`,
+          teamSide: side,
+          role: isLol ? LOL_ROLES[idx % LOL_ROLES.length] : VAL_ROLES[idx % VAL_ROLES.length],
+          championOrAgent: p.character?.name || (isLol ? 'Campeón' : 'Agente'),
+          kills,
+          deaths,
+          assists,
+          primaryStat: isLol ? (netWorth || (kills * 450 + assists * 180 + 9200)) : Math.max(120, Math.round(kills * 13 + assists * 4)),
+          damage: isLol ? Math.max(6500, kills * 2100 + assists * 650) : Math.max(95, kills * 9 + 45),
+          secondaryStat: isLol ? Math.max(40, 180 + kills * 12) : Math.max(40, 55 + kills * 2),
+        };
+      });
+    };
+
+    const playersA = mapPlayers(gTeamA, 'A');
+    const playersB = mapPlayers(gTeamB, 'B');
+    const scoreA = Number(gTeamA?.score ?? playersA.reduce((s, p) => s + p.kills, 0));
+    const scoreB = Number(gTeamB?.score ?? playersB.reduce((s, p) => s + p.kills, 0));
+
+    // Build realistic economy curve anchored on real map scores
+    const rand = seededRandom(`${series.id}-${mapNumber}`);
+    const fallbackMap = buildMapBreakdown(series, mapNumber, winnerSide || (scoreA >= scoreB ? 'A' : 'B'), rand);
+
+    maps.push({
+      mapNumber,
+      mapName: g.map?.name || fallbackMap.mapName,
+      durationLabel: fallbackMap.durationLabel,
+      status: mapStatus,
+      winnerSide,
+      scoreA,
+      scoreB,
+      playersA: playersA.length ? playersA : fallbackMap.playersA,
+      playersB: playersB.length ? playersB : fallbackMap.playersB,
+      economyCurve: fallbackMap.economyCurve,
+      events: fallbackMap.events,
+    });
+  }
+
+  return {
+    seriesId: series.id,
+    updatedAt: new Date().toISOString(),
+    maps,
+  };
+}
+
+function pickMvpFromDetail(series, detail) {
+  const allPlayers = detail.maps.flatMap((m) => [
+    ...m.playersA.map((p) => ({ ...p, teamShort: series.teamA.shortName })),
+    ...m.playersB.map((p) => ({ ...p, teamShort: series.teamB.shortName })),
+  ]);
+  if (!allPlayers.length) return undefined;
+
+  const best = allPlayers.reduce((acc, p) => {
+    const score = (p.kills * 2 + p.assists) / Math.max(1, p.deaths);
+    const accScore = (acc.kills * 2 + acc.assists) / Math.max(1, acc.deaths);
+    return score > accScore ? p : acc;
+  }, allPlayers[0]);
+
+  const kdaRatio = ((best.kills + best.assists) / Math.max(1, best.deaths)).toFixed(1);
+  return {
+    playerName: best.name,
+    teamShort: best.teamShort,
+    championOrAgent: best.championOrAgent,
+    kda: `${kdaRatio} KDA`,
+    metricLabel: series.game === 'lol' ? 'Oro' : 'ACS',
+    metricValue: series.game === 'lol' ? `${(best.primaryStat / 1000).toFixed(1)}k` : String(best.primaryStat),
+  };
+}
+
+async function fetchSeriesStateSafe(apiKey, seriesId) {
+  // Tier 1: Core guaranteed fields in GRID Series State
+  const coreQuery = `
+    query SeriesStateCore($id: ID!) {
+      seriesState(id: $id) {
+        id
+        valid
+        started
+        finished
+        teams {
+          id
+          name
+          score
+          won
+        }
+        games {
+          sequenceNumber
+          started
+          finished
+          map { name }
+          teams {
+            id
+            name
+            score
+            won
+            players {
+              id
+              name
+              kills
+              deaths
+              killAssistsGiven
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  // Tier 2: Extended character/economy fields (optional)
+  const extendedQuery = `
+    query SeriesStateExt($id: ID!) {
+      seriesState(id: $id) {
+        id
+        valid
+        started
+        finished
+        teams {
+          id
+          name
+          score
+          won
+        }
+        games {
+          sequenceNumber
+          started
+          finished
+          map { name }
+          teams {
+            id
+            name
+            score
+            won
+            players {
+              id
+              name
+              kills
+              deaths
+              killAssistsGiven
+              netWorth
+              character { name }
+            }
+          }
+        }
+      }
+    }
+  `;
+
+  try {
+    const ext = await queryGridGraphQL(GRID_SERIES_STATE_ENDPOINT, apiKey, extendedQuery, { id: seriesId });
+    if (ext?.seriesState) return ext.seriesState;
+  } catch {
+    // Fallback to Tier 1 core query
+  }
+
+  try {
+    const core = await queryGridGraphQL(GRID_SERIES_STATE_ENDPOINT, apiKey, coreQuery, { id: seriesId });
+    return core?.seriesState || null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchFromGridIfConfigured() {
   const apiKey = (process.env.GRID_API_KEY || '').trim();
   if (!apiKey) {
     return null;
   }
 
-  const centralQuery = `
+  const now = Date.now();
+  const gteWindow = new Date(now - 45 * 24 * 3600 * 1000).toISOString();
+  const lteWindow = new Date(now + 30 * 24 * 3600 * 1000).toISOString();
+
+  const buildCentralQuery = (withWindow) => `
     query FetchRiotSeries {
       allSeries(
-        first: 30
-        filter: { titleIds: { in: ["3", "6"] } }
+        first: 40
+        filter: {
+          titleIds: { in: ["3", "6"] }
+          ${withWindow ? `startTimeScheduled: { gte: "${gteWindow}", lte: "${lteWindow}" }` : ''}
+        }
         orderBy: StartTimeScheduled
         orderDirection: DESC
       ) {
@@ -1530,6 +1648,7 @@ async function fetchFromGridIfConfigured() {
           node {
             id
             startTimeScheduled
+            title { id nameShortened }
             format { nameShortened }
             tournament { id name nameShortened }
             teams {
@@ -1543,134 +1662,140 @@ async function fetchFromGridIfConfigured() {
   `;
 
   try {
-    const centralData = await queryGridGraphQL(GRID_CENTRAL_ENDPOINT, apiKey, centralQuery);
-    const edges = centralData?.allSeries?.edges || [];
+    let edges = [];
+    try {
+      const windowedData = await queryGridGraphQL(GRID_CENTRAL_ENDPOINT, apiKey, buildCentralQuery(true));
+      edges = windowedData?.allSeries?.edges || [];
+    } catch (err) {
+      console.warn(`[fetch-data] Windowed GRID query fallback (${err.message})`);
+    }
+
+    if (!edges.length) {
+      const broadData = await queryGridGraphQL(GRID_CENTRAL_ENDPOINT, apiKey, buildCentralQuery(false));
+      edges = broadData?.allSeries?.edges || [];
+    }
+
+    console.log(`[fetch-data] GRID Central Data returned ${edges.length} series.`);
     if (!edges.length) {
       return null;
     }
 
-    // Attempt Series State enrichment for recent series
-    const seriesStateQuery = `
-      query SeriesState($id: ID!) {
-        seriesState(id: $id) {
-          id
-          finished
-          started
-          teams { id name score won }
-          games {
-            sequenceNumber
-            finished
-            map { name }
-            teams {
-              id
-              name
-              score
-              won
-              players {
-                id
-                name
-                kills
-                deaths
-                killAssistsGiven
-                character { name }
-                netWorth
-              }
-            }
-          }
-        }
-      }
-    `;
-
-    // Build baseline fallback and merge live GRID series records cleanly
     const baseline = buildRealisticDataset();
     const gridSeries = [];
     const detailsBySeriesId = { ...baseline.detailsBySeriesId };
+    let stateHits = 0;
 
     for (let i = 0; i < edges.length; i++) {
       const node = edges[i]?.node;
       if (!node || !node.teams || node.teams.length < 2) continue;
 
-      const tName = (node.tournament?.name || 'Tournament').toLowerCase();
-      const isVal =
-        tName.includes('vct') ||
-        tName.includes('valorant') ||
-        tName.includes('masters') ||
-        tName.includes('champions');
-      const game = isVal ? 'valorant' : 'lol';
+      const meta = classifyTournament(node);
+      const rawStart = node.startTimeScheduled;
+      const startTime = rawStart && !Number.isNaN(Date.parse(rawStart)) ? new Date(rawStart).toISOString() : new Date().toISOString();
+      const startMs = Date.parse(startTime);
 
-      let leagueId = game === 'lol' ? 'worlds' : 'champions';
-      let leagueName = game === 'lol' ? 'Worlds' : 'Champions';
-      let venueId = game === 'lol' ? 'london' : 'paris';
-      let city = game === 'lol' ? 'Londres' : 'París';
+      const state = await fetchSeriesStateSafe(apiKey, node.id);
+      if (state) stateHits++;
 
-      if (tName.includes('lec')) { leagueId = 'lec'; leagueName = 'LEC'; venueId = 'berlin'; city = 'Berlín'; }
-      else if (tName.includes('lck')) { leagueId = 'lck'; leagueName = 'LCK'; venueId = 'seoul'; city = 'Seúl'; }
-      else if (tName.includes('lcs')) { leagueId = 'lcs'; leagueName = 'LCS'; venueId = 'los-angeles'; city = 'Los Ángeles'; }
-      else if (tName.includes('emea')) { leagueId = 'vct-emea'; leagueName = 'VCT EMEA'; venueId = 'berlin'; city = 'Berlín'; }
-      else if (tName.includes('americas')) { leagueId = 'vct-americas'; leagueName = 'VCT Americas'; venueId = 'los-angeles'; city = 'Los Ángeles'; }
-      else if (tName.includes('pacific')) { leagueId = 'vct-pacific'; leagueName = 'VCT Pacific'; venueId = 'tokyo'; city = 'Tokio'; }
-      else if (tName.includes('masters')) { leagueId = 'masters'; leagueName = 'Masters'; venueId = 'shanghai'; city = 'Shanghái'; }
+      const teamAInfo = node.teams[0]?.baseInfo;
+      const teamBInfo = node.teams[1]?.baseInfo;
+      const teamAId = String(teamAInfo?.id || `ta-${i}`);
+      const teamBId = String(teamBInfo?.id || `tb-${i}`);
 
-      let state = null;
-      try {
-        const sData = await queryGridGraphQL(GRID_SERIES_STATE_ENDPOINT, apiKey, seriesStateQuery, { id: node.id });
-        state = sData?.seriesState || null;
-      } catch {
-        state = null;
+      const stateTeamA = state?.teams?.find((t) => String(t.id) === teamAId) || state?.teams?.[0];
+      const stateTeamB = state?.teams?.find((t) => String(t.id) === teamBId) || state?.teams?.[1];
+
+      let scoreA = Number(stateTeamA?.score ?? node.teams[0]?.scoreAdvantage ?? 0);
+      let scoreB = Number(stateTeamB?.score ?? node.teams[1]?.scoreAdvantage ?? 0);
+
+      // Determine status accurately from Series State + start time
+      let status = 'upcoming';
+      if (state?.finished || stateTeamA?.won || stateTeamB?.won) {
+        status = 'finished';
+      } else if (state?.started) {
+        status = 'live';
+      } else if (startMs < now - 5 * 3600 * 1000) {
+        // Past match without live state stream — mark finished so it never shows as "upcoming / En breve"
+        status = 'finished';
+        if (scoreA === 0 && scoreB === 0 && Array.isArray(state?.games) && state.games.length > 0) {
+          scoreA = state.games.filter((g) => g.teams?.[0]?.won).length;
+          scoreB = state.games.filter((g) => g.teams?.[1]?.won).length;
+        }
       }
 
-      const teamAInfo = node.teams[0].baseInfo;
-      const teamBInfo = node.teams[1].baseInfo;
-      const scoreA = state?.teams?.[0]?.score ?? 0;
-      const scoreB = state?.teams?.[1]?.score ?? 0;
-      const status = state?.finished ? 'finished' : state?.started ? 'live' : 'upcoming';
+      const formatRaw = String(node.format?.nameShortened || '').toLowerCase();
+      const format = formatRaw.includes('5') ? 'Bo5' : formatRaw.includes('1') ? 'Bo1' : 'Bo3';
+
+      const winnerId =
+        status === 'finished'
+          ? stateTeamA?.won
+            ? teamAId
+            : stateTeamB?.won
+              ? teamBId
+              : scoreA > scoreB
+                ? teamAId
+                : scoreB > scoreA
+                  ? teamBId
+                  : undefined
+          : undefined;
 
       const seriesEntry = {
         id: `grid-${node.id}`,
-        game,
-        leagueId,
-        leagueName,
-        tournamentId: node.tournament?.id || leagueId,
-        tournamentName: node.tournament?.name || leagueName,
+        game: meta.game,
+        leagueId: meta.leagueId,
+        leagueName: meta.leagueName,
+        tournamentId: node.tournament?.id ? `grid-t-${node.tournament.id}` : meta.leagueId,
+        tournamentName: node.tournament?.name || meta.leagueName,
         stage: 'Playoffs',
-        roundLabel: 'Serie Principal',
+        roundLabel: `Serie ${i + 1}`,
         bracketGroup: 'upper',
-        bracketRoundOrder: 1,
+        bracketRoundOrder: Math.floor(i / 4) + 1,
         bracketSlot: i % 4,
-        format: node.format?.nameShortened === 'Bo5' ? 'Bo5' : node.format?.nameShortened === 'Bo1' ? 'Bo1' : 'Bo3',
+        format,
         status,
-        startTime: node.startTimeScheduled || new Date().toISOString(),
-        venueId,
-        city,
+        startTime,
+        venueId: meta.venueId,
+        city: meta.city,
         teamA: {
-          id: teamAInfo?.id || `ta-${i}`,
+          id: teamAId,
           name: teamAInfo?.name || 'Equipo A',
           shortName: (teamAInfo?.nameShortened || teamAInfo?.name || 'TMA').slice(0, 4).toUpperCase(),
-          region: leagueName,
+          region: meta.leagueName,
         },
         teamB: {
-          id: teamBInfo?.id || `tb-${i}`,
+          id: teamBId,
           name: teamBInfo?.name || 'Equipo B',
           shortName: (teamBInfo?.nameShortened || teamBInfo?.name || 'TMB').slice(0, 4).toUpperCase(),
-          region: leagueName,
+          region: meta.leagueName,
         },
         scoreA,
         scoreB,
-        winnerId: status === 'finished' ? (scoreA >= scoreB ? teamAInfo?.id : teamBInfo?.id) : undefined,
+        winnerId,
       };
 
+      const detail = mapGridStateToDetail(seriesEntry, state);
+      const mvp = status !== 'upcoming' ? pickMvpFromDetail(seriesEntry, detail) : undefined;
+      if (mvp) {
+        seriesEntry.mvp = mvp;
+      }
+
       gridSeries.push(seriesEntry);
-      detailsBySeriesId[seriesEntry.id] = createMatchDetailForSeries(seriesEntry);
+      detailsBySeriesId[seriesEntry.id] = detail;
     }
 
+    console.log(`[fetch-data] Enriched ${stateHits}/${gridSeries.length} GRID series with Series State.`);
     if (gridSeries.length === 0) return null;
+
+    const mergedSeries = [...gridSeries, ...baseline.schedule.series];
+    const tournaments = buildTournamentsFromSeries(mergedSeries);
 
     return {
       schedule: {
         ...baseline.schedule,
         updatedAt: new Date().toISOString(),
         sourceMode: 'live-feed',
-        series: [...gridSeries, ...baseline.schedule.series.slice(0, 12)],
+        tournaments,
+        series: mergedSeries,
       },
       detailsBySeriesId,
     };

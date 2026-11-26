@@ -237,26 +237,50 @@ export async function loadMatchDetail(series: SeriesSummary): Promise<{
 export function formatLocalMatchTime(isoDate: string): string {
   try {
     const date = new Date(isoDate);
-    return new Intl.DateTimeFormat('es-ES', {
-      day: '2-digit',
-      month: 'short',
+    if (Number.isNaN(date.getTime())) return 'Fecha por confirmar';
+
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startOfTarget = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    const dayDiff = Math.round((startOfTarget - startOfToday) / 86400000);
+
+    const timeStr = new Intl.DateTimeFormat('es-ES', {
       hour: '2-digit',
       minute: '2-digit',
     }).format(date);
+
+    if (dayDiff === 0) return `Hoy · ${timeStr}`;
+    if (dayDiff === 1) return `Mañana · ${timeStr}`;
+    if (dayDiff === -1) return `Ayer · ${timeStr}`;
+
+    const sameYear = date.getFullYear() === now.getFullYear();
+    const dateStr = new Intl.DateTimeFormat('es-ES', {
+      day: 'numeric',
+      month: 'short',
+      ...(sameYear ? {} : {year: 'numeric'}),
+    }).format(date);
+
+    return `${dateStr} · ${timeStr}`;
   } catch {
-    return isoDate;
+    return 'Fecha por confirmar';
   }
 }
 
 export function formatCountdown(isoDate: string): string {
   const target = new Date(isoDate).getTime();
+  if (Number.isNaN(target)) return 'Próximo';
   const diff = target - Date.now();
-  if (diff <= 0) return 'En breve';
+  if (diff <= 0) {
+    return Math.abs(diff) < 3 * 3600 * 1000 ? 'En breve' : 'Programado';
+  }
   const totalMinutes = Math.floor(diff / 60000);
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
   const mins = totalMinutes % 60;
+  if (days >= 7) {
+    return new Intl.DateTimeFormat('es-ES', {day: 'numeric', month: 'short'}).format(new Date(target));
+  }
   if (days > 0) return `En ${days}d ${hours}h`;
   if (hours > 0) return `En ${hours}h ${String(mins).padStart(2, '0')}m`;
-  return `En ${mins}m`;
+  return `En ${Math.max(1, mins)}m`;
 }

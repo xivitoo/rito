@@ -130,7 +130,20 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
   renderItems('');
   searchInput.addEventListener('input', () => renderItems(searchInput.value));
 
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && !opts.isInitialOnboarding && opts.onClose) {
+      cleanup();
+      opts.onClose();
+    }
+  };
+  window.addEventListener('keydown', onKeyDown);
+
+  if (window.innerWidth >= 1024) {
+    requestAnimationFrame(() => searchInput.focus());
+  }
+
   const cleanup = () => {
+    window.removeEventListener('keydown', onKeyDown);
     overlay.remove();
   };
 
