@@ -1,0 +1,640 @@
+{
+  "seriesId": "masters-sf-1",
+  "updatedAt": "2026-11-26T15:00:24.977Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Pearl",
+      "durationLabel": "34:46",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "masters-sf-1-m1-A-0",
+          "name": "t3xture",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 24,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": 244,
+          "damage": 156,
+          "secondaryStat": 70
+        },
+        {
+          "id": "masters-sf-1-m1-A-1",
+          "name": "Lakia",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Breach",
+          "kills": 17,
+          "deaths": 14,
+          "assists": 3,
+          "primaryStat": 242,
+          "damage": 155,
+          "secondaryStat": 53
+        },
+        {
+          "id": "masters-sf-1-m1-A-2",
+          "name": "Munchkin",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Omen",
+          "kills": 21,
+          "deaths": 15,
+          "assists": 10,
+          "primaryStat": 210,
+          "damage": 134,
+          "secondaryStat": 70
+        },
+        {
+          "id": "masters-sf-1-m1-A-3",
+          "name": "Meteor",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 20,
+          "deaths": 14,
+          "assists": 7,
+          "primaryStat": 243,
+          "damage": 156,
+          "secondaryStat": 71
+        },
+        {
+          "id": "masters-sf-1-m1-A-4",
+          "name": "Karon",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Iso",
+          "kills": 15,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": 247,
+          "damage": 158,
+          "secondaryStat": 58
+        }
+      ],
+      "playersB": [
+        {
+          "id": "masters-sf-1-m1-B-0",
+          "name": "icy",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Jett",
+          "kills": 19,
+          "deaths": 14,
+          "assists": 6,
+          "primaryStat": 207,
+          "damage": 132,
+          "secondaryStat": 62
+        },
+        {
+          "id": "masters-sf-1-m1-B-1",
+          "name": "trent",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Gekko",
+          "kills": 13,
+          "deaths": 16,
+          "assists": 7,
+          "primaryStat": 220,
+          "damage": 141,
+          "secondaryStat": 55
+        },
+        {
+          "id": "masters-sf-1-m1-B-2",
+          "name": "valyn",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Clove",
+          "kills": 13,
+          "deaths": 14,
+          "assists": 9,
+          "primaryStat": 204,
+          "damage": 131,
+          "secondaryStat": 59
+        },
+        {
+          "id": "masters-sf-1-m1-B-3",
+          "name": "leaf",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 16,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": 189,
+          "damage": 121,
+          "secondaryStat": 63
+        },
+        {
+          "id": "masters-sf-1-m1-B-4",
+          "name": "JonahP",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 14,
+          "deaths": 17,
+          "assists": 5,
+          "primaryStat": 211,
+          "damage": 135,
+          "secondaryStat": 64
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": -3088
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": -372
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": 2165
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": -897
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": 2107
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": -437
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": 2570
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": 5484
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": 7871
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": 4995
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": 2258
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": -176
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": 1999
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": -264
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 2036
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 4883
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 1807
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": -1105
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": -3173
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": -187
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": 2387
+        },
+        {
+          "step": 22,
+          "label": "R22",
+          "diff": 4603
+        },
+        {
+          "step": 23,
+          "label": "R23",
+          "diff": 1951
+        },
+        {
+          "step": 24,
+          "label": "R24",
+          "diff": 5098
+        }
+      ],
+      "events": [
+        {
+          "id": "masters-sf-1-m1-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "B",
+          "type": "round_win",
+          "title": "Ronda de pistolas · G2",
+          "detail": "Inicio sólido en Pearl asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "masters-sf-1-m1-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "A",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "GEN rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "masters-sf-1-m1-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "A",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "GEN domina el post-plant tras el descanso."
+        },
+        {
+          "id": "masters-sf-1-m1-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "B",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "masters-sf-1-m1-r24",
+          "timeLabel": "Ronda 24",
+          "step": 24,
+          "teamSide": "A",
+          "type": "ace",
+          "title": "Cierre de mapa · t3xture",
+          "detail": "GEN sella Pearl (13-11)."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Abyss",
+      "durationLabel": "43:53",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "masters-sf-1-m2-A-0",
+          "name": "t3xture",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 21,
+          "deaths": 15,
+          "assists": 6,
+          "primaryStat": 217,
+          "damage": 139,
+          "secondaryStat": 57
+        },
+        {
+          "id": "masters-sf-1-m2-A-1",
+          "name": "Lakia",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Skye",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 4,
+          "primaryStat": 212,
+          "damage": 136,
+          "secondaryStat": 73
+        },
+        {
+          "id": "masters-sf-1-m2-A-2",
+          "name": "Munchkin",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Brimstone",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 10,
+          "primaryStat": 245,
+          "damage": 157,
+          "secondaryStat": 70
+        },
+        {
+          "id": "masters-sf-1-m2-A-3",
+          "name": "Meteor",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 19,
+          "deaths": 13,
+          "assists": 6,
+          "primaryStat": 239,
+          "damage": 153,
+          "secondaryStat": 71
+        },
+        {
+          "id": "masters-sf-1-m2-A-4",
+          "name": "Karon",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Iso",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 3,
+          "primaryStat": 206,
+          "damage": 132,
+          "secondaryStat": 66
+        }
+      ],
+      "playersB": [
+        {
+          "id": "masters-sf-1-m2-B-0",
+          "name": "icy",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 16,
+          "deaths": 16,
+          "assists": 4,
+          "primaryStat": 194,
+          "damage": 124,
+          "secondaryStat": 63
+        },
+        {
+          "id": "masters-sf-1-m2-B-1",
+          "name": "trent",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Sova",
+          "kills": 12,
+          "deaths": 15,
+          "assists": 6,
+          "primaryStat": 190,
+          "damage": 122,
+          "secondaryStat": 64
+        },
+        {
+          "id": "masters-sf-1-m2-B-2",
+          "name": "valyn",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Brimstone",
+          "kills": 15,
+          "deaths": 14,
+          "assists": 7,
+          "primaryStat": 204,
+          "damage": 131,
+          "secondaryStat": 61
+        },
+        {
+          "id": "masters-sf-1-m2-B-3",
+          "name": "leaf",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Killjoy",
+          "kills": 16,
+          "deaths": 18,
+          "assists": 4,
+          "primaryStat": 170,
+          "damage": 109,
+          "secondaryStat": 58
+        },
+        {
+          "id": "masters-sf-1-m2-B-4",
+          "name": "JonahP",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Kayo",
+          "kills": 13,
+          "deaths": 19,
+          "assists": 5,
+          "primaryStat": 175,
+          "damage": 112,
+          "secondaryStat": 75
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": 2533
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": 354
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": 2966
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": 6042
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": 9197
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": 11424
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": 9256
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": 11864
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": 9474
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": 7039
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": 9696
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": 11998
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": 9179
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": 11397
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 8482
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 10997
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 7847
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": 9826
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": 7450
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": 5293
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": 2252
+        },
+        {
+          "step": 22,
+          "label": "R22",
+          "diff": 5217
+        },
+        {
+          "step": 23,
+          "label": "R23",
+          "diff": 8297
+        },
+        {
+          "step": 24,
+          "label": "R24",
+          "diff": 5133
+        }
+      ],
+      "events": [
+        {
+          "id": "masters-sf-1-m2-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "A",
+          "type": "round_win",
+          "title": "Ronda de pistolas · GEN",
+          "detail": "Inicio sólido en Abyss asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "masters-sf-1-m2-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "B",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "G2 rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "masters-sf-1-m2-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "B",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "G2 domina el post-plant tras el descanso."
+        },
+        {
+          "id": "masters-sf-1-m2-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "B",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "masters-sf-1-m2-r24",
+          "timeLabel": "Ronda 24",
+          "step": 24,
+          "teamSide": "B",
+          "type": "ace",
+          "title": "Cierre de mapa · icy",
+          "detail": "G2 sella Abyss (13-11)."
+        }
+      ]
+    }
+  ]
+}

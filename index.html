@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>rito — Calendario, Playoffs y Sedes de LoL y VALORANT</title>
+    <meta
+      name="description"
+      content="Sigue el calendario, cuadros de playoffs, sedes internacionales, marcadores en vivo y estadísticas detalladas de League of Legends y VALORANT con rito."
+    />
+
+    <!-- Canonical & Hreflang -->
+    <link rel="canonical" href="https://xivitoo.github.io/rito/" />
+    <link rel="alternate" hreflang="es" href="https://xivitoo.github.io/rito/" />
+    <link rel="alternate" hreflang="x-default" href="https://xivitoo.github.io/rito/" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="rito" />
+    <meta property="og:url" content="https://xivitoo.github.io/rito/" />
+    <meta property="og:title" content="rito — Calendario, Playoffs y Sedes de LoL y VALORANT" />
+    <meta
+      property="og:description"
+      content="Sigue el calendario, cuadros de playoffs, sedes internacionales, marcadores en vivo y estadísticas detalladas de League of Legends y VALORANT con rito."
+    />
+    <meta property="og:image" content="./og-cover.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="rito — Calendario, Playoffs y Sedes de LoL y VALORANT" />
+    <meta
+      name="twitter:description"
+      content="Calendario, cuadros de playoffs, mapa mundial de sedes y estadísticas por mapa de League of Legends y VALORANT."
+    />
+    <meta name="twitter:image" content="./og-cover.png" />
+
+    <!-- PWA & Icons -->
+    <meta name="theme-color" content="#1e2432" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="rito" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+    <!-- Typography: Plus Jakarta Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "rito",
+            "url": "https://xivitoo.github.io/rito/",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "All",
+            "inLanguage": "es",
+            "description": "Aplicación web progresiva para consultar calendarios, cuadros de playoffs, sedes internacionales y estadísticas de League of Legends y VALORANT.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "rito",
+            "url": "https://xivitoo.github.io/rito/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio",
+                "item": "https://xivitoo.github.io/rito/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Calendario y Playoffs",
+                "item": "https://xivitoo.github.io/rito/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Qué torneos incluye rito?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "rito reúne calendarios, cuadros de playoffs y estadísticas de League of Legends (Worlds, LEC, LCK, LCS) y VALORANT (Champions, Masters, VCT Americas, VCT EMEA y VCT Pacific)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo se muestran los horarios de los partidos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Todos los partidos se convierten automáticamente a la zona horaria local de tu dispositivo y muestran cuentas atrás en tiempo real."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo instalar rito en mi móvil y usarlo sin conexión?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí, rito es una aplicación web progresiva instalable en Android, iOS y escritorio con respaldo local automático."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flicker before hydration -->
+    <script>
+      (function () {
+        try {
+          var prefs = JSON.parse(localStorage.getItem('rito_prefs_v1') || '{}');
+          var theme = prefs.theme || 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#1e2432] dark:text-slate-100 antialiased overflow-hidden">
+    <div id="app" class="h-full w-full"></div>
+
+    <noscript>
+      <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: sans-serif;">
+        <h1>rito — Calendario, Playoffs y Sedes de League of Legends y VALORANT</h1>
+        <p>
+          Consulta horarios locales, cuadros completos de playoffs, sedes internacionales (Seúl, Berlín, Los Ángeles, Londres, París, Shanghái, Madrid y Tokio), resultados y desglose por mapa de Worlds, LEC, LCK, LCS, Champions, Masters y ligas VCT.
+        </p>
+        <p>Activa JavaScript en tu navegador para explorar el cuadro interactivo y el mapa mundial en directo.</p>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

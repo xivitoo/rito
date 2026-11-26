@@ -1,0 +1,1363 @@
+{
+  "seriesId": "worlds-qf-2",
+  "updatedAt": "2026-11-26T15:00:24.972Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "28:41",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 22,
+      "scoreB": 19,
+      "playersA": [
+        {
+          "id": "worlds-qf-2-m1-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 7,
+          "primaryStat": 13750,
+          "damage": 26800,
+          "secondaryStat": 239
+        },
+        {
+          "id": "worlds-qf-2-m1-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 12,
+          "primaryStat": 13980,
+          "damage": 25550,
+          "secondaryStat": 258
+        },
+        {
+          "id": "worlds-qf-2-m1-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 7,
+          "primaryStat": 13110,
+          "damage": 24300,
+          "secondaryStat": 265
+        },
+        {
+          "id": "worlds-qf-2-m1-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 8,
+          "primaryStat": 13220,
+          "damage": 24300,
+          "secondaryStat": 208
+        },
+        {
+          "id": "worlds-qf-2-m1-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 8650,
+          "damage": 11600,
+          "secondaryStat": 50
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-2-m1-B-0",
+          "name": "Bwipo",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 12040,
+          "damage": 20550,
+          "secondaryStat": 221
+        },
+        {
+          "id": "worlds-qf-2-m1-B-1",
+          "name": "Inspired",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 10,
+          "primaryStat": 12480,
+          "damage": 20550,
+          "secondaryStat": 271
+        },
+        {
+          "id": "worlds-qf-2-m1-B-2",
+          "name": "Quad",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 8,
+          "primaryStat": 13860,
+          "damage": 26800,
+          "secondaryStat": 228
+        },
+        {
+          "id": "worlds-qf-2-m1-B-3",
+          "name": "Massu",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 14290,
+          "damage": 28050,
+          "secondaryStat": 223
+        },
+        {
+          "id": "worlds-qf-2-m1-B-4",
+          "name": "Busio",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 11,
+          "primaryStat": 9630,
+          "damage": 12850,
+          "secondaryStat": 38
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -338
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -302
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 478
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1104
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 981
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1045
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 848
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 589
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 858
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 1426
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 1474
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 1523
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 1837
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 1695
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-2-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Massu",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-2-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-2-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FLY presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-2-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "34:13",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 18,
+      "scoreB": 26,
+      "playersA": [
+        {
+          "id": "worlds-qf-2-m2-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 6,
+          "primaryStat": 15370,
+          "damage": 28450,
+          "secondaryStat": 312
+        },
+        {
+          "id": "worlds-qf-2-m2-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 15050,
+          "damage": 27200,
+          "secondaryStat": 293
+        },
+        {
+          "id": "worlds-qf-2-m2-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 15810,
+          "damage": 28450,
+          "secondaryStat": 314
+        },
+        {
+          "id": "worlds-qf-2-m2-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 6,
+          "primaryStat": 15370,
+          "damage": 28450,
+          "secondaryStat": 320
+        },
+        {
+          "id": "worlds-qf-2-m2-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 10400,
+          "damage": 13250,
+          "secondaryStat": 45
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-2-m2-B-0",
+          "name": "Bwipo",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 16230,
+          "damage": 30950,
+          "secondaryStat": 270
+        },
+        {
+          "id": "worlds-qf-2-m2-B-1",
+          "name": "Inspired",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 16010,
+          "damage": 30950,
+          "secondaryStat": 270
+        },
+        {
+          "id": "worlds-qf-2-m2-B-2",
+          "name": "Quad",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 14940,
+          "damage": 27200,
+          "secondaryStat": 314
+        },
+        {
+          "id": "worlds-qf-2-m2-B-3",
+          "name": "Massu",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 16340,
+          "damage": 30950,
+          "secondaryStat": 307
+        },
+        {
+          "id": "worlds-qf-2-m2-B-4",
+          "name": "Busio",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 11480,
+          "damage": 15750,
+          "secondaryStat": 34
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 138
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 421
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 136
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 260
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 692
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 306
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 594
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 988
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 449
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -50
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -44
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -130
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 162
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -675
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -1374
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -2036
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": -2854
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-2-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Quad",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-2-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FLY controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-2-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "GEN presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-2-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FLY fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-2-m2-ev5",
+          "timeLabel": "32:14",
+          "step": 32,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FLY cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "33:40",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 22,
+      "scoreB": 16,
+      "playersA": [
+        {
+          "id": "worlds-qf-2-m3-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 16060,
+          "damage": 30250,
+          "secondaryStat": 318
+        },
+        {
+          "id": "worlds-qf-2-m3-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 3,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 15100,
+          "damage": 26500,
+          "secondaryStat": 306
+        },
+        {
+          "id": "worlds-qf-2-m3-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 7,
+          "primaryStat": 15730,
+          "damage": 30250,
+          "secondaryStat": 244
+        },
+        {
+          "id": "worlds-qf-2-m3-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 14440,
+          "damage": 26500,
+          "secondaryStat": 266
+        },
+        {
+          "id": "worlds-qf-2-m3-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 14,
+          "primaryStat": 11240,
+          "damage": 14250,
+          "secondaryStat": 43
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-2-m3-B-0",
+          "name": "Bwipo",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 4,
+          "primaryStat": 13800,
+          "damage": 24000,
+          "secondaryStat": 252
+        },
+        {
+          "id": "worlds-qf-2-m3-B-1",
+          "name": "Inspired",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 12,
+          "primaryStat": 15000,
+          "damage": 25250,
+          "secondaryStat": 266
+        },
+        {
+          "id": "worlds-qf-2-m3-B-2",
+          "name": "Quad",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Orianna",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 9,
+          "primaryStat": 16270,
+          "damage": 31500,
+          "secondaryStat": 293
+        },
+        {
+          "id": "worlds-qf-2-m3-B-3",
+          "name": "Massu",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 15210,
+          "damage": 26500,
+          "secondaryStat": 247
+        },
+        {
+          "id": "worlds-qf-2-m3-B-4",
+          "name": "Busio",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 9930,
+          "damage": 13000,
+          "secondaryStat": 40
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 57
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 2
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 474
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 739
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 801
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1680
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2587
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3250
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3730
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 4262
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 4330
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 4438
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4837
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4958
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4771
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 4577
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-2-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Quad",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-2-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-2-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FLY presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-2-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-2-m3-ev5",
+          "timeLabel": "31:14",
+          "step": 31,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "GEN cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Grieta del Invocador · Partida 4",
+      "durationLabel": "34:24",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 16,
+      "scoreB": 26,
+      "playersA": [
+        {
+          "id": "worlds-qf-2-m4-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 14620,
+          "damage": 25950,
+          "secondaryStat": 281
+        },
+        {
+          "id": "worlds-qf-2-m4-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 14,
+          "primaryStat": 15610,
+          "damage": 25950,
+          "secondaryStat": 282
+        },
+        {
+          "id": "worlds-qf-2-m4-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 9,
+          "primaryStat": 15700,
+          "damage": 28450,
+          "secondaryStat": 287
+        },
+        {
+          "id": "worlds-qf-2-m4-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": 15580,
+          "damage": 29700,
+          "secondaryStat": 322
+        },
+        {
+          "id": "worlds-qf-2-m4-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 10180,
+          "damage": 13250,
+          "secondaryStat": 47
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-2-m4-B-0",
+          "name": "Bwipo",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 3,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 15050,
+          "damage": 27200,
+          "secondaryStat": 336
+        },
+        {
+          "id": "worlds-qf-2-m4-B-1",
+          "name": "Inspired",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 15690,
+          "damage": 29700,
+          "secondaryStat": 277
+        },
+        {
+          "id": "worlds-qf-2-m4-B-2",
+          "name": "Quad",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Orianna",
+          "kills": 7,
+          "deaths": 2,
+          "assists": 5,
+          "primaryStat": 16220,
+          "damage": 32200,
+          "secondaryStat": 298
+        },
+        {
+          "id": "worlds-qf-2-m4-B-3",
+          "name": "Massu",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 5,
+          "primaryStat": 15580,
+          "damage": 29700,
+          "secondaryStat": 256
+        },
+        {
+          "id": "worlds-qf-2-m4-B-4",
+          "name": "Busio",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "primaryStat": 11140,
+          "damage": 17000,
+          "secondaryStat": 40
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -532
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -1406
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -988
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -1390
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": -2224
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -2047
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -2536
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -2762
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -3549
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -3429
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -3980
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -4153
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -3773
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -4241
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -4073
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -3789
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": -4036
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-2-m4-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Quad",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-2-m4-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FLY controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-2-m4-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "GEN presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-2-m4-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FLY fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-2-m4-ev5",
+          "timeLabel": "32:14",
+          "step": 32,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FLY cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 5,
+      "mapName": "Grieta del Invocador · Partida 5",
+      "durationLabel": "28:46",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 22,
+      "scoreB": 14,
+      "playersA": [
+        {
+          "id": "worlds-qf-2-m5-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 14190,
+          "damage": 26800,
+          "secondaryStat": 259
+        },
+        {
+          "id": "worlds-qf-2-m5-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 7,
+          "primaryStat": 13110,
+          "damage": 24300,
+          "secondaryStat": 276
+        },
+        {
+          "id": "worlds-qf-2-m5-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 5,
+          "primaryStat": 13530,
+          "damage": 26800,
+          "secondaryStat": 262
+        },
+        {
+          "id": "worlds-qf-2-m5-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 3,
+          "deaths": 1,
+          "assists": 8,
+          "primaryStat": 12900,
+          "damage": 23050,
+          "secondaryStat": 218
+        },
+        {
+          "id": "worlds-qf-2-m5-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 9090,
+          "damage": 11600,
+          "secondaryStat": 41
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-2-m5-B-0",
+          "name": "Bwipo",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 4,
+          "primaryStat": 11820,
+          "damage": 20550,
+          "secondaryStat": 259
+        },
+        {
+          "id": "worlds-qf-2-m5-B-1",
+          "name": "Inspired",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 11,
+          "primaryStat": 13230,
+          "damage": 23050,
+          "secondaryStat": 258
+        },
+        {
+          "id": "worlds-qf-2-m5-B-2",
+          "name": "Quad",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 12040,
+          "damage": 20550,
+          "secondaryStat": 259
+        },
+        {
+          "id": "worlds-qf-2-m5-B-3",
+          "name": "Massu",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 7,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": 13850,
+          "damage": 28050,
+          "secondaryStat": 234
+        },
+        {
+          "id": "worlds-qf-2-m5-B-4",
+          "name": "Busio",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 8,
+          "primaryStat": 8660,
+          "damage": 10350,
+          "secondaryStat": 44
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -345
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -234
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -508
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -87
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 807
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1762
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2027
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 2765
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 2978
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 3322
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 3108
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3248
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 3938
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 3600
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-2-m5-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Inspired",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-2-m5-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-2-m5-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FLY presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-2-m5-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        }
+      ]
+    }
+  ]
+}

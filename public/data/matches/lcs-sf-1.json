@@ -1,0 +1,1135 @@
+{
+  "seriesId": "lcs-sf-1",
+  "updatedAt": "2026-11-26T15:00:24.977Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "39:21",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 23,
+      "scoreB": 12,
+      "playersA": [
+        {
+          "id": "lcs-sf-1-m1-A-0",
+          "name": "Bwipo",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 17670,
+          "damage": 33150,
+          "secondaryStat": 385
+        },
+        {
+          "id": "lcs-sf-1-m1-A-1",
+          "name": "Inspired",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 8,
+          "primaryStat": 17250,
+          "damage": 30650,
+          "secondaryStat": 295
+        },
+        {
+          "id": "lcs-sf-1-m1-A-2",
+          "name": "Quad",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 17780,
+          "damage": 33150,
+          "secondaryStat": 322
+        },
+        {
+          "id": "lcs-sf-1-m1-A-3",
+          "name": "Massu",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 17670,
+          "damage": 33150,
+          "secondaryStat": 334
+        },
+        {
+          "id": "lcs-sf-1-m1-A-4",
+          "name": "Busio",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 12210,
+          "damage": 17150,
+          "secondaryStat": 40
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lcs-sf-1-m1-B-0",
+          "name": "Thanatos",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 9,
+          "primaryStat": 17680,
+          "damage": 31900,
+          "secondaryStat": 304
+        },
+        {
+          "id": "lcs-sf-1-m1-B-1",
+          "name": "Blaber",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 16940,
+          "damage": 28150,
+          "secondaryStat": 310
+        },
+        {
+          "id": "lcs-sf-1-m1-B-2",
+          "name": "Jojopyun",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 16920,
+          "damage": 30650,
+          "secondaryStat": 332
+        },
+        {
+          "id": "lcs-sf-1-m1-B-3",
+          "name": "Berserker",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 8,
+          "primaryStat": 16930,
+          "damage": 29400,
+          "secondaryStat": 381
+        },
+        {
+          "id": "lcs-sf-1-m1-B-4",
+          "name": "Vulcan",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 11140,
+          "damage": 13400,
+          "secondaryStat": 35
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 8
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 626
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1502
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1617
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1432
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1649
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2288
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3145
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3598
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 3532
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 4112
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 4166
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4847
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 5752
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 5469
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 5911
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 6063
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 6598
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": 6955
+        }
+      ],
+      "events": [
+        {
+          "id": "lcs-sf-1-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Quad",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lcs-sf-1-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FLY controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lcs-sf-1-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "C9 presiona carril central con placas."
+        },
+        {
+          "id": "lcs-sf-1-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FLY fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lcs-sf-1-m1-ev5",
+          "timeLabel": "37:14",
+          "step": 37,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FLY cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "37:02",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 19,
+      "scoreB": 21,
+      "playersA": [
+        {
+          "id": "lcs-sf-1-m2-A-0",
+          "name": "Bwipo",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 15810,
+          "damage": 28050,
+          "secondaryStat": 279
+        },
+        {
+          "id": "lcs-sf-1-m2-A-1",
+          "name": "Inspired",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 15,
+          "primaryStat": 16910,
+          "damage": 28050,
+          "secondaryStat": 352
+        },
+        {
+          "id": "lcs-sf-1-m2-A-2",
+          "name": "Quad",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 16770,
+          "damage": 31800,
+          "secondaryStat": 349
+        },
+        {
+          "id": "lcs-sf-1-m2-A-3",
+          "name": "Massu",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 10,
+          "primaryStat": 17960,
+          "damage": 34300,
+          "secondaryStat": 311
+        },
+        {
+          "id": "lcs-sf-1-m2-A-4",
+          "name": "Busio",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 13,
+          "primaryStat": 11830,
+          "damage": 14100,
+          "secondaryStat": 37
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lcs-sf-1-m2-B-0",
+          "name": "Thanatos",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 7,
+          "primaryStat": 16350,
+          "damage": 29300,
+          "secondaryStat": 289
+        },
+        {
+          "id": "lcs-sf-1-m2-B-1",
+          "name": "Blaber",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 16020,
+          "damage": 29300,
+          "secondaryStat": 322
+        },
+        {
+          "id": "lcs-sf-1-m2-B-2",
+          "name": "Jojopyun",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 4,
+          "primaryStat": 16660,
+          "damage": 31800,
+          "secondaryStat": 359
+        },
+        {
+          "id": "lcs-sf-1-m2-B-3",
+          "name": "Berserker",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 17310,
+          "damage": 33050,
+          "secondaryStat": 362
+        },
+        {
+          "id": "lcs-sf-1-m2-B-4",
+          "name": "Vulcan",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 12,
+          "primaryStat": 12040,
+          "damage": 15350,
+          "secondaryStat": 49
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 106
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -572
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -634
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -239
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": -586
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -699
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -927
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -762
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -1020
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -824
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -1406
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -957
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -850
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -1611
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -1708
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -2121
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": -2865
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": -2995
+        }
+      ],
+      "events": [
+        {
+          "id": "lcs-sf-1-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Massu",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lcs-sf-1-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "C9 controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lcs-sf-1-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FLY presiona carril central con placas."
+        },
+        {
+          "id": "lcs-sf-1-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "C9 fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lcs-sf-1-m2-ev5",
+          "timeLabel": "35:14",
+          "step": 35,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "C9 cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "28:33",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 29,
+      "scoreB": 21,
+      "playersA": [
+        {
+          "id": "lcs-sf-1-m3-A-0",
+          "name": "Bwipo",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 8,
+          "primaryStat": 13220,
+          "damage": 24300,
+          "secondaryStat": 268
+        },
+        {
+          "id": "lcs-sf-1-m3-A-1",
+          "name": "Inspired",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 15,
+          "primaryStat": 14310,
+          "damage": 25550,
+          "secondaryStat": 223
+        },
+        {
+          "id": "lcs-sf-1-m3-A-2",
+          "name": "Quad",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Orianna",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 14500,
+          "damage": 29300,
+          "secondaryStat": 275
+        },
+        {
+          "id": "lcs-sf-1-m3-A-3",
+          "name": "Massu",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 9,
+          "primaryStat": 14610,
+          "damage": 29300,
+          "secondaryStat": 248
+        },
+        {
+          "id": "lcs-sf-1-m3-A-4",
+          "name": "Busio",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 9410,
+          "damage": 12850,
+          "secondaryStat": 47
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lcs-sf-1-m3-B-0",
+          "name": "Thanatos",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 10,
+          "primaryStat": 13120,
+          "damage": 23050,
+          "secondaryStat": 232
+        },
+        {
+          "id": "lcs-sf-1-m3-B-1",
+          "name": "Blaber",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 12680,
+          "damage": 23050,
+          "secondaryStat": 237
+        },
+        {
+          "id": "lcs-sf-1-m3-B-2",
+          "name": "Jojopyun",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 14070,
+          "damage": 28050,
+          "secondaryStat": 267
+        },
+        {
+          "id": "lcs-sf-1-m3-B-3",
+          "name": "Berserker",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 14190,
+          "damage": 26800,
+          "secondaryStat": 252
+        },
+        {
+          "id": "lcs-sf-1-m3-B-4",
+          "name": "Vulcan",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 15,
+          "primaryStat": 9430,
+          "damage": 10350,
+          "secondaryStat": 41
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -360
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 334
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 39
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 470
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 443
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 741
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 1647
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 1683
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 2336
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 3269
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 4023
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 4442
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4135
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4911
+        }
+      ],
+      "events": [
+        {
+          "id": "lcs-sf-1-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Quad",
+          "detail": "FLY abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lcs-sf-1-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FLY controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lcs-sf-1-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "C9 presiona carril central con placas."
+        },
+        {
+          "id": "lcs-sf-1-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FLY fuerza la pelea en la fosa y abre base rival."
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Grieta del Invocador · Partida 4",
+      "durationLabel": "39:45",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 19,
+      "scoreB": 25,
+      "playersA": [
+        {
+          "id": "lcs-sf-1-m4-A-0",
+          "name": "Bwipo",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 3,
+          "deaths": 1,
+          "assists": 8,
+          "primaryStat": 17250,
+          "damage": 30650,
+          "secondaryStat": 324
+        },
+        {
+          "id": "lcs-sf-1-m4-A-1",
+          "name": "Inspired",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 16810,
+          "damage": 30650,
+          "secondaryStat": 343
+        },
+        {
+          "id": "lcs-sf-1-m4-A-2",
+          "name": "Quad",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 17450,
+          "damage": 33150,
+          "secondaryStat": 349
+        },
+        {
+          "id": "lcs-sf-1-m4-A-3",
+          "name": "Massu",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 6,
+          "primaryStat": 17350,
+          "damage": 31900,
+          "secondaryStat": 343
+        },
+        {
+          "id": "lcs-sf-1-m4-A-4",
+          "name": "Busio",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 11780,
+          "damage": 15900,
+          "secondaryStat": 34
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lcs-sf-1-m4-B-0",
+          "name": "Thanatos",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 17460,
+          "damage": 31900,
+          "secondaryStat": 346
+        },
+        {
+          "id": "lcs-sf-1-m4-B-1",
+          "name": "Blaber",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 15,
+          "primaryStat": 18020,
+          "damage": 30650,
+          "secondaryStat": 323
+        },
+        {
+          "id": "lcs-sf-1-m4-B-2",
+          "name": "Jojopyun",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 7,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 18310,
+          "damage": 35650,
+          "secondaryStat": 334
+        },
+        {
+          "id": "lcs-sf-1-m4-B-3",
+          "name": "Berserker",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 7,
+          "deaths": 6,
+          "assists": 10,
+          "primaryStat": 18750,
+          "damage": 35650,
+          "secondaryStat": 292
+        },
+        {
+          "id": "lcs-sf-1-m4-B-4",
+          "name": "Vulcan",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 12440,
+          "damage": 15900,
+          "secondaryStat": 47
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 555
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 535
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1362
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1166
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1943
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2405
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2580
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3347
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 4224
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 3928
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 3598
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3343
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4084
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4473
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4714
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 5441
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 6065
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 5730
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": 6329
+        }
+      ],
+      "events": [
+        {
+          "id": "lcs-sf-1-m4-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Blaber",
+          "detail": "C9 abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lcs-sf-1-m4-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FLY controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lcs-sf-1-m4-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "C9 presiona carril central con placas."
+        },
+        {
+          "id": "lcs-sf-1-m4-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FLY fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lcs-sf-1-m4-ev5",
+          "timeLabel": "37:14",
+          "step": 37,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FLY cierra la partida tras pelea decisiva."
+        }
+      ]
+    }
+  ]
+}

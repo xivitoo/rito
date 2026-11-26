@@ -1,0 +1,620 @@
+{
+  "seriesId": "emea-ub-1",
+  "updatedAt": "2026-11-26T15:00:24.977Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Abyss",
+      "durationLabel": "43:30",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 8,
+      "playersA": [
+        {
+          "id": "emea-ub-1-m1-A-0",
+          "name": "Derke",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 24,
+          "deaths": 11,
+          "assists": 7,
+          "primaryStat": 207,
+          "damage": 132,
+          "secondaryStat": 75
+        },
+        {
+          "id": "emea-ub-1-m1-A-1",
+          "name": "Leo",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Skye",
+          "kills": 17,
+          "deaths": 11,
+          "assists": 3,
+          "primaryStat": 212,
+          "damage": 136,
+          "secondaryStat": 76
+        },
+        {
+          "id": "emea-ub-1-m1-A-2",
+          "name": "Boaster",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Astra",
+          "kills": 16,
+          "deaths": 15,
+          "assists": 12,
+          "primaryStat": 247,
+          "damage": 158,
+          "secondaryStat": 70
+        },
+        {
+          "id": "emea-ub-1-m1-A-3",
+          "name": "Alfajer",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Chamber",
+          "kills": 18,
+          "deaths": 10,
+          "assists": 5,
+          "primaryStat": 233,
+          "damage": 149,
+          "secondaryStat": 70
+        },
+        {
+          "id": "emea-ub-1-m1-A-4",
+          "name": "Chronicle",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Iso",
+          "kills": 21,
+          "deaths": 11,
+          "assists": 5,
+          "primaryStat": 227,
+          "damage": 145,
+          "secondaryStat": 55
+        }
+      ],
+      "playersB": [
+        {
+          "id": "emea-ub-1-m1-B-0",
+          "name": "marteen",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 14,
+          "deaths": 19,
+          "assists": 5,
+          "primaryStat": 193,
+          "damage": 124,
+          "secondaryStat": 60
+        },
+        {
+          "id": "emea-ub-1-m1-B-1",
+          "name": "N4RRATE",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Fade",
+          "kills": 15,
+          "deaths": 15,
+          "assists": 5,
+          "primaryStat": 200,
+          "damage": 128,
+          "secondaryStat": 68
+        },
+        {
+          "id": "emea-ub-1-m1-B-2",
+          "name": "magnum",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Clove",
+          "kills": 16,
+          "deaths": 16,
+          "assists": 12,
+          "primaryStat": 195,
+          "damage": 125,
+          "secondaryStat": 73
+        },
+        {
+          "id": "emea-ub-1-m1-B-3",
+          "name": "sh1n",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 13,
+          "deaths": 16,
+          "assists": 4,
+          "primaryStat": 220,
+          "damage": 141,
+          "secondaryStat": 74
+        },
+        {
+          "id": "emea-ub-1-m1-B-4",
+          "name": "tomaszy",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Kayo",
+          "kills": 14,
+          "deaths": 18,
+          "assists": 7,
+          "primaryStat": 190,
+          "damage": 122,
+          "secondaryStat": 57
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": 2344
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": 5189
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": 2242
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": 4186
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": 2228
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": 111
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": -2621
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": -226
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": -2131
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": 30
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": -2893
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": -5659
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": -3157
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": -1107
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 1977
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 4529
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 7162
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": 4566
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": 7317
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": 9888
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": 11732
+        }
+      ],
+      "events": [
+        {
+          "id": "emea-ub-1-m1-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "A",
+          "type": "round_win",
+          "title": "Ronda de pistolas · FNC",
+          "detail": "Inicio sólido en Abyss asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "emea-ub-1-m1-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "B",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "KC rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "emea-ub-1-m1-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "A",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "FNC domina el post-plant tras el descanso."
+        },
+        {
+          "id": "emea-ub-1-m1-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "A",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "emea-ub-1-m1-r21",
+          "timeLabel": "Ronda 21",
+          "step": 21,
+          "teamSide": "A",
+          "type": "ace",
+          "title": "Cierre de mapa · Derke",
+          "detail": "FNC sella Abyss (13-8)."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Lotus",
+      "durationLabel": "40:24",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 10,
+      "playersA": [
+        {
+          "id": "emea-ub-1-m2-A-0",
+          "name": "Derke",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Yoru",
+          "kills": 15,
+          "deaths": 11,
+          "assists": 7,
+          "primaryStat": 284,
+          "damage": 182,
+          "secondaryStat": 63
+        },
+        {
+          "id": "emea-ub-1-m2-A-1",
+          "name": "Leo",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Skye",
+          "kills": 21,
+          "deaths": 14,
+          "assists": 11,
+          "primaryStat": 215,
+          "damage": 138,
+          "secondaryStat": 58
+        },
+        {
+          "id": "emea-ub-1-m2-A-2",
+          "name": "Boaster",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Viper",
+          "kills": 20,
+          "deaths": 13,
+          "assists": 6,
+          "primaryStat": 212,
+          "damage": 136,
+          "secondaryStat": 67
+        },
+        {
+          "id": "emea-ub-1-m2-A-3",
+          "name": "Alfajer",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 17,
+          "deaths": 15,
+          "assists": 6,
+          "primaryStat": 229,
+          "damage": 147,
+          "secondaryStat": 77
+        },
+        {
+          "id": "emea-ub-1-m2-A-4",
+          "name": "Chronicle",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 19,
+          "deaths": 14,
+          "assists": 4,
+          "primaryStat": 235,
+          "damage": 150,
+          "secondaryStat": 71
+        }
+      ],
+      "playersB": [
+        {
+          "id": "emea-ub-1-m2-B-0",
+          "name": "marteen",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Raze",
+          "kills": 20,
+          "deaths": 14,
+          "assists": 6,
+          "primaryStat": 248,
+          "damage": 159,
+          "secondaryStat": 69
+        },
+        {
+          "id": "emea-ub-1-m2-B-1",
+          "name": "N4RRATE",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Fade",
+          "kills": 14,
+          "deaths": 19,
+          "assists": 7,
+          "primaryStat": 202,
+          "damage": 129,
+          "secondaryStat": 73
+        },
+        {
+          "id": "emea-ub-1-m2-B-2",
+          "name": "magnum",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Omen",
+          "kills": 16,
+          "deaths": 14,
+          "assists": 8,
+          "primaryStat": 190,
+          "damage": 122,
+          "secondaryStat": 72
+        },
+        {
+          "id": "emea-ub-1-m2-B-3",
+          "name": "sh1n",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Killjoy",
+          "kills": 12,
+          "deaths": 19,
+          "assists": 4,
+          "primaryStat": 214,
+          "damage": 137,
+          "secondaryStat": 75
+        },
+        {
+          "id": "emea-ub-1-m2-B-4",
+          "name": "tomaszy",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 17,
+          "deaths": 18,
+          "assists": 3,
+          "primaryStat": 187,
+          "damage": 120,
+          "secondaryStat": 54
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": -1950
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": -5122
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": -1936
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": -3910
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": -1200
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": -3459
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": -881
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": 2226
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": 270
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": -2222
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": -367
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": 2104
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": -879
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": 2195
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 4357
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 6623
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 4570
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": 1542
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": 4570
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": 7458
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": 10295
+        },
+        {
+          "step": 22,
+          "label": "R22",
+          "diff": 12150
+        },
+        {
+          "step": 23,
+          "label": "R23",
+          "diff": 9738
+        }
+      ],
+      "events": [
+        {
+          "id": "emea-ub-1-m2-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "B",
+          "type": "round_win",
+          "title": "Ronda de pistolas · KC",
+          "detail": "Inicio sólido en Lotus asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "emea-ub-1-m2-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "A",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "FNC rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "emea-ub-1-m2-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "B",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "KC domina el post-plant tras el descanso."
+        },
+        {
+          "id": "emea-ub-1-m2-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "B",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "emea-ub-1-m2-r23",
+          "timeLabel": "Ronda 23",
+          "step": 23,
+          "teamSide": "B",
+          "type": "ace",
+          "title": "Cierre de mapa · marteen",
+          "detail": "KC sella Lotus (13-10)."
+        }
+      ]
+    }
+  ]
+}

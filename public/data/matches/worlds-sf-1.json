@@ -1,0 +1,1080 @@
+{
+  "seriesId": "worlds-sf-1",
+  "updatedAt": "2026-11-26T15:00:24.973Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "34:44",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 24,
+      "scoreB": 16,
+      "playersA": [
+        {
+          "id": "worlds-sf-1-m1-A-0",
+          "name": "Zeus",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 15370,
+          "damage": 28450,
+          "secondaryStat": 282
+        },
+        {
+          "id": "worlds-sf-1-m1-A-1",
+          "name": "Oner",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 10,
+          "primaryStat": 15490,
+          "damage": 27200,
+          "secondaryStat": 321
+        },
+        {
+          "id": "worlds-sf-1-m1-A-2",
+          "name": "Faker",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 7,
+          "deaths": 1,
+          "assists": 9,
+          "primaryStat": 16660,
+          "damage": 32200,
+          "secondaryStat": 302
+        },
+        {
+          "id": "worlds-sf-1-m1-A-3",
+          "name": "Gumayusi",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 16440,
+          "damage": 32200,
+          "secondaryStat": 268
+        },
+        {
+          "id": "worlds-sf-1-m1-A-4",
+          "name": "Keria",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 10290,
+          "damage": 13250,
+          "secondaryStat": 37
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-sf-1-m1-B-0",
+          "name": "Kiin",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 15480,
+          "damage": 28450,
+          "secondaryStat": 322
+        },
+        {
+          "id": "worlds-sf-1-m1-B-1",
+          "name": "Canyon",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 14520,
+          "damage": 24700,
+          "secondaryStat": 290
+        },
+        {
+          "id": "worlds-sf-1-m1-B-2",
+          "name": "Chovy",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 6,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 16010,
+          "damage": 30950,
+          "secondaryStat": 294
+        },
+        {
+          "id": "worlds-sf-1-m1-B-3",
+          "name": "Peyz",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 6,
+          "primaryStat": 15050,
+          "damage": 27200,
+          "secondaryStat": 294
+        },
+        {
+          "id": "worlds-sf-1-m1-B-4",
+          "name": "Lehends",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 15,
+          "primaryStat": 10960,
+          "damage": 12000,
+          "secondaryStat": 43
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 130
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -206
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -446
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 112
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 821
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1196
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 1730
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 1777
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 2154
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2268
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 2536
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3161
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 2990
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 3199
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 3793
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 4558
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 4927
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-sf-1-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Chovy",
+          "detail": "GEN abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-sf-1-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "T1 controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-sf-1-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "GEN presiona carril central con placas."
+        },
+        {
+          "id": "worlds-sf-1-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "T1 fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-sf-1-m1-ev5",
+          "timeLabel": "32:14",
+          "step": 32,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "T1 cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "37:00",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 12,
+      "scoreB": 23,
+      "playersA": [
+        {
+          "id": "worlds-sf-1-m2-A-0",
+          "name": "Zeus",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 15920,
+          "damage": 28050,
+          "secondaryStat": 353
+        },
+        {
+          "id": "worlds-sf-1-m2-A-1",
+          "name": "Oner",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 11,
+          "primaryStat": 16150,
+          "damage": 26800,
+          "secondaryStat": 280
+        },
+        {
+          "id": "worlds-sf-1-m2-A-2",
+          "name": "Faker",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 6,
+          "primaryStat": 15920,
+          "damage": 28050,
+          "secondaryStat": 326
+        },
+        {
+          "id": "worlds-sf-1-m2-A-3",
+          "name": "Gumayusi",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 16990,
+          "damage": 31800,
+          "secondaryStat": 296
+        },
+        {
+          "id": "worlds-sf-1-m2-A-4",
+          "name": "Keria",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 10630,
+          "damage": 12850,
+          "secondaryStat": 35
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-sf-1-m2-B-0",
+          "name": "Kiin",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 17000,
+          "damage": 30550,
+          "secondaryStat": 312
+        },
+        {
+          "id": "worlds-sf-1-m2-B-1",
+          "name": "Canyon",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 16560,
+          "damage": 30550,
+          "secondaryStat": 297
+        },
+        {
+          "id": "worlds-sf-1-m2-B-2",
+          "name": "Chovy",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 4,
+          "primaryStat": 17620,
+          "damage": 35550,
+          "secondaryStat": 290
+        },
+        {
+          "id": "worlds-sf-1-m2-B-3",
+          "name": "Peyz",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 9,
+          "primaryStat": 16890,
+          "damage": 30550,
+          "secondaryStat": 293
+        },
+        {
+          "id": "worlds-sf-1-m2-B-4",
+          "name": "Lehends",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 11,
+          "primaryStat": 11610,
+          "damage": 14100,
+          "secondaryStat": 50
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -830
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -452
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -536
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -229
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": -321
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -277
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -489
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -127
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -864
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -1191
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -1883
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -2529
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -3049
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -3274
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -4135
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -4585
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": -4477
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": -4651
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-sf-1-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Canyon",
+          "detail": "GEN abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-sf-1-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-sf-1-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "T1 presiona carril central con placas."
+        },
+        {
+          "id": "worlds-sf-1-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-sf-1-m2-ev5",
+          "timeLabel": "35:14",
+          "step": 35,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "GEN cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "28:43",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 25,
+      "scoreB": 16,
+      "playersA": [
+        {
+          "id": "worlds-sf-1-m3-A-0",
+          "name": "Zeus",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 12570,
+          "damage": 23050,
+          "secondaryStat": 225
+        },
+        {
+          "id": "worlds-sf-1-m3-A-1",
+          "name": "Oner",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 7,
+          "primaryStat": 13750,
+          "damage": 26800,
+          "secondaryStat": 243
+        },
+        {
+          "id": "worlds-sf-1-m3-A-2",
+          "name": "Faker",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 7,
+          "primaryStat": 13430,
+          "damage": 25550,
+          "secondaryStat": 254
+        },
+        {
+          "id": "worlds-sf-1-m3-A-3",
+          "name": "Gumayusi",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 5,
+          "primaryStat": 13530,
+          "damage": 26800,
+          "secondaryStat": 215
+        },
+        {
+          "id": "worlds-sf-1-m3-A-4",
+          "name": "Keria",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 9400,
+          "damage": 14100,
+          "secondaryStat": 34
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-sf-1-m3-B-0",
+          "name": "Kiin",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 12150,
+          "damage": 20550,
+          "secondaryStat": 225
+        },
+        {
+          "id": "worlds-sf-1-m3-B-1",
+          "name": "Canyon",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 8,
+          "primaryStat": 12260,
+          "damage": 20550,
+          "secondaryStat": 227
+        },
+        {
+          "id": "worlds-sf-1-m3-B-2",
+          "name": "Chovy",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 12680,
+          "damage": 23050,
+          "secondaryStat": 223
+        },
+        {
+          "id": "worlds-sf-1-m3-B-3",
+          "name": "Peyz",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 10,
+          "primaryStat": 14400,
+          "damage": 28050,
+          "secondaryStat": 224
+        },
+        {
+          "id": "worlds-sf-1-m3-B-4",
+          "name": "Lehends",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 13,
+          "primaryStat": 9850,
+          "damage": 12850,
+          "secondaryStat": 51
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 700
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 882
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 749
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1629
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 2539
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2444
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 3219
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3390
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3121
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2869
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 3068
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3397
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4145
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 5034
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-sf-1-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Peyz",
+          "detail": "GEN abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-sf-1-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "T1 controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-sf-1-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "GEN presiona carril central con placas."
+        },
+        {
+          "id": "worlds-sf-1-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "T1 fuerza la pelea en la fosa y abre base rival."
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Grieta del Invocador · Partida 4",
+      "durationLabel": "24:16",
+      "status": "live",
+      "scoreA": 21,
+      "scoreB": 21,
+      "playersA": [
+        {
+          "id": "worlds-sf-1-m4-A-0",
+          "name": "Zeus",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 9,
+          "primaryStat": 11750,
+          "damage": 21550,
+          "secondaryStat": 228
+        },
+        {
+          "id": "worlds-sf-1-m4-A-1",
+          "name": "Oner",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 15,
+          "primaryStat": 12410,
+          "damage": 21550,
+          "secondaryStat": 186
+        },
+        {
+          "id": "worlds-sf-1-m4-A-2",
+          "name": "Faker",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 11520,
+          "damage": 22800,
+          "secondaryStat": 193
+        },
+        {
+          "id": "worlds-sf-1-m4-A-3",
+          "name": "Gumayusi",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 12290,
+          "damage": 22800,
+          "secondaryStat": 186
+        },
+        {
+          "id": "worlds-sf-1-m4-A-4",
+          "name": "Keria",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 7630,
+          "damage": 10450,
+          "secondaryStat": 45
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-sf-1-m4-B-0",
+          "name": "Kiin",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 11970,
+          "damage": 21550,
+          "secondaryStat": 222
+        },
+        {
+          "id": "worlds-sf-1-m4-B-1",
+          "name": "Canyon",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 8,
+          "primaryStat": 11320,
+          "damage": 20300,
+          "secondaryStat": 195
+        },
+        {
+          "id": "worlds-sf-1-m4-B-2",
+          "name": "Chovy",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 12820,
+          "damage": 25300,
+          "secondaryStat": 227
+        },
+        {
+          "id": "worlds-sf-1-m4-B-3",
+          "name": "Peyz",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 12390,
+          "damage": 24050,
+          "secondaryStat": 186
+        },
+        {
+          "id": "worlds-sf-1-m4-B-4",
+          "name": "Lehends",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 7650,
+          "damage": 7950,
+          "secondaryStat": 46
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 532
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 579
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1192
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 2096
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 2532
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2875
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2890
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 2644
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3093
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 4017
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 4368
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 4628
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-sf-1-m4-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Oner",
+          "detail": "T1 abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-sf-1-m4-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "T1 controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-sf-1-m4-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "GEN presiona carril central con placas."
+        },
+        {
+          "id": "worlds-sf-1-m4-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "T1 fuerza la pelea en la fosa y abre base rival."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1149 @@
+{
+  "seriesId": "worlds-qf-3",
+  "updatedAt": "2026-11-26T15:00:24.972Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "32:14",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 28,
+      "scoreB": 16,
+      "playersA": [
+        {
+          "id": "worlds-qf-3-m1-A-0",
+          "name": "Bin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 15340,
+          "damage": 28350,
+          "secondaryStat": 246
+        },
+        {
+          "id": "worlds-qf-3-m1-A-1",
+          "name": "Xun",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 9,
+          "primaryStat": 15550,
+          "damage": 29600,
+          "secondaryStat": 313
+        },
+        {
+          "id": "worlds-qf-3-m1-A-2",
+          "name": "Knight",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 15220,
+          "damage": 29600,
+          "secondaryStat": 291
+        },
+        {
+          "id": "worlds-qf-3-m1-A-3",
+          "name": "Elk",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 15000,
+          "damage": 29600,
+          "secondaryStat": 275
+        },
+        {
+          "id": "worlds-qf-3-m1-A-4",
+          "name": "ON",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 10860,
+          "damage": 15200,
+          "secondaryStat": 41
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-3-m1-B-0",
+          "name": "BrokenBlade",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 8,
+          "primaryStat": 14160,
+          "damage": 24600,
+          "secondaryStat": 288
+        },
+        {
+          "id": "worlds-qf-3-m1-B-1",
+          "name": "Yike",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 8,
+          "primaryStat": 14800,
+          "damage": 27100,
+          "secondaryStat": 298
+        },
+        {
+          "id": "worlds-qf-3-m1-B-2",
+          "name": "Caps",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 9,
+          "primaryStat": 14910,
+          "damage": 27100,
+          "secondaryStat": 267
+        },
+        {
+          "id": "worlds-qf-3-m1-B-3",
+          "name": "Hans Sama",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 14050,
+          "damage": 24600,
+          "secondaryStat": 256
+        },
+        {
+          "id": "worlds-qf-3-m1-B-4",
+          "name": "Mikyx",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 9880,
+          "damage": 13950,
+          "secondaryStat": 43
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 270
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 1035
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1185
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1770
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 2291
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1992
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 1809
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 1473
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 1964
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2566
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 3029
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 2807
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 3316
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4112
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4686
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 5324
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-3-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Elk",
+          "detail": "BLG abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-3-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "BLG controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-3-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "G2 presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-3-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "BLG fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-3-m1-ev5",
+          "timeLabel": "30:14",
+          "step": 30,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "BLG cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "41:48",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 15,
+      "scoreB": 28,
+      "playersA": [
+        {
+          "id": "worlds-qf-3-m2-A-0",
+          "name": "Bin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 18140,
+          "damage": 33300,
+          "secondaryStat": 347
+        },
+        {
+          "id": "worlds-qf-3-m2-A-1",
+          "name": "Xun",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": 17070,
+          "damage": 29550,
+          "secondaryStat": 374
+        },
+        {
+          "id": "worlds-qf-3-m2-A-2",
+          "name": "Knight",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 18350,
+          "damage": 34550,
+          "secondaryStat": 342
+        },
+        {
+          "id": "worlds-qf-3-m2-A-3",
+          "name": "Elk",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 8,
+          "primaryStat": 18040,
+          "damage": 32050,
+          "secondaryStat": 359
+        },
+        {
+          "id": "worlds-qf-3-m2-A-4",
+          "name": "ON",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 11650,
+          "damage": 14000,
+          "secondaryStat": 40
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-3-m2-B-0",
+          "name": "BrokenBlade",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 18560,
+          "damage": 35800,
+          "secondaryStat": 314
+        },
+        {
+          "id": "worlds-qf-3-m2-B-1",
+          "name": "Yike",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 13,
+          "primaryStat": 19550,
+          "damage": 35800,
+          "secondaryStat": 372
+        },
+        {
+          "id": "worlds-qf-3-m2-B-2",
+          "name": "Caps",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Orianna",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 18250,
+          "damage": 33300,
+          "secondaryStat": 381
+        },
+        {
+          "id": "worlds-qf-3-m2-B-3",
+          "name": "Hans Sama",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 18560,
+          "damage": 35800,
+          "secondaryStat": 345
+        },
+        {
+          "id": "worlds-qf-3-m2-B-4",
+          "name": "Mikyx",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "primaryStat": 12930,
+          "damage": 19000,
+          "secondaryStat": 43
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 187
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": -582
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -113
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 112
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 239
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -460
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -119
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -142
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -12
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 190
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -510
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -113
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -361
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 7
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -307
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -222
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 181
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": -458
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": -491
+        },
+        {
+          "step": 40,
+          "label": "40'",
+          "diff": -718
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-3-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Elk",
+          "detail": "BLG abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-3-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "G2 controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-3-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "BLG presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-3-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "G2 fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-3-m2-ev5",
+          "timeLabel": "39:14",
+          "step": 39,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "G2 cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "34:28",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 31,
+      "scoreB": 20,
+      "playersA": [
+        {
+          "id": "worlds-qf-3-m3-A-0",
+          "name": "Bin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 16120,
+          "damage": 30950,
+          "secondaryStat": 305
+        },
+        {
+          "id": "worlds-qf-3-m3-A-1",
+          "name": "Xun",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 16010,
+          "damage": 30950,
+          "secondaryStat": 331
+        },
+        {
+          "id": "worlds-qf-3-m3-A-2",
+          "name": "Knight",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 16330,
+          "damage": 32200,
+          "secondaryStat": 301
+        },
+        {
+          "id": "worlds-qf-3-m3-A-3",
+          "name": "Elk",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 16220,
+          "damage": 32200,
+          "secondaryStat": 305
+        },
+        {
+          "id": "worlds-qf-3-m3-A-4",
+          "name": "ON",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 11370,
+          "damage": 15750,
+          "secondaryStat": 37
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-3-m3-B-0",
+          "name": "BrokenBlade",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 15700,
+          "damage": 28450,
+          "secondaryStat": 285
+        },
+        {
+          "id": "worlds-qf-3-m3-B-1",
+          "name": "Yike",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 15,
+          "primaryStat": 16040,
+          "damage": 27200,
+          "secondaryStat": 312
+        },
+        {
+          "id": "worlds-qf-3-m3-B-2",
+          "name": "Caps",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 15800,
+          "damage": 29700,
+          "secondaryStat": 260
+        },
+        {
+          "id": "worlds-qf-3-m3-B-3",
+          "name": "Hans Sama",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 5,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": 15580,
+          "damage": 29700,
+          "secondaryStat": 300
+        },
+        {
+          "id": "worlds-qf-3-m3-B-4",
+          "name": "Mikyx",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 14,
+          "primaryStat": 11170,
+          "damage": 13250,
+          "secondaryStat": 48
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 9
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 827
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 837
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1450
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 2205
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1908
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2365
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 2515
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 2872
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2946
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 2659
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3023
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 3702
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4652
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4372
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 5118
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 5984
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-3-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Elk",
+          "detail": "BLG abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-3-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "BLG controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-3-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "G2 presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-3-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "BLG fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-3-m3-ev5",
+          "timeLabel": "32:14",
+          "step": 32,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "BLG cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Grieta del Invocador · Partida 4",
+      "durationLabel": "36:46",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 22,
+      "scoreB": 19,
+      "playersA": [
+        {
+          "id": "worlds-qf-3-m4-A-0",
+          "name": "Bin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 16600,
+          "damage": 29850,
+          "secondaryStat": 353
+        },
+        {
+          "id": "worlds-qf-3-m4-A-1",
+          "name": "Xun",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 5,
+          "primaryStat": 15730,
+          "damage": 28600,
+          "secondaryStat": 333
+        },
+        {
+          "id": "worlds-qf-3-m4-A-2",
+          "name": "Knight",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 6,
+          "primaryStat": 16800,
+          "damage": 32350,
+          "secondaryStat": 306
+        },
+        {
+          "id": "worlds-qf-3-m4-A-3",
+          "name": "Elk",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 16600,
+          "damage": 29850,
+          "secondaryStat": 356
+        },
+        {
+          "id": "worlds-qf-3-m4-A-4",
+          "name": "ON",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 13,
+          "primaryStat": 12210,
+          "damage": 16350,
+          "secondaryStat": 36
+        }
+      ],
+      "playersB": [
+        {
+          "id": "worlds-qf-3-m4-B-0",
+          "name": "BrokenBlade",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 5,
+          "primaryStat": 16050,
+          "damage": 29850,
+          "secondaryStat": 342
+        },
+        {
+          "id": "worlds-qf-3-m4-B-1",
+          "name": "Yike",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 13,
+          "primaryStat": 15970,
+          "damage": 26100,
+          "secondaryStat": 298
+        },
+        {
+          "id": "worlds-qf-3-m4-B-2",
+          "name": "Caps",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 7,
+          "deaths": 6,
+          "assists": 9,
+          "primaryStat": 17450,
+          "damage": 33600,
+          "secondaryStat": 294
+        },
+        {
+          "id": "worlds-qf-3-m4-B-3",
+          "name": "Hans Sama",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 10,
+          "primaryStat": 16280,
+          "damage": 28600,
+          "secondaryStat": 327
+        },
+        {
+          "id": "worlds-qf-3-m4-B-4",
+          "name": "Mikyx",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 11230,
+          "damage": 15100,
+          "secondaryStat": 32
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 742
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 392
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1307
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1335
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1164
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2117
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 3019
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3363
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3710
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 4601
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 5483
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 6434
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 7157
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 7493
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 8448
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 9356
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 9101
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 8746
+        }
+      ],
+      "events": [
+        {
+          "id": "worlds-qf-3-m4-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Hans Sama",
+          "detail": "G2 abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "worlds-qf-3-m4-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "BLG controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "worlds-qf-3-m4-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "G2 presiona carril central con placas."
+        },
+        {
+          "id": "worlds-qf-3-m4-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "BLG fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "worlds-qf-3-m4-ev5",
+          "timeLabel": "34:14",
+          "step": 34,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "BLG cierra la partida tras pelea decisiva."
+        }
+      ]
+    }
+  ]
+}

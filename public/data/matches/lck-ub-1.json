@@ -1,0 +1,857 @@
+{
+  "seriesId": "lck-ub-1",
+  "updatedAt": "2026-11-26T15:00:24.976Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "35:30",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 22,
+      "scoreB": 17,
+      "playersA": [
+        {
+          "id": "lck-ub-1-m1-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 16310,
+          "damage": 30400,
+          "secondaryStat": 337
+        },
+        {
+          "id": "lck-ub-1-m1-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 15,
+          "primaryStat": 16440,
+          "damage": 27900,
+          "secondaryStat": 271
+        },
+        {
+          "id": "lck-ub-1-m1-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 15550,
+          "damage": 29150,
+          "secondaryStat": 321
+        },
+        {
+          "id": "lck-ub-1-m1-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 15980,
+          "damage": 30400,
+          "secondaryStat": 282
+        },
+        {
+          "id": "lck-ub-1-m1-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Leona",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 10970,
+          "damage": 16050,
+          "secondaryStat": 44
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lck-ub-1-m1-B-0",
+          "name": "Kingen",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 4,
+          "deaths": 5,
+          "assists": 7,
+          "primaryStat": 15880,
+          "damage": 29150,
+          "secondaryStat": 266
+        },
+        {
+          "id": "lck-ub-1-m1-B-1",
+          "name": "Lucid",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 8,
+          "primaryStat": 15030,
+          "damage": 25400,
+          "secondaryStat": 308
+        },
+        {
+          "id": "lck-ub-1-m1-B-2",
+          "name": "ShowMaker",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 16190,
+          "damage": 31650,
+          "secondaryStat": 342
+        },
+        {
+          "id": "lck-ub-1-m1-B-3",
+          "name": "Aiming",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 15240,
+          "damage": 26650,
+          "secondaryStat": 293
+        },
+        {
+          "id": "lck-ub-1-m1-B-4",
+          "name": "Moham",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 10980,
+          "damage": 14800,
+          "secondaryStat": 41
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 931
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 1839
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1651
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 2425
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 2194
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 3048
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 3354
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3025
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3645
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 4332
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 5166
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 6084
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 6223
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 6033
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 6059
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 6656
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 7529
+        }
+      ],
+      "events": [
+        {
+          "id": "lck-ub-1-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Lucid",
+          "detail": "DK abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lck-ub-1-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lck-ub-1-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "DK presiona carril central con placas."
+        },
+        {
+          "id": "lck-ub-1-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lck-ub-1-m1-ev5",
+          "timeLabel": "33:14",
+          "step": 33,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "GEN cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "31:32",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 23,
+      "scoreB": 13,
+      "playersA": [
+        {
+          "id": "lck-ub-1-m2-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 9,
+          "primaryStat": 14520,
+          "damage": 26400,
+          "secondaryStat": 264
+        },
+        {
+          "id": "lck-ub-1-m2-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 15,
+          "primaryStat": 14860,
+          "damage": 25150,
+          "secondaryStat": 285
+        },
+        {
+          "id": "lck-ub-1-m2-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 13970,
+          "damage": 26400,
+          "secondaryStat": 283
+        },
+        {
+          "id": "lck-ub-1-m2-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 9,
+          "primaryStat": 15160,
+          "damage": 28900,
+          "secondaryStat": 234
+        },
+        {
+          "id": "lck-ub-1-m2-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 10710,
+          "damage": 16200,
+          "secondaryStat": 33
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lck-ub-1-m2-B-0",
+          "name": "Kingen",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 14190,
+          "damage": 26400,
+          "secondaryStat": 304
+        },
+        {
+          "id": "lck-ub-1-m2-B-1",
+          "name": "Lucid",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 13120,
+          "damage": 22650,
+          "secondaryStat": 276
+        },
+        {
+          "id": "lck-ub-1-m2-B-2",
+          "name": "ShowMaker",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 1,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 13340,
+          "damage": 22650,
+          "secondaryStat": 247
+        },
+        {
+          "id": "lck-ub-1-m2-B-3",
+          "name": "Aiming",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 14400,
+          "damage": 27650,
+          "secondaryStat": 289
+        },
+        {
+          "id": "lck-ub-1-m2-B-4",
+          "name": "Moham",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 9320,
+          "damage": 11200,
+          "secondaryStat": 36
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 156
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 400
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 862
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 892
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1415
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 1589
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 1624
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 2111
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3094
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2972
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 2782
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3493
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 3378
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 3744
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4255
+        }
+      ],
+      "events": [
+        {
+          "id": "lck-ub-1-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Chovy",
+          "detail": "GEN abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lck-ub-1-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lck-ub-1-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "DK presiona carril central con placas."
+        },
+        {
+          "id": "lck-ub-1-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lck-ub-1-m2-ev5",
+          "timeLabel": "29:14",
+          "step": 29,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "GEN cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "41:03",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 33,
+      "scoreB": 12,
+      "playersA": [
+        {
+          "id": "lck-ub-1-m3-A-0",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 18240,
+          "damage": 34550,
+          "secondaryStat": 361
+        },
+        {
+          "id": "lck-ub-1-m3-A-1",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 18900,
+          "damage": 34550,
+          "secondaryStat": 355
+        },
+        {
+          "id": "lck-ub-1-m3-A-2",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 19420,
+          "damage": 38300,
+          "secondaryStat": 310
+        },
+        {
+          "id": "lck-ub-1-m3-A-3",
+          "name": "Peyz",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 9,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 19740,
+          "damage": 39550,
+          "secondaryStat": 386
+        },
+        {
+          "id": "lck-ub-1-m3-A-4",
+          "name": "Lehends",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 4,
+          "primaryStat": 12820,
+          "damage": 19000,
+          "secondaryStat": 48
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lck-ub-1-m3-B-0",
+          "name": "Kingen",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 17390,
+          "damage": 30800,
+          "secondaryStat": 376
+        },
+        {
+          "id": "lck-ub-1-m3-B-1",
+          "name": "Lucid",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 17930,
+          "damage": 32050,
+          "secondaryStat": 306
+        },
+        {
+          "id": "lck-ub-1-m3-B-2",
+          "name": "ShowMaker",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 3,
+          "deaths": 6,
+          "assists": 6,
+          "primaryStat": 17820,
+          "damage": 32050,
+          "secondaryStat": 375
+        },
+        {
+          "id": "lck-ub-1-m3-B-3",
+          "name": "Aiming",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 17600,
+          "damage": 32050,
+          "secondaryStat": 345
+        },
+        {
+          "id": "lck-ub-1-m3-B-4",
+          "name": "Moham",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 8,
+          "primaryStat": 11660,
+          "damage": 12750,
+          "secondaryStat": 47
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 685
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 1473
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 2400
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 2576
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 3356
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 3009
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 3952
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 4074
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3987
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 4196
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 4153
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 4417
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 5270
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 5928
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 6869
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 7766
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 7877
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 8739
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": 9057
+        },
+        {
+          "step": 40,
+          "label": "40'",
+          "diff": 9407
+        }
+      ],
+      "events": [
+        {
+          "id": "lck-ub-1-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Aiming",
+          "detail": "DK abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lck-ub-1-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "GEN controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lck-ub-1-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "DK presiona carril central con placas."
+        },
+        {
+          "id": "lck-ub-1-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "GEN fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lck-ub-1-m3-ev5",
+          "timeLabel": "39:14",
+          "step": 39,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "GEN cierra la partida tras pelea decisiva."
+        }
+      ]
+    }
+  ]
+}

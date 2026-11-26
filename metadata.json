@@ -1,0 +1,6 @@
+{
+  "name": "rito",
+  "description": "Calendario, cuadro de playoffs, sedes internacionales, resultados en vivo y estadísticas de esports de League of Legends y VALORANT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1431 @@
+{
+  "seriesId": "lec-ub-2",
+  "updatedAt": "2026-11-26T15:00:24.976Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Grieta del Invocador · Partida 1",
+      "durationLabel": "34:28",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 30,
+      "scoreB": 14,
+      "playersA": [
+        {
+          "id": "lec-ub-2-m1-A-0",
+          "name": "Oscarinin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Gnar",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 15700,
+          "damage": 28450,
+          "secondaryStat": 282
+        },
+        {
+          "id": "lec-ub-2-m1-A-1",
+          "name": "Razork",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Maokai",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 15810,
+          "damage": 28450,
+          "secondaryStat": 334
+        },
+        {
+          "id": "lec-ub-2-m1-A-2",
+          "name": "Humanoid",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 8,
+          "primaryStat": 16870,
+          "damage": 33450,
+          "secondaryStat": 307
+        },
+        {
+          "id": "lec-ub-2-m1-A-3",
+          "name": "Noah",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Varus",
+          "kills": 9,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 16860,
+          "damage": 34700,
+          "secondaryStat": 251
+        },
+        {
+          "id": "lec-ub-2-m1-A-4",
+          "name": "Jun",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 10820,
+          "damage": 15750,
+          "secondaryStat": 32
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lec-ub-2-m1-B-0",
+          "name": "Adam",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 14830,
+          "damage": 27200,
+          "secondaryStat": 267
+        },
+        {
+          "id": "lec-ub-2-m1-B-1",
+          "name": "Sheo",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 8,
+          "primaryStat": 14950,
+          "damage": 25950,
+          "secondaryStat": 270
+        },
+        {
+          "id": "lec-ub-2-m1-B-2",
+          "name": "nuc",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 7,
+          "primaryStat": 14840,
+          "damage": 25950,
+          "secondaryStat": 334
+        },
+        {
+          "id": "lec-ub-2-m1-B-3",
+          "name": "Ice",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 10,
+          "primaryStat": 16130,
+          "damage": 29700,
+          "secondaryStat": 263
+        },
+        {
+          "id": "lec-ub-2-m1-B-4",
+          "name": "Labrov",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 14,
+          "primaryStat": 10850,
+          "damage": 12000,
+          "secondaryStat": 49
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 69
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 141
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 598
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1259
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1738
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2198
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2398
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 2465
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 2486
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 2142
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 2626
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 2447
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 2448
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 2209
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 2233
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 2336
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 2130
+        }
+      ],
+      "events": [
+        {
+          "id": "lec-ub-2-m1-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Ice",
+          "detail": "BDS abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lec-ub-2-m1-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FNC controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lec-ub-2-m1-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "BDS presiona carril central con placas."
+        },
+        {
+          "id": "lec-ub-2-m1-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FNC fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lec-ub-2-m1-ev5",
+          "timeLabel": "32:14",
+          "step": 32,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FNC cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Grieta del Invocador · Partida 2",
+      "durationLabel": "38:30",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 11,
+      "scoreB": 22,
+      "playersA": [
+        {
+          "id": "lec-ub-2-m2-A-0",
+          "name": "Oscarinin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 10,
+          "primaryStat": 16750,
+          "damage": 28700,
+          "secondaryStat": 284
+        },
+        {
+          "id": "lec-ub-2-m2-A-1",
+          "name": "Razork",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 4,
+          "primaryStat": 16410,
+          "damage": 29950,
+          "secondaryStat": 350
+        },
+        {
+          "id": "lec-ub-2-m2-A-2",
+          "name": "Humanoid",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 10,
+          "primaryStat": 17070,
+          "damage": 29950,
+          "secondaryStat": 298
+        },
+        {
+          "id": "lec-ub-2-m2-A-3",
+          "name": "Noah",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 2,
+          "deaths": 3,
+          "assists": 5,
+          "primaryStat": 16200,
+          "damage": 28700,
+          "secondaryStat": 374
+        },
+        {
+          "id": "lec-ub-2-m2-A-4",
+          "name": "Jun",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Nautilus",
+          "kills": 1,
+          "deaths": 6,
+          "assists": 9,
+          "primaryStat": 11000,
+          "damage": 11900,
+          "secondaryStat": 44
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lec-ub-2-m2-B-0",
+          "name": "Adam",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 4,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 16950,
+          "damage": 31200,
+          "secondaryStat": 322
+        },
+        {
+          "id": "lec-ub-2-m2-B-1",
+          "name": "Sheo",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 16630,
+          "damage": 29950,
+          "secondaryStat": 374
+        },
+        {
+          "id": "lec-ub-2-m2-B-2",
+          "name": "nuc",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Syndra",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 17480,
+          "damage": 33700,
+          "secondaryStat": 298
+        },
+        {
+          "id": "lec-ub-2-m2-B-3",
+          "name": "Ice",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Kai'Sa",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 17180,
+          "damage": 29950,
+          "secondaryStat": 321
+        },
+        {
+          "id": "lec-ub-2-m2-B-4",
+          "name": "Labrov",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 12490,
+          "damage": 18150,
+          "secondaryStat": 44
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -4
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 387
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 473
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -373
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": -1241
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -789
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -426
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -1017
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -1295
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -2014
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -2252
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -2528
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -2635
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -2985
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": -3168
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": -3046
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": -2762
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": -2896
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": -2917
+        }
+      ],
+      "events": [
+        {
+          "id": "lec-ub-2-m2-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "A",
+          "type": "first_blood",
+          "title": "Primera Sangre · Noah",
+          "detail": "FNC abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lec-ub-2-m2-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "BDS controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lec-ub-2-m2-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FNC presiona carril central con placas."
+        },
+        {
+          "id": "lec-ub-2-m2-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "BDS fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lec-ub-2-m2-ev5",
+          "timeLabel": "36:14",
+          "step": 36,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "BDS cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Grieta del Invocador · Partida 3",
+      "durationLabel": "36:45",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 27,
+      "scoreB": 14,
+      "playersA": [
+        {
+          "id": "lec-ub-2-m3-A-0",
+          "name": "Oscarinin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 16710,
+          "damage": 29850,
+          "secondaryStat": 294
+        },
+        {
+          "id": "lec-ub-2-m3-A-1",
+          "name": "Razork",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Viego",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 15620,
+          "damage": 28600,
+          "secondaryStat": 297
+        },
+        {
+          "id": "lec-ub-2-m3-A-2",
+          "name": "Humanoid",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Corki",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 17880,
+          "damage": 34850,
+          "secondaryStat": 289
+        },
+        {
+          "id": "lec-ub-2-m3-A-3",
+          "name": "Noah",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 7,
+          "deaths": 4,
+          "assists": 8,
+          "primaryStat": 17340,
+          "damage": 33600,
+          "secondaryStat": 281
+        },
+        {
+          "id": "lec-ub-2-m3-A-4",
+          "name": "Jun",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 5,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 11990,
+          "damage": 16350,
+          "secondaryStat": 40
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lec-ub-2-m3-B-0",
+          "name": "Adam",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "K'Sante",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 8,
+          "primaryStat": 16380,
+          "damage": 29850,
+          "secondaryStat": 281
+        },
+        {
+          "id": "lec-ub-2-m3-B-1",
+          "name": "Sheo",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Skarner",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 7,
+          "primaryStat": 16270,
+          "damage": 29850,
+          "secondaryStat": 292
+        },
+        {
+          "id": "lec-ub-2-m3-B-2",
+          "name": "nuc",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 8,
+          "primaryStat": 16060,
+          "damage": 28600,
+          "secondaryStat": 283
+        },
+        {
+          "id": "lec-ub-2-m3-B-3",
+          "name": "Ice",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Xayah",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 4,
+          "primaryStat": 15300,
+          "damage": 27350,
+          "secondaryStat": 321
+        },
+        {
+          "id": "lec-ub-2-m3-B-4",
+          "name": "Labrov",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Alistar",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 4,
+          "primaryStat": 9940,
+          "damage": 11350,
+          "secondaryStat": 49
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 406
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 933
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 1337
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 1018
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 1635
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": 2233
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": 2784
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 3249
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 3419
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 3791
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 3679
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 3561
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 4184
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 4810
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 4796
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 4660
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 5394
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 6372
+        }
+      ],
+      "events": [
+        {
+          "id": "lec-ub-2-m3-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Sheo",
+          "detail": "BDS abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lec-ub-2-m3-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FNC controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lec-ub-2-m3-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "BDS presiona carril central con placas."
+        },
+        {
+          "id": "lec-ub-2-m3-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FNC fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lec-ub-2-m3-ev5",
+          "timeLabel": "34:14",
+          "step": 34,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FNC cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Grieta del Invocador · Partida 4",
+      "durationLabel": "29:02",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 17,
+      "scoreB": 27,
+      "playersA": [
+        {
+          "id": "lec-ub-2-m4-A-0",
+          "name": "Oscarinin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Jax",
+          "kills": 3,
+          "deaths": 5,
+          "assists": 7,
+          "primaryStat": 13190,
+          "damage": 23750,
+          "secondaryStat": 233
+        },
+        {
+          "id": "lec-ub-2-m4-A-1",
+          "name": "Razork",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 14,
+          "primaryStat": 13960,
+          "damage": 23750,
+          "secondaryStat": 237
+        },
+        {
+          "id": "lec-ub-2-m4-A-2",
+          "name": "Humanoid",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Yone",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 10,
+          "primaryStat": 13200,
+          "damage": 22500,
+          "secondaryStat": 235
+        },
+        {
+          "id": "lec-ub-2-m4-A-3",
+          "name": "Noah",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Ashe",
+          "kills": 6,
+          "deaths": 5,
+          "assists": 8,
+          "primaryStat": 14260,
+          "damage": 27500,
+          "secondaryStat": 258
+        },
+        {
+          "id": "lec-ub-2-m4-A-4",
+          "name": "Jun",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 6,
+          "primaryStat": 9020,
+          "damage": 11850,
+          "secondaryStat": 43
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lec-ub-2-m4-B-0",
+          "name": "Adam",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Aatrox",
+          "kills": 4,
+          "deaths": 4,
+          "assists": 11,
+          "primaryStat": 13950,
+          "damage": 25000,
+          "secondaryStat": 236
+        },
+        {
+          "id": "lec-ub-2-m4-B-1",
+          "name": "Sheo",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Lee Sin",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 12,
+          "primaryStat": 14380,
+          "damage": 26250,
+          "secondaryStat": 265
+        },
+        {
+          "id": "lec-ub-2-m4-B-2",
+          "name": "nuc",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Orianna",
+          "kills": 8,
+          "deaths": 4,
+          "assists": 6,
+          "primaryStat": 14680,
+          "damage": 30000,
+          "secondaryStat": 286
+        },
+        {
+          "id": "lec-ub-2-m4-B-3",
+          "name": "Ice",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 5,
+          "primaryStat": 13930,
+          "damage": 27500,
+          "secondaryStat": 240
+        },
+        {
+          "id": "lec-ub-2-m4-B-4",
+          "name": "Labrov",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rakan",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 13,
+          "primaryStat": 10110,
+          "damage": 13100,
+          "secondaryStat": 38
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": -347
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 8
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": -582
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": -801
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": -1306
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -2167
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -2594
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": -2791
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": -3636
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": -4043
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": -4855
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": -5265
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": -5465
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": -6248
+        }
+      ],
+      "events": [
+        {
+          "id": "lec-ub-2-m4-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · Ice",
+          "detail": "BDS abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lec-ub-2-m4-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "BDS controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lec-ub-2-m4-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "A",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "FNC presiona carril central con placas."
+        },
+        {
+          "id": "lec-ub-2-m4-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "B",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "BDS fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lec-ub-2-m4-ev5",
+          "timeLabel": "27:14",
+          "step": 27,
+          "teamSide": "B",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "BDS cierra la partida tras pelea decisiva."
+        }
+      ]
+    },
+    {
+      "mapNumber": 5,
+      "mapName": "Grieta del Invocador · Partida 5",
+      "durationLabel": "41:07",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 29,
+      "scoreB": 10,
+      "playersA": [
+        {
+          "id": "lec-ub-2-m5-A-0",
+          "name": "Oscarinin",
+          "teamSide": "A",
+          "role": "Top",
+          "championOrAgent": "Renekton",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 8,
+          "primaryStat": 19000,
+          "damage": 35800,
+          "secondaryStat": 395
+        },
+        {
+          "id": "lec-ub-2-m5-A-1",
+          "name": "Razork",
+          "teamSide": "A",
+          "role": "Jungla",
+          "championOrAgent": "Vi",
+          "kills": 5,
+          "deaths": 1,
+          "assists": 15,
+          "primaryStat": 19450,
+          "damage": 34550,
+          "secondaryStat": 404
+        },
+        {
+          "id": "lec-ub-2-m5-A-2",
+          "name": "Humanoid",
+          "teamSide": "A",
+          "role": "Mid",
+          "championOrAgent": "Azir",
+          "kills": 7,
+          "deaths": 3,
+          "assists": 7,
+          "primaryStat": 19210,
+          "damage": 37050,
+          "secondaryStat": 337
+        },
+        {
+          "id": "lec-ub-2-m5-A-3",
+          "name": "Noah",
+          "teamSide": "A",
+          "role": "ADC",
+          "championOrAgent": "Jhin",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 19330,
+          "damage": 35800,
+          "secondaryStat": 400
+        },
+        {
+          "id": "lec-ub-2-m5-A-4",
+          "name": "Jun",
+          "teamSide": "A",
+          "role": "Soporte",
+          "championOrAgent": "Renata Glasc",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 11,
+          "primaryStat": 13270,
+          "damage": 17750,
+          "secondaryStat": 32
+        }
+      ],
+      "playersB": [
+        {
+          "id": "lec-ub-2-m5-B-0",
+          "name": "Adam",
+          "teamSide": "B",
+          "role": "Top",
+          "championOrAgent": "Rumble",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 16960,
+          "damage": 29550,
+          "secondaryStat": 374
+        },
+        {
+          "id": "lec-ub-2-m5-B-1",
+          "name": "Sheo",
+          "teamSide": "B",
+          "role": "Jungla",
+          "championOrAgent": "Sejuani",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 15,
+          "primaryStat": 18810,
+          "damage": 32050,
+          "secondaryStat": 353
+        },
+        {
+          "id": "lec-ub-2-m5-B-2",
+          "name": "nuc",
+          "teamSide": "B",
+          "role": "Mid",
+          "championOrAgent": "Ahri",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 5,
+          "primaryStat": 17390,
+          "damage": 30800,
+          "secondaryStat": 355
+        },
+        {
+          "id": "lec-ub-2-m5-B-3",
+          "name": "Ice",
+          "teamSide": "B",
+          "role": "ADC",
+          "championOrAgent": "Ezreal",
+          "kills": 2,
+          "deaths": 4,
+          "assists": 7,
+          "primaryStat": 17610,
+          "damage": 30800,
+          "secondaryStat": 373
+        },
+        {
+          "id": "lec-ub-2-m5-B-4",
+          "name": "Labrov",
+          "teamSide": "B",
+          "role": "Soporte",
+          "championOrAgent": "Rell",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 4,
+          "primaryStat": 11540,
+          "damage": 14000,
+          "secondaryStat": 34
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "0'",
+          "diff": 0
+        },
+        {
+          "step": 2,
+          "label": "2'",
+          "diff": 570
+        },
+        {
+          "step": 4,
+          "label": "4'",
+          "diff": 723
+        },
+        {
+          "step": 6,
+          "label": "6'",
+          "diff": 616
+        },
+        {
+          "step": 8,
+          "label": "8'",
+          "diff": 397
+        },
+        {
+          "step": 10,
+          "label": "10'",
+          "diff": 191
+        },
+        {
+          "step": 12,
+          "label": "12'",
+          "diff": -86
+        },
+        {
+          "step": 14,
+          "label": "14'",
+          "diff": -39
+        },
+        {
+          "step": 16,
+          "label": "16'",
+          "diff": 124
+        },
+        {
+          "step": 18,
+          "label": "18'",
+          "diff": 628
+        },
+        {
+          "step": 20,
+          "label": "20'",
+          "diff": 1498
+        },
+        {
+          "step": 22,
+          "label": "22'",
+          "diff": 1722
+        },
+        {
+          "step": 24,
+          "label": "24'",
+          "diff": 2327
+        },
+        {
+          "step": 26,
+          "label": "26'",
+          "diff": 2071
+        },
+        {
+          "step": 28,
+          "label": "28'",
+          "diff": 2973
+        },
+        {
+          "step": 30,
+          "label": "30'",
+          "diff": 3749
+        },
+        {
+          "step": 32,
+          "label": "32'",
+          "diff": 3695
+        },
+        {
+          "step": 34,
+          "label": "34'",
+          "diff": 4623
+        },
+        {
+          "step": 36,
+          "label": "36'",
+          "diff": 5168
+        },
+        {
+          "step": 38,
+          "label": "38'",
+          "diff": 5202
+        },
+        {
+          "step": 40,
+          "label": "40'",
+          "diff": 5610
+        }
+      ],
+      "events": [
+        {
+          "id": "lec-ub-2-m5-ev1",
+          "timeLabel": "04:18",
+          "step": 4,
+          "teamSide": "B",
+          "type": "first_blood",
+          "title": "Primera Sangre · nuc",
+          "detail": "BDS abre el marcador en escaramuza temprana."
+        },
+        {
+          "id": "lec-ub-2-m5-ev2",
+          "timeLabel": "11:40",
+          "step": 12,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Dragón Elemental asegurado",
+          "detail": "FNC controla el río inferior y suma ventaja."
+        },
+        {
+          "id": "lec-ub-2-m5-ev3",
+          "timeLabel": "18:05",
+          "step": 18,
+          "teamSide": "B",
+          "type": "tower",
+          "title": "Primera Torre derribada",
+          "detail": "BDS presiona carril central con placas."
+        },
+        {
+          "id": "lec-ub-2-m5-ev4",
+          "timeLabel": "23:32",
+          "step": 24,
+          "teamSide": "A",
+          "type": "baron",
+          "title": "Barón Nashor asegurado",
+          "detail": "FNC fuerza la pelea en la fosa y abre base rival."
+        },
+        {
+          "id": "lec-ub-2-m5-ev5",
+          "timeLabel": "39:14",
+          "step": 39,
+          "teamSide": "A",
+          "type": "dragon",
+          "title": "Alma de Dragón + Asedio final",
+          "detail": "FNC cierra la partida tras pelea decisiva."
+        }
+      ]
+    }
+  ]
+}

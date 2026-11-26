@@ -1,0 +1,942 @@
+{
+  "seriesId": "champ-lb-r1",
+  "updatedAt": "2026-11-26T15:00:24.973Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Lotus",
+      "durationLabel": "35:05",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "champ-lb-r1-m1-A-0",
+          "name": "aspas",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Neon",
+          "kills": 25,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": 283,
+          "damage": 181,
+          "secondaryStat": 64
+        },
+        {
+          "id": "champ-lb-r1-m1-A-1",
+          "name": "C0M",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Skye",
+          "kills": 18,
+          "deaths": 11,
+          "assists": 9,
+          "primaryStat": 230,
+          "damage": 147,
+          "secondaryStat": 70
+        },
+        {
+          "id": "champ-lb-r1-m1-A-2",
+          "name": "kiNgg",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Viper",
+          "kills": 19,
+          "deaths": 14,
+          "assists": 4,
+          "primaryStat": 222,
+          "damage": 142,
+          "secondaryStat": 65
+        },
+        {
+          "id": "champ-lb-r1-m1-A-3",
+          "name": "Mazino",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Cypher",
+          "kills": 18,
+          "deaths": 12,
+          "assists": 7,
+          "primaryStat": 219,
+          "damage": 140,
+          "secondaryStat": 56
+        },
+        {
+          "id": "champ-lb-r1-m1-A-4",
+          "name": "tex",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 7,
+          "primaryStat": 250,
+          "damage": 160,
+          "secondaryStat": 61
+        }
+      ],
+      "playersB": [
+        {
+          "id": "champ-lb-r1-m1-B-0",
+          "name": "zekken",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Neon",
+          "kills": 16,
+          "deaths": 15,
+          "assists": 7,
+          "primaryStat": 228,
+          "damage": 146,
+          "secondaryStat": 65
+        },
+        {
+          "id": "champ-lb-r1-m1-B-1",
+          "name": "Sacy",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Skye",
+          "kills": 15,
+          "deaths": 17,
+          "assists": 3,
+          "primaryStat": 195,
+          "damage": 125,
+          "secondaryStat": 70
+        },
+        {
+          "id": "champ-lb-r1-m1-B-2",
+          "name": "johnqt",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Astra",
+          "kills": 15,
+          "deaths": 16,
+          "assists": 4,
+          "primaryStat": 209,
+          "damage": 134,
+          "secondaryStat": 55
+        },
+        {
+          "id": "champ-lb-r1-m1-B-3",
+          "name": "Zellsis",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Chamber",
+          "kills": 14,
+          "deaths": 17,
+          "assists": 6,
+          "primaryStat": 181,
+          "damage": 116,
+          "secondaryStat": 71
+        },
+        {
+          "id": "champ-lb-r1-m1-B-4",
+          "name": "tenz",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 11,
+          "deaths": 16,
+          "assists": 3,
+          "primaryStat": 172,
+          "damage": 110,
+          "secondaryStat": 63
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": 3090
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": 5122
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": 2396
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": 4609
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": 7096
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": 9438
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": 6951
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": 9895
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": 6824
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": 8909
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": 10865
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": 8018
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": 5822
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": 3532
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 6325
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 3526
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 5885
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": 3604
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": 1565
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": -449
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": -2884
+        },
+        {
+          "step": 22,
+          "label": "R22",
+          "diff": -899
+        },
+        {
+          "step": 23,
+          "label": "R23",
+          "diff": 1564
+        },
+        {
+          "step": 24,
+          "label": "R24",
+          "diff": 3603
+        }
+      ],
+      "events": [
+        {
+          "id": "champ-lb-r1-m1-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "A",
+          "type": "round_win",
+          "title": "Ronda de pistolas · LEV",
+          "detail": "Inicio sólido en Lotus asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "champ-lb-r1-m1-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "B",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "SEN rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "champ-lb-r1-m1-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "B",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "SEN domina el post-plant tras el descanso."
+        },
+        {
+          "id": "champ-lb-r1-m1-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "A",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "champ-lb-r1-m1-r24",
+          "timeLabel": "Ronda 24",
+          "step": 24,
+          "teamSide": "A",
+          "type": "ace",
+          "title": "Cierre de mapa · aspas",
+          "detail": "LEV sella Lotus (13-11)."
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Pearl",
+      "durationLabel": "36:16",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 8,
+      "scoreB": 13,
+      "playersA": [
+        {
+          "id": "champ-lb-r1-m2-A-0",
+          "name": "aspas",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Raze",
+          "kills": 19,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": 245,
+          "damage": 157,
+          "secondaryStat": 66
+        },
+        {
+          "id": "champ-lb-r1-m2-A-1",
+          "name": "C0M",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Breach",
+          "kills": 13,
+          "deaths": 17,
+          "assists": 10,
+          "primaryStat": 216,
+          "damage": 138,
+          "secondaryStat": 58
+        },
+        {
+          "id": "champ-lb-r1-m2-A-2",
+          "name": "kiNgg",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Brimstone",
+          "kills": 14,
+          "deaths": 18,
+          "assists": 9,
+          "primaryStat": 192,
+          "damage": 123,
+          "secondaryStat": 73
+        },
+        {
+          "id": "champ-lb-r1-m2-A-3",
+          "name": "Mazino",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Cypher",
+          "kills": 17,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": 201,
+          "damage": 129,
+          "secondaryStat": 59
+        },
+        {
+          "id": "champ-lb-r1-m2-A-4",
+          "name": "tex",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Kayo",
+          "kills": 14,
+          "deaths": 16,
+          "assists": 6,
+          "primaryStat": 170,
+          "damage": 109,
+          "secondaryStat": 57
+        }
+      ],
+      "playersB": [
+        {
+          "id": "champ-lb-r1-m2-B-0",
+          "name": "zekken",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Jett",
+          "kills": 17,
+          "deaths": 13,
+          "assists": 7,
+          "primaryStat": 215,
+          "damage": 138,
+          "secondaryStat": 65
+        },
+        {
+          "id": "champ-lb-r1-m2-B-1",
+          "name": "Sacy",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Sova",
+          "kills": 20,
+          "deaths": 13,
+          "assists": 7,
+          "primaryStat": 247,
+          "damage": 158,
+          "secondaryStat": 69
+        },
+        {
+          "id": "champ-lb-r1-m2-B-2",
+          "name": "johnqt",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Astra",
+          "kills": 20,
+          "deaths": 13,
+          "assists": 8,
+          "primaryStat": 244,
+          "damage": 156,
+          "secondaryStat": 76
+        },
+        {
+          "id": "champ-lb-r1-m2-B-3",
+          "name": "Zellsis",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Vyse",
+          "kills": 18,
+          "deaths": 12,
+          "assists": 4,
+          "primaryStat": 237,
+          "damage": 152,
+          "secondaryStat": 75
+        },
+        {
+          "id": "champ-lb-r1-m2-B-4",
+          "name": "tenz",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Iso",
+          "kills": 20,
+          "deaths": 12,
+          "assists": 3,
+          "primaryStat": 250,
+          "damage": 160,
+          "secondaryStat": 70
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": -2997
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": -109
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": -2413
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": -5313
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": -2235
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": -4388
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": -7009
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": -9264
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": -6139
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": -3407
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": -5887
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": -3683
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": -5568
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": -8553
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": -6524
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": -9174
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": -11059
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": -13501
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": -16387
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": -13606
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": -10452
+        }
+      ],
+      "events": [
+        {
+          "id": "champ-lb-r1-m2-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "B",
+          "type": "round_win",
+          "title": "Ronda de pistolas · SEN",
+          "detail": "Inicio sólido en Pearl asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "champ-lb-r1-m2-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "B",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "SEN rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "champ-lb-r1-m2-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "B",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "SEN domina el post-plant tras el descanso."
+        },
+        {
+          "id": "champ-lb-r1-m2-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "B",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "champ-lb-r1-m2-r21",
+          "timeLabel": "Ronda 21",
+          "step": 21,
+          "teamSide": "A",
+          "type": "ace",
+          "title": "Cierre de mapa · aspas",
+          "detail": "LEV sella Pearl (8-13)."
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Sunset",
+      "durationLabel": "48:53",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "champ-lb-r1-m3-A-0",
+          "name": "aspas",
+          "teamSide": "A",
+          "role": "Duelista",
+          "championOrAgent": "Jett",
+          "kills": 17,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": 280,
+          "damage": 179,
+          "secondaryStat": 66
+        },
+        {
+          "id": "champ-lb-r1-m3-A-1",
+          "name": "C0M",
+          "teamSide": "A",
+          "role": "Iniciador",
+          "championOrAgent": "Gekko",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 11,
+          "primaryStat": 247,
+          "damage": 158,
+          "secondaryStat": 76
+        },
+        {
+          "id": "champ-lb-r1-m3-A-2",
+          "name": "kiNgg",
+          "teamSide": "A",
+          "role": "Controlador",
+          "championOrAgent": "Viper",
+          "kills": 17,
+          "deaths": 11,
+          "assists": 8,
+          "primaryStat": 232,
+          "damage": 148,
+          "secondaryStat": 72
+        },
+        {
+          "id": "champ-lb-r1-m3-A-3",
+          "name": "Mazino",
+          "teamSide": "A",
+          "role": "Centinela",
+          "championOrAgent": "Chamber",
+          "kills": 21,
+          "deaths": 13,
+          "assists": 6,
+          "primaryStat": 219,
+          "damage": 140,
+          "secondaryStat": 76
+        },
+        {
+          "id": "champ-lb-r1-m3-A-4",
+          "name": "tex",
+          "teamSide": "A",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 18,
+          "deaths": 14,
+          "assists": 3,
+          "primaryStat": 221,
+          "damage": 141,
+          "secondaryStat": 69
+        }
+      ],
+      "playersB": [
+        {
+          "id": "champ-lb-r1-m3-B-0",
+          "name": "zekken",
+          "teamSide": "B",
+          "role": "Duelista",
+          "championOrAgent": "Jett",
+          "kills": 13,
+          "deaths": 14,
+          "assists": 4,
+          "primaryStat": 168,
+          "damage": 108,
+          "secondaryStat": 54
+        },
+        {
+          "id": "champ-lb-r1-m3-B-1",
+          "name": "Sacy",
+          "teamSide": "B",
+          "role": "Iniciador",
+          "championOrAgent": "Breach",
+          "kills": 15,
+          "deaths": 17,
+          "assists": 7,
+          "primaryStat": 180,
+          "damage": 115,
+          "secondaryStat": 67
+        },
+        {
+          "id": "champ-lb-r1-m3-B-2",
+          "name": "johnqt",
+          "teamSide": "B",
+          "role": "Controlador",
+          "championOrAgent": "Viper",
+          "kills": 15,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": 216,
+          "damage": 138,
+          "secondaryStat": 57
+        },
+        {
+          "id": "champ-lb-r1-m3-B-3",
+          "name": "Zellsis",
+          "teamSide": "B",
+          "role": "Centinela",
+          "championOrAgent": "Chamber",
+          "kills": 14,
+          "deaths": 16,
+          "assists": 4,
+          "primaryStat": 201,
+          "damage": 129,
+          "secondaryStat": 56
+        },
+        {
+          "id": "champ-lb-r1-m3-B-4",
+          "name": "tenz",
+          "teamSide": "B",
+          "role": "Flex",
+          "championOrAgent": "Tejo",
+          "kills": 11,
+          "deaths": 19,
+          "assists": 5,
+          "primaryStat": 185,
+          "damage": 118,
+          "secondaryStat": 71
+        }
+      ],
+      "economyCurve": [
+        {
+          "step": 0,
+          "label": "R0",
+          "diff": 0
+        },
+        {
+          "step": 1,
+          "label": "R1",
+          "diff": 2634
+        },
+        {
+          "step": 2,
+          "label": "R2",
+          "diff": 189
+        },
+        {
+          "step": 3,
+          "label": "R3",
+          "diff": 2553
+        },
+        {
+          "step": 4,
+          "label": "R4",
+          "diff": 466
+        },
+        {
+          "step": 5,
+          "label": "R5",
+          "diff": -2129
+        },
+        {
+          "step": 6,
+          "label": "R6",
+          "diff": -5062
+        },
+        {
+          "step": 7,
+          "label": "R7",
+          "diff": -3063
+        },
+        {
+          "step": 8,
+          "label": "R8",
+          "diff": -1043
+        },
+        {
+          "step": 9,
+          "label": "R9",
+          "diff": 803
+        },
+        {
+          "step": 10,
+          "label": "R10",
+          "diff": 2697
+        },
+        {
+          "step": 11,
+          "label": "R11",
+          "diff": 4550
+        },
+        {
+          "step": 12,
+          "label": "R12",
+          "diff": 7269
+        },
+        {
+          "step": 13,
+          "label": "R13",
+          "diff": 9714
+        },
+        {
+          "step": 14,
+          "label": "R14",
+          "diff": 12019
+        },
+        {
+          "step": 15,
+          "label": "R15",
+          "diff": 14718
+        },
+        {
+          "step": 16,
+          "label": "R16",
+          "diff": 12554
+        },
+        {
+          "step": 17,
+          "label": "R17",
+          "diff": 15333
+        },
+        {
+          "step": 18,
+          "label": "R18",
+          "diff": 12735
+        },
+        {
+          "step": 19,
+          "label": "R19",
+          "diff": 9978
+        },
+        {
+          "step": 20,
+          "label": "R20",
+          "diff": 8037
+        },
+        {
+          "step": 21,
+          "label": "R21",
+          "diff": 10768
+        },
+        {
+          "step": 22,
+          "label": "R22",
+          "diff": 8635
+        },
+        {
+          "step": 23,
+          "label": "R23",
+          "diff": 5651
+        },
+        {
+          "step": 24,
+          "label": "R24",
+          "diff": 2865
+        }
+      ],
+      "events": [
+        {
+          "id": "champ-lb-r1-m3-r1",
+          "timeLabel": "Ronda 1",
+          "step": 1,
+          "teamSide": "A",
+          "type": "round_win",
+          "title": "Ronda de pistolas · LEV",
+          "detail": "Inicio sólido en Sunset asegurando la ventaja económica inicial."
+        },
+        {
+          "id": "champ-lb-r1-m3-r7",
+          "timeLabel": "Ronda 7",
+          "step": 7,
+          "teamSide": "A",
+          "type": "eco_round",
+          "title": "Ronda económica ganada (Thrifty)",
+          "detail": "LEV rompe la racha rival con compra ligera."
+        },
+        {
+          "id": "champ-lb-r1-m3-r13",
+          "timeLabel": "Ronda 13",
+          "step": 13,
+          "teamSide": "A",
+          "type": "spike_plant",
+          "title": "Cambio de bando · Planta de Spike en A",
+          "detail": "LEV domina el post-plant tras el descanso."
+        },
+        {
+          "id": "champ-lb-r1-m3-r17",
+          "timeLabel": "Ronda 17",
+          "step": 17,
+          "teamSide": "A",
+          "type": "spike_defuse",
+          "title": "Desactivación al límite (0.4s)",
+          "detail": "Retake coordinado en sitio B para evitar el punto de partido."
+        },
+        {
+          "id": "champ-lb-r1-m3-r24",
+          "timeLabel": "Ronda 24",
+          "step": 24,
+          "teamSide": "B",
+          "type": "ace",
+          "title": "Cierre de mapa · zekken",
+          "detail": "SEN sella Sunset (13-11)."
+        }
+      ]
+    }
+  ]
+}

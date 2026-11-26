@@ -1,0 +1,1730 @@
+{
+  "updatedAt": "2026-11-26T15:00:24.970Z",
+  "sourceMode": "local-backup",
+  "venues": [
+    {
+      "id": "seoul",
+      "city": "Seúl",
+      "country": "Corea del Sur",
+      "arena": "LoL Park · Sangam Colosseum",
+      "lat": 37.5665,
+      "lng": 126.978,
+      "timezone": "Asia/Seoul",
+      "leagues": [
+        "LCK",
+        "VCT Pacific"
+      ],
+      "description": "Sede principal de la LCK y eliminatorias de VCT Pacific en el corazón de Jongno."
+    },
+    {
+      "id": "berlin",
+      "city": "Berlín",
+      "country": "Alemania",
+      "arena": "Riot Games Arena EMEA",
+      "lat": 52.52,
+      "lng": 13.405,
+      "timezone": "Europe/Berlin",
+      "leagues": [
+        "LEC",
+        "VCT EMEA"
+      ],
+      "description": "Estudio europeo en Adlershof para la temporada regular y playoffs de LEC y VCT EMEA."
+    },
+    {
+      "id": "los-angeles",
+      "city": "Los Ángeles",
+      "country": "Estados Unidos",
+      "arena": "Riot Games Arena LA",
+      "lat": 34.0522,
+      "lng": -118.2437,
+      "timezone": "America/Los_Angeles",
+      "leagues": [
+        "LCS",
+        "VCT Americas"
+      ],
+      "description": "Sede oficial de LCS y VCT Americas en el oeste de Los Ángeles."
+    },
+    {
+      "id": "london",
+      "city": "Londres",
+      "country": "Reino Unido",
+      "arena": "The O2 Arena",
+      "lat": 51.503,
+      "lng": 0.0032,
+      "timezone": "Europe/London",
+      "leagues": [
+        "Worlds"
+      ],
+      "description": "Escenario de la fase final internacional de League of Legends Worlds."
+    },
+    {
+      "id": "paris",
+      "city": "París",
+      "country": "Francia",
+      "arena": "Adidas Arena · Porte de la Chapelle",
+      "lat": 48.8994,
+      "lng": 2.3608,
+      "timezone": "Europe/Paris",
+      "leagues": [
+        "Champions"
+      ],
+      "description": "Sede europea para las eliminatorias globales de VALORANT Champions."
+    },
+    {
+      "id": "shanghai",
+      "city": "Shanghái",
+      "country": "China",
+      "arena": "Mercedes-Benz Arena",
+      "lat": 31.1897,
+      "lng": 121.491,
+      "timezone": "Asia/Shanghai",
+      "leagues": [
+        "Masters"
+      ],
+      "description": "Recinto internacional de VCT Masters en Pudong con capacidad para 18.000 espectadores."
+    },
+    {
+      "id": "madrid",
+      "city": "Madrid",
+      "country": "España",
+      "arena": "Madrid Arena · Casa de Campo",
+      "lat": 40.4138,
+      "lng": -3.7385,
+      "timezone": "Europe/Madrid",
+      "leagues": [
+        "Masters"
+      ],
+      "description": "Sede ibérica destacada de eventos internacionales de VALORANT."
+    },
+    {
+      "id": "tokyo",
+      "city": "Tokio",
+      "country": "Japón",
+      "arena": "Makuhari Messe",
+      "lat": 35.6484,
+      "lng": 140.0346,
+      "timezone": "Asia/Tokyo",
+      "leagues": [
+        "VCT Pacific",
+        "Masters"
+      ],
+      "description": "Gran recinto en Chiba para finales regionales y eventos Masters en Asia."
+    }
+  ],
+  "leagues": [
+    {
+      "id": "worlds",
+      "name": "Worlds",
+      "game": "lol",
+      "region": "Global",
+      "venueId": "london"
+    },
+    {
+      "id": "lec",
+      "name": "LEC",
+      "game": "lol",
+      "region": "EMEA",
+      "venueId": "berlin"
+    },
+    {
+      "id": "lck",
+      "name": "LCK",
+      "game": "lol",
+      "region": "KR",
+      "venueId": "seoul"
+    },
+    {
+      "id": "lcs",
+      "name": "LCS",
+      "game": "lol",
+      "region": "NA",
+      "venueId": "los-angeles"
+    },
+    {
+      "id": "champions",
+      "name": "Champions",
+      "game": "valorant",
+      "region": "Global",
+      "venueId": "paris"
+    },
+    {
+      "id": "masters",
+      "name": "Masters",
+      "game": "valorant",
+      "region": "Global",
+      "venueId": "shanghai"
+    },
+    {
+      "id": "vct-emea",
+      "name": "VCT EMEA",
+      "game": "valorant",
+      "region": "EMEA",
+      "venueId": "berlin"
+    },
+    {
+      "id": "vct-americas",
+      "name": "VCT Americas",
+      "game": "valorant",
+      "region": "Americas",
+      "venueId": "los-angeles"
+    },
+    {
+      "id": "vct-pacific",
+      "name": "VCT Pacific",
+      "game": "valorant",
+      "region": "Pacific",
+      "venueId": "tokyo"
+    }
+  ],
+  "tournaments": [
+    {
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "leagueId": "worlds",
+      "game": "lol",
+      "venueId": "london",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Cuartos de Final",
+          "label": "Cuartos de Final",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "worlds-qf-1",
+            "worlds-qf-2",
+            "worlds-qf-3",
+            "worlds-qf-4"
+          ]
+        },
+        {
+          "id": "upper-2-Semifinal",
+          "label": "Semifinal",
+          "group": "upper",
+          "order": 2,
+          "seriesIds": [
+            "worlds-sf-1",
+            "worlds-sf-2"
+          ]
+        },
+        {
+          "id": "final-3-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 3,
+          "seriesIds": [
+            "worlds-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "leagueId": "champions",
+      "game": "valorant",
+      "venueId": "paris",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Upper Semifinal",
+          "label": "Upper Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "champ-ub-sf1",
+            "champ-ub-sf2"
+          ]
+        },
+        {
+          "id": "upper-2-Upper Final",
+          "label": "Upper Final",
+          "group": "upper",
+          "order": 2,
+          "seriesIds": [
+            "champ-ub-f"
+          ]
+        },
+        {
+          "id": "lower-1-Lower Round 1",
+          "label": "Lower Round 1",
+          "group": "lower",
+          "order": 1,
+          "seriesIds": [
+            "champ-lb-r1"
+          ]
+        },
+        {
+          "id": "lower-2-Lower Final",
+          "label": "Lower Final",
+          "group": "lower",
+          "order": 2,
+          "seriesIds": [
+            "champ-lb-f"
+          ]
+        },
+        {
+          "id": "final-3-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 3,
+          "seriesIds": [
+            "champ-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "lec-season-finals",
+      "tournamentName": "LEC Season Finals · Berlín",
+      "leagueId": "lec",
+      "game": "lol",
+      "venueId": "berlin",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Upper Semifinal",
+          "label": "Upper Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "lec-ub-1",
+            "lec-ub-2"
+          ]
+        },
+        {
+          "id": "lower-1-Lower Final",
+          "label": "Lower Final",
+          "group": "lower",
+          "order": 1,
+          "seriesIds": [
+            "lec-lb-1"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "lec-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "lck-playoffs",
+      "tournamentName": "LCK Playoffs · Seúl",
+      "leagueId": "lck",
+      "game": "lol",
+      "venueId": "seoul",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Upper Semifinal",
+          "label": "Upper Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "lck-ub-1",
+            "lck-ub-2"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "lck-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "lcs-championship",
+      "tournamentName": "LCS Championship · Los Ángeles",
+      "leagueId": "lcs",
+      "game": "lol",
+      "venueId": "los-angeles",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Semifinal",
+          "label": "Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "lcs-sf-1"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "lcs-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "vct-emea-playoffs",
+      "tournamentName": "VCT EMEA Playoffs · Berlín",
+      "leagueId": "vct-emea",
+      "game": "valorant",
+      "venueId": "berlin",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Upper Semifinal",
+          "label": "Upper Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "emea-ub-1",
+            "emea-ub-2"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "emea-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "vct-americas-playoffs",
+      "tournamentName": "VCT Americas Playoffs · LA",
+      "leagueId": "vct-americas",
+      "game": "valorant",
+      "venueId": "los-angeles",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Upper Final",
+          "label": "Upper Final",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "amer-ub-1"
+          ]
+        },
+        {
+          "id": "lower-1-Lower Final",
+          "label": "Lower Final",
+          "group": "lower",
+          "order": 1,
+          "seriesIds": [
+            "amer-lb-1"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "amer-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "vct-masters-shanghai",
+      "tournamentName": "VCT Masters Shanghái",
+      "leagueId": "masters",
+      "game": "valorant",
+      "venueId": "shanghai",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "upper-1-Semifinal",
+          "label": "Semifinal",
+          "group": "upper",
+          "order": 1,
+          "seriesIds": [
+            "masters-sf-1"
+          ]
+        },
+        {
+          "id": "final-2-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 2,
+          "seriesIds": [
+            "masters-gf"
+          ]
+        }
+      ]
+    },
+    {
+      "tournamentId": "vct-pacific-playoffs",
+      "tournamentName": "VCT Pacific Playoffs · Tokio",
+      "leagueId": "vct-pacific",
+      "game": "valorant",
+      "venueId": "tokyo",
+      "season": "2026",
+      "rounds": [
+        {
+          "id": "final-1-Gran Final",
+          "label": "Gran Final",
+          "group": "final",
+          "order": 1,
+          "seriesIds": [
+            "pac-gf"
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "worlds-qf-1",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Cuartos de Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "worlds-sf-1",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-24T15:00:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "t1",
+        "name": "T1",
+        "shortName": "T1",
+        "region": "LCK",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "tes",
+        "name": "Top Esports",
+        "shortName": "TES",
+        "region": "LPL",
+        "seed": 2
+      },
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "t1",
+      "featuredRank": 2,
+      "mvp": {
+        "playerName": "Faker",
+        "teamShort": "T1",
+        "championOrAgent": "Azir",
+        "kda": "6.8 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "742"
+      }
+    },
+    {
+      "id": "worlds-qf-2",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Cuartos de Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 1,
+      "nextSeriesId": "worlds-sf-1",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-25T09:00:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "gen",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "LCK",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "fly",
+        "name": "FlyQuest",
+        "shortName": "FLY",
+        "region": "LCS",
+        "seed": 1
+      },
+      "scoreA": 3,
+      "scoreB": 2,
+      "winnerId": "gen",
+      "featuredRank": 3,
+      "mvp": {
+        "playerName": "Chovy",
+        "teamShort": "GEN",
+        "championOrAgent": "Smolder",
+        "kda": "8.2 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "815"
+      }
+    },
+    {
+      "id": "worlds-qf-3",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Cuartos de Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 2,
+      "nextSeriesId": "worlds-sf-2",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-25T17:00:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "blg",
+        "name": "Bilibili Gaming",
+        "shortName": "BLG",
+        "region": "LPL",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "g2",
+        "name": "G2 Esports",
+        "shortName": "G2",
+        "region": "LEC",
+        "seed": 1
+      },
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "blg",
+      "mvp": {
+        "playerName": "Bin",
+        "teamShort": "BLG",
+        "championOrAgent": "Jax",
+        "kda": "5.4 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "698"
+      }
+    },
+    {
+      "id": "worlds-qf-4",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Cuartos de Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 3,
+      "nextSeriesId": "worlds-sf-2",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-26T03:00:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "hle",
+        "name": "Hanwha Life Esports",
+        "shortName": "HLE",
+        "region": "LCK",
+        "seed": 3
+      },
+      "teamB": {
+        "id": "fnc",
+        "name": "Fnatic",
+        "shortName": "FNC",
+        "region": "LEC",
+        "seed": 2
+      },
+      "scoreA": 3,
+      "scoreB": 0,
+      "winnerId": "hle",
+      "mvp": {
+        "playerName": "Viper",
+        "teamShort": "HLE",
+        "championOrAgent": "Kai'Sa",
+        "kda": "9.5 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "790"
+      }
+    },
+    {
+      "id": "worlds-sf-1",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "nextSeriesId": "worlds-gf",
+      "format": "Bo5",
+      "status": "live",
+      "startTime": "2026-11-26T13:30:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "t1",
+        "name": "T1",
+        "shortName": "T1",
+        "region": "LCK",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "gen",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "LCK",
+        "seed": 2
+      },
+      "scoreA": 2,
+      "scoreB": 1,
+      "featuredRank": 1,
+      "mvp": {
+        "playerName": "Gumayusi",
+        "teamShort": "T1",
+        "championOrAgent": "Xayah",
+        "kda": "7.1 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "765"
+      }
+    },
+    {
+      "id": "worlds-sf-2",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Playoffs",
+      "roundLabel": "Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 1,
+      "nextSeriesId": "worlds-gf",
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-26T19:30:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "blg",
+        "name": "Bilibili Gaming",
+        "shortName": "BLG",
+        "region": "LPL",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "hle",
+        "name": "Hanwha Life Esports",
+        "shortName": "HLE",
+        "region": "LCK",
+        "seed": 3
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "worlds-gf",
+      "game": "lol",
+      "leagueId": "worlds",
+      "leagueName": "Worlds",
+      "tournamentId": "worlds-2026",
+      "tournamentName": "Worlds 2026 · Knockout Stage",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 3,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-28T19:00:24.970Z",
+      "venueId": "london",
+      "city": "Londres",
+      "teamA": {
+        "id": "t1",
+        "name": "T1",
+        "shortName": "T1",
+        "region": "LCK",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "blg",
+        "name": "Bilibili Gaming",
+        "shortName": "BLG",
+        "region": "LPL",
+        "seed": 1
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "champ-ub-sf1",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "champ-ub-f",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-25T11:00:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "th",
+      "featuredRank": 4,
+      "mvp": {
+        "playerName": "Wo0t",
+        "teamShort": "TH",
+        "championOrAgent": "Neon",
+        "kda": "1.42 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "268"
+      }
+    },
+    {
+      "id": "champ-ub-sf2",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 1,
+      "nextSeriesId": "champ-ub-f",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-25T15:00:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "edg",
+        "name": "EDward Gaming",
+        "shortName": "EDG",
+        "region": "CN",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "sen",
+        "name": "Sentinels",
+        "shortName": "SEN",
+        "region": "Americas",
+        "seed": 1
+      },
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "edg",
+      "mvp": {
+        "playerName": "ZmjjKK",
+        "teamShort": "EDG",
+        "championOrAgent": "Jett",
+        "kda": "1.65 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "294"
+      }
+    },
+    {
+      "id": "champ-ub-f",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "nextSeriesId": "champ-gf",
+      "format": "Bo3",
+      "status": "live",
+      "startTime": "2026-11-26T14:12:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "edg",
+        "name": "EDward Gaming",
+        "shortName": "EDG",
+        "region": "CN",
+        "seed": 1
+      },
+      "scoreA": 1,
+      "scoreB": 1,
+      "featuredRank": 1,
+      "mvp": {
+        "playerName": "MiniBoo",
+        "teamShort": "TH",
+        "championOrAgent": "Raze",
+        "kda": "1.38 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "261"
+      }
+    },
+    {
+      "id": "champ-lb-r1",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Playoffs",
+      "roundLabel": "Lower Round 1",
+      "bracketGroup": "lower",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "champ-lb-f",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-26T06:00:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "sen",
+        "name": "Sentinels",
+        "shortName": "SEN",
+        "region": "Americas",
+        "seed": 1
+      },
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "lev",
+      "mvp": {
+        "playerName": "aspas",
+        "teamShort": "LEV",
+        "championOrAgent": "Jett",
+        "kda": "1.51 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "282"
+      }
+    },
+    {
+      "id": "champ-lb-f",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Playoffs",
+      "roundLabel": "Lower Final",
+      "bracketGroup": "lower",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "nextSeriesId": "champ-gf",
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T09:00:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "prx",
+        "name": "Paper Rex",
+        "shortName": "PRX",
+        "region": "Pacific",
+        "seed": 1
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "champ-gf",
+      "game": "valorant",
+      "leagueId": "champions",
+      "leagueName": "Champions",
+      "tournamentId": "champions-2026",
+      "tournamentName": "VALORANT Champions París",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 3,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-28T11:00:24.970Z",
+      "venueId": "paris",
+      "city": "París",
+      "teamA": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "lec-ub-1",
+      "game": "lol",
+      "leagueId": "lec",
+      "leagueName": "LEC",
+      "tournamentId": "lec-season-finals",
+      "tournamentName": "LEC Season Finals · Berlín",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "lec-gf",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-25T03:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "g2",
+        "name": "G2 Esports",
+        "shortName": "G2",
+        "region": "LEC",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "mdk",
+        "name": "Movistar KOI",
+        "shortName": "MDK",
+        "region": "LEC",
+        "seed": 3
+      },
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "g2",
+      "mvp": {
+        "playerName": "Caps",
+        "teamShort": "G2",
+        "championOrAgent": "Orianna",
+        "kda": "7.4 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "754"
+      }
+    },
+    {
+      "id": "lec-ub-2",
+      "game": "lol",
+      "leagueId": "lec",
+      "leagueName": "LEC",
+      "tournamentId": "lec-season-finals",
+      "tournamentName": "LEC Season Finals · Berlín",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 1,
+      "nextSeriesId": "lec-gf",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-25T21:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "fnc",
+        "name": "Fnatic",
+        "shortName": "FNC",
+        "region": "LEC",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "bds",
+        "name": "Team BDS",
+        "shortName": "BDS",
+        "region": "LEC",
+        "seed": 4
+      },
+      "scoreA": 3,
+      "scoreB": 2,
+      "winnerId": "fnc",
+      "mvp": {
+        "playerName": "Razork",
+        "teamShort": "FNC",
+        "championOrAgent": "Vi",
+        "kda": "5.9 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "580"
+      }
+    },
+    {
+      "id": "lec-lb-1",
+      "game": "lol",
+      "leagueId": "lec",
+      "leagueName": "LEC",
+      "tournamentId": "lec-season-finals",
+      "tournamentName": "LEC Season Finals · Berlín",
+      "stage": "Playoffs",
+      "roundLabel": "Lower Final",
+      "bracketGroup": "lower",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "lec-gf",
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-26T22:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "mdk",
+        "name": "Movistar KOI",
+        "shortName": "MDK",
+        "region": "LEC",
+        "seed": 3
+      },
+      "teamB": {
+        "id": "bds",
+        "name": "Team BDS",
+        "shortName": "BDS",
+        "region": "LEC",
+        "seed": 4
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "lec-gf",
+      "game": "lol",
+      "leagueId": "lec",
+      "leagueName": "LEC",
+      "tournamentId": "lec-season-finals",
+      "tournamentName": "LEC Season Finals · Berlín",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T22:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "g2",
+        "name": "G2 Esports",
+        "shortName": "G2",
+        "region": "LEC",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "fnc",
+        "name": "Fnatic",
+        "shortName": "FNC",
+        "region": "LEC",
+        "seed": 2
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "lck-ub-1",
+      "game": "lol",
+      "leagueId": "lck",
+      "leagueName": "LCK",
+      "tournamentId": "lck-playoffs",
+      "tournamentName": "LCK Playoffs · Seúl",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "lck-gf",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-24T23:00:24.970Z",
+      "venueId": "seoul",
+      "city": "Seúl",
+      "teamA": {
+        "id": "gen",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "LCK",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "dk",
+        "name": "Dplus KIA",
+        "shortName": "DK",
+        "region": "LCK",
+        "seed": 4
+      },
+      "scoreA": 3,
+      "scoreB": 0,
+      "winnerId": "gen",
+      "mvp": {
+        "playerName": "Canyon",
+        "teamShort": "GEN",
+        "championOrAgent": "Nidalee",
+        "kda": "9.0 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "672"
+      }
+    },
+    {
+      "id": "lck-ub-2",
+      "game": "lol",
+      "leagueId": "lck",
+      "leagueName": "LCK",
+      "tournamentId": "lck-playoffs",
+      "tournamentName": "LCK Playoffs · Seúl",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 1,
+      "nextSeriesId": "lck-gf",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-26T00:00:24.970Z",
+      "venueId": "seoul",
+      "city": "Seúl",
+      "teamA": {
+        "id": "t1",
+        "name": "T1",
+        "shortName": "T1",
+        "region": "LCK",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "kt",
+        "name": "KT Rolster",
+        "shortName": "KT",
+        "region": "LCK",
+        "seed": 5
+      },
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "t1",
+      "mvp": {
+        "playerName": "Keria",
+        "teamShort": "T1",
+        "championOrAgent": "Renata Glasc",
+        "kda": "8.4 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "360"
+      }
+    },
+    {
+      "id": "lck-gf",
+      "game": "lol",
+      "leagueId": "lck",
+      "leagueName": "LCK",
+      "tournamentId": "lck-playoffs",
+      "tournamentName": "LCK Playoffs · Seúl",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T03:00:24.970Z",
+      "venueId": "seoul",
+      "city": "Seúl",
+      "teamA": {
+        "id": "gen",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "LCK",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "t1",
+        "name": "T1",
+        "shortName": "T1",
+        "region": "LCK",
+        "seed": 1
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "lcs-sf-1",
+      "game": "lol",
+      "leagueId": "lcs",
+      "leagueName": "LCS",
+      "tournamentId": "lcs-championship",
+      "tournamentName": "LCS Championship · Los Ángeles",
+      "stage": "Playoffs",
+      "roundLabel": "Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "lcs-gf",
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-25T13:00:24.970Z",
+      "venueId": "los-angeles",
+      "city": "Los Ángeles",
+      "teamA": {
+        "id": "fly",
+        "name": "FlyQuest",
+        "shortName": "FLY",
+        "region": "LCS",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "c9",
+        "name": "Cloud9",
+        "shortName": "C9",
+        "region": "LCS",
+        "seed": 3
+      },
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "fly",
+      "mvp": {
+        "playerName": "Inspired",
+        "teamShort": "FLY",
+        "championOrAgent": "Viego",
+        "kda": "6.3 KDA",
+        "metricLabel": "DPM",
+        "metricValue": "612"
+      }
+    },
+    {
+      "id": "lcs-gf",
+      "game": "lol",
+      "leagueId": "lcs",
+      "leagueName": "LCS",
+      "tournamentId": "lcs-championship",
+      "tournamentName": "LCS Championship · Los Ángeles",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T17:00:24.970Z",
+      "venueId": "los-angeles",
+      "city": "Los Ángeles",
+      "teamA": {
+        "id": "fly",
+        "name": "FlyQuest",
+        "shortName": "FLY",
+        "region": "LCS",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "tl",
+        "name": "Team Liquid",
+        "shortName": "TL",
+        "region": "LCS",
+        "seed": 2
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "emea-ub-1",
+      "game": "valorant",
+      "leagueId": "vct-emea",
+      "leagueName": "VCT EMEA",
+      "tournamentId": "vct-emea-playoffs",
+      "tournamentName": "VCT EMEA Playoffs · Berlín",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "emea-gf",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-25T20:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "fnc-v",
+        "name": "Fnatic",
+        "shortName": "FNC",
+        "region": "EMEA",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "kc",
+        "name": "Karmine Corp",
+        "shortName": "KC",
+        "region": "EMEA",
+        "seed": 3
+      },
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnc-v",
+      "mvp": {
+        "playerName": "Derke",
+        "teamShort": "FNC",
+        "championOrAgent": "Yoru",
+        "kda": "1.55 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "276"
+      }
+    },
+    {
+      "id": "emea-ub-2",
+      "game": "valorant",
+      "leagueId": "vct-emea",
+      "leagueName": "VCT EMEA",
+      "tournamentId": "vct-emea-playoffs",
+      "tournamentName": "VCT EMEA Playoffs · Berlín",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 1,
+      "nextSeriesId": "emea-gf",
+      "format": "Bo3",
+      "status": "upcoming",
+      "startTime": "2026-11-26T18:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "navi",
+        "name": "Natus Vincere",
+        "shortName": "NAVI",
+        "region": "EMEA",
+        "seed": 4
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "emea-gf",
+      "game": "valorant",
+      "leagueId": "vct-emea",
+      "leagueName": "VCT EMEA",
+      "tournamentId": "vct-emea-playoffs",
+      "tournamentName": "VCT EMEA Playoffs · Berlín",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-28T01:00:24.970Z",
+      "venueId": "berlin",
+      "city": "Berlín",
+      "teamA": {
+        "id": "fnc-v",
+        "name": "Fnatic",
+        "shortName": "FNC",
+        "region": "EMEA",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "amer-ub-1",
+      "game": "valorant",
+      "leagueId": "vct-americas",
+      "leagueName": "VCT Americas",
+      "tournamentId": "vct-americas-playoffs",
+      "tournamentName": "VCT Americas Playoffs · LA",
+      "stage": "Playoffs",
+      "roundLabel": "Upper Final",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "amer-gf",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-26T05:00:24.970Z",
+      "venueId": "los-angeles",
+      "city": "Los Ángeles",
+      "teamA": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "g2-v",
+        "name": "G2 Esports",
+        "shortName": "G2",
+        "region": "Americas",
+        "seed": 3
+      },
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "lev",
+      "mvp": {
+        "playerName": "aspas",
+        "teamShort": "LEV",
+        "championOrAgent": "Raze",
+        "kda": "1.48 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "289"
+      }
+    },
+    {
+      "id": "amer-lb-1",
+      "game": "valorant",
+      "leagueId": "vct-americas",
+      "leagueName": "VCT Americas",
+      "tournamentId": "vct-americas-playoffs",
+      "tournamentName": "VCT Americas Playoffs · LA",
+      "stage": "Playoffs",
+      "roundLabel": "Lower Final",
+      "bracketGroup": "lower",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "amer-gf",
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T00:00:24.970Z",
+      "venueId": "los-angeles",
+      "city": "Los Ángeles",
+      "teamA": {
+        "id": "sen",
+        "name": "Sentinels",
+        "shortName": "SEN",
+        "region": "Americas",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "nrg",
+        "name": "NRG",
+        "shortName": "NRG",
+        "region": "Americas",
+        "seed": 4
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "amer-gf",
+      "game": "valorant",
+      "leagueId": "vct-americas",
+      "leagueName": "VCT Americas",
+      "tournamentId": "vct-americas-playoffs",
+      "tournamentName": "VCT Americas Playoffs · LA",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-28T05:00:24.970Z",
+      "venueId": "los-angeles",
+      "city": "Los Ángeles",
+      "teamA": {
+        "id": "lev",
+        "name": "Leviatán",
+        "shortName": "LEV",
+        "region": "Americas",
+        "seed": 2
+      },
+      "teamB": {
+        "id": "sen",
+        "name": "Sentinels",
+        "shortName": "SEN",
+        "region": "Americas",
+        "seed": 1
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    },
+    {
+      "id": "masters-sf-1",
+      "game": "valorant",
+      "leagueId": "masters",
+      "leagueName": "Masters",
+      "tournamentId": "vct-masters-shanghai",
+      "tournamentName": "VCT Masters Shanghái",
+      "stage": "Playoffs",
+      "roundLabel": "Semifinal",
+      "bracketGroup": "upper",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "nextSeriesId": "masters-gf",
+      "format": "Bo3",
+      "status": "finished",
+      "startTime": "2026-11-25T07:00:24.970Z",
+      "venueId": "shanghai",
+      "city": "Shanghái",
+      "teamA": {
+        "id": "gen-v",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "Pacific",
+        "seed": 3
+      },
+      "teamB": {
+        "id": "g2-v",
+        "name": "G2 Esports",
+        "shortName": "G2",
+        "region": "Americas",
+        "seed": 3
+      },
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "gen-v",
+      "mvp": {
+        "playerName": "t3xture",
+        "teamShort": "GEN",
+        "championOrAgent": "Jett",
+        "kda": "1.61 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "279"
+      }
+    },
+    {
+      "id": "masters-gf",
+      "game": "valorant",
+      "leagueId": "masters",
+      "leagueName": "Masters",
+      "tournamentId": "vct-masters-shanghai",
+      "tournamentName": "VCT Masters Shanghái",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 2,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "finished",
+      "startTime": "2026-11-26T01:00:24.970Z",
+      "venueId": "madrid",
+      "city": "Madrid",
+      "teamA": {
+        "id": "gen-v",
+        "name": "Gen.G",
+        "shortName": "GEN",
+        "region": "Pacific",
+        "seed": 3
+      },
+      "teamB": {
+        "id": "th",
+        "name": "Team Heretics",
+        "shortName": "TH",
+        "region": "EMEA",
+        "seed": 2
+      },
+      "scoreA": 3,
+      "scoreB": 2,
+      "winnerId": "gen-v",
+      "featuredRank": 5,
+      "mvp": {
+        "playerName": "Meteor",
+        "teamShort": "GEN",
+        "championOrAgent": "Cypher",
+        "kda": "1.37 K/D",
+        "metricLabel": "ACS",
+        "metricValue": "248"
+      }
+    },
+    {
+      "id": "pac-gf",
+      "game": "valorant",
+      "leagueId": "vct-pacific",
+      "leagueName": "VCT Pacific",
+      "tournamentId": "vct-pacific-playoffs",
+      "tournamentName": "VCT Pacific Playoffs · Tokio",
+      "stage": "Gran Final",
+      "roundLabel": "Gran Final",
+      "bracketGroup": "final",
+      "bracketRoundOrder": 1,
+      "bracketSlot": 0,
+      "format": "Bo5",
+      "status": "upcoming",
+      "startTime": "2026-11-27T06:00:24.970Z",
+      "venueId": "tokyo",
+      "city": "Tokio",
+      "teamA": {
+        "id": "prx",
+        "name": "Paper Rex",
+        "shortName": "PRX",
+        "region": "Pacific",
+        "seed": 1
+      },
+      "teamB": {
+        "id": "drx",
+        "name": "DRX",
+        "shortName": "DRX",
+        "region": "Pacific",
+        "seed": 2
+      },
+      "scoreA": 0,
+      "scoreB": 0
+    }
+  ]
+}
