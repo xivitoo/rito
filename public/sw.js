@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'rito-v1';
+const CACHE_VERSION = 'rito-v2';
 const DATA_CACHE = 'rito-data-v1';
 
 self.addEventListener('install', (event) => {
@@ -10,8 +10,8 @@ self.addEventListener('install', (event) => {
     new URL('pwa-192x192.png', scopeUrl).href,
     new URL('pwa-512x512.png', scopeUrl).href,
     new URL('apple-touch-icon.png', scopeUrl).href,
-    new URL('icon.svg', scopeUrl).href,
-    new URL('assets/aistudio/rito_8868dc38.jpg', scopeUrl).href,
+    new URL('favicon-32x32.png', scopeUrl).href,
+    new URL('assets/aistudio/Gemini_Generated_Image_p45fqfp45fqfp45f_54ff0a91.jpg', scopeUrl).href,
   ];
 
   event.waitUntil(

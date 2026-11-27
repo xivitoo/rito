@@ -1,14 +1,35 @@
 import {LOGO_PATH, QUICK_PICK_FILTERS} from '../constants';
-import type {GameFilter, LeagueInfo} from '../types';
+import type {GameFilter, LeagueInfo, SeriesSummary, TournamentBracket} from '../types';
 
 export interface LeaguePickerOptions {
   root: HTMLElement;
   leagues: LeagueInfo[];
+  tournaments: TournamentBracket[];
+  series: SeriesSummary[];
   isInitialOnboarding: boolean;
   currentGame: GameFilter;
   currentLeague: string;
-  onSelect: (game: GameFilter, leagueId: string) => void;
+  currentTournamentId: string | null;
+  onSelect: (game: GameFilter, leagueId: string, tournamentId: string | null) => void;
   onClose?: () => void;
+}
+
+interface PickerItem {
+  id: string;
+  label: string;
+  subtitle: string;
+  badge: string;
+  game: GameFilter;
+  leagueId: string;
+  tournamentId: string | null;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
 export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
@@ -17,7 +38,12 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-[#1e2432]/92 backdrop-blur-md';
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Selector de juego y liga');
+  overlay.setAttribute(
+    'aria-label',
+    opts.isInitialOnboarding ? 'Elige tu juego' : 'Selector de torneos'
+  );
+
+  const gameTitleLabel = opts.currentGame === 'lol' ? 'League of Legends' : 'VALORANT';
 
   const panel = document.createElement('div');
   panel.className =
@@ -38,21 +64,33 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     </div>
     <div class="p-5 flex flex-col gap-4 overflow-y-auto native-scroll">
       <div>
-        <label for="league-picker-search" class="sr-only">Buscar liga, torneo o juego</label>
+        <label for="league-picker-search" class="sr-only">${
+          opts.isInitialOnboarding
+            ? 'Buscar juego o torneo'
+            : `Buscar torneo de ${gameTitleLabel}`
+        }</label>
         <div class="relative">
           <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
           <input
             id="league-picker-search"
             type="search"
             autocomplete="off"
-            placeholder="Buscar Worlds, LEC, LCK, Champions, VCT EMEA..."
+            placeholder="${
+              opts.isInitialOnboarding
+                ? 'Buscar LoL, VALORANT, Worlds, Champions...'
+                : `Buscar torneo de ${gameTitleLabel}...`
+            }"
             class="w-full h-11 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-[#93c5fd] transition"
           />
         </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Acceso rápido</p>
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${
+          opts.isInitialOnboarding
+            ? 'Elige un juego o torneo para empezar'
+            : `Torneos de ${gameTitleLabel}`
+        }</p>
         <div id="picker-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
     </div>
@@ -65,18 +103,123 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
   const grid = panel.querySelector<HTMLDivElement>('#picker-grid')!;
   const closeBtn = panel.querySelector<HTMLButtonElement>('[data-action="close"]');
 
-  // Merge quick picks + any extra leagues
-  const extraLeagues = opts.leagues
-    .filter((l) => !QUICK_PICK_FILTERS.some((q) => q.leagueId === l.id))
-    .map((l) => ({
-      id: l.id,
-      label: l.name,
-      subtitle: `${l.game === 'lol' ? 'League of Legends' : 'VALORANT'} · ${l.region}`,
-      game: l.game as GameFilter,
-      leagueId: l.id,
-    }));
+  const countByTournament = new Map<string, number>();
+  for (const s of opts.series) {
+    countByTournament.set(s.tournamentId, (countByTournament.get(s.tournamentId) || 0) + 1);
+  }
 
-  const allItems = [...QUICK_PICK_FILTERS, ...extraLeagues];
+  let allItems: PickerItem[] = [];
+
+  if (opts.isInitialOnboarding) {
+    // Onboarding: let user pick between LoL and VALORANT (never "Todos") + real tournaments
+    const gameCards: PickerItem[] = [
+      {
+        id: 'game-lol',
+        label: 'League of Legends',
+        subtitle: `${opts.series.filter((s) => s.game === 'lol').length} series disponibles`,
+        badge: 'LoL',
+        game: 'lol',
+        leagueId: 'all',
+        tournamentId: null,
+      },
+      {
+        id: 'game-val',
+        label: 'VALORANT',
+        subtitle: `${opts.series.filter((s) => s.game === 'valorant').length} series disponibles`,
+        badge: 'VAL',
+        game: 'valorant',
+        leagueId: 'all',
+        tournamentId: null,
+      },
+    ];
+
+    const realTournaments: PickerItem[] = opts.tournaments.map((t) => {
+      const n = countByTournament.get(t.tournamentId) || 0;
+      const lgName = opts.leagues.find((l) => l.id === t.leagueId)?.name || t.leagueId.toUpperCase();
+      return {
+        id: `t-${t.tournamentId}`,
+        label: t.tournamentName,
+        subtitle: `${lgName} · ${n} ${n === 1 ? 'serie' : 'series'}`,
+        badge: t.game === 'lol' ? 'LoL' : 'VAL',
+        game: t.game,
+        leagueId: 'all',
+        tournamentId: t.tournamentId,
+      };
+    });
+
+    const fallbackQuick =
+      realTournaments.length === 0
+        ? QUICK_PICK_FILTERS.filter((q) => q.leagueId !== 'all').map((q) => ({
+            id: q.id,
+            label: q.label,
+            subtitle: q.subtitle,
+            badge: q.game === 'lol' ? 'LoL' : 'VAL',
+            game: q.game,
+            leagueId: q.leagueId,
+            tournamentId: null,
+          }))
+        : [];
+
+    allItems = [...gameCards, ...realTournaments, ...fallbackQuick];
+  } else {
+    // Scoped strictly to opts.currentGame ('lol' or 'valorant')
+    const activeGame = opts.currentGame;
+    const gameSeriesCount = opts.series.filter((s) => s.game === activeGame).length;
+
+    const allInGame: PickerItem = {
+      id: `all-${activeGame}`,
+      label: `Todos los torneos (${activeGame === 'lol' ? 'LoL' : 'VALORANT'})`,
+      subtitle: `${gameSeriesCount} ${gameSeriesCount === 1 ? 'partido' : 'partidos'} en calendario`,
+      badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+      game: activeGame,
+      leagueId: 'all',
+      tournamentId: null,
+    };
+
+    const gameTournaments: PickerItem[] = opts.tournaments
+      .filter((t) => t.game === activeGame)
+      .map((t) => {
+        const n = countByTournament.get(t.tournamentId) || 0;
+        const lgName = opts.leagues.find((l) => l.id === t.leagueId)?.name || t.leagueId.toUpperCase();
+        return {
+          id: `t-${t.tournamentId}`,
+          label: t.tournamentName,
+          subtitle: `${lgName} · ${n} ${n === 1 ? 'serie' : 'series'}`,
+          badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+          game: activeGame,
+          leagueId: 'all',
+          tournamentId: t.tournamentId,
+        };
+      });
+
+    const gameLeagues: PickerItem[] = opts.leagues
+      .filter((l) => l.game === activeGame)
+      .map((l) => {
+        const n = opts.series.filter((s) => s.game === activeGame && s.leagueId === l.id).length;
+        return {
+          id: `lg-${l.id}`,
+          label: l.name,
+          subtitle: `${l.region} · ${n} ${n === 1 ? 'serie' : 'series'}`,
+          badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+          game: activeGame,
+          leagueId: l.id,
+          tournamentId: null,
+        };
+      });
+
+    // Put "Todos los torneos (LoL/VALORANT)", then real tournaments, then leagues (if >1 tournament shares a league)
+    allItems = [
+      allInGame,
+      ...gameTournaments,
+      ...gameLeagues.filter((lg) => {
+        // Only add league filter entry if it groups multiple tournaments or isn't identical to a single tournament
+        const matchingTournaments = opts.tournaments.filter(
+          (t) => t.game === activeGame && `lg-${t.leagueId}` === lg.id
+        );
+        return matchingTournaments.length > 1 || gameTournaments.length === 0;
+      }),
+    ];
+  }
 
   const renderItems = (query: string) => {
     const q = query.trim().toLowerCase();
@@ -88,13 +231,21 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     );
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="col-span-full py-6 text-center text-sm text-slate-500 dark:text-slate-400">No se encontraron ligas para "${query}".</div>`;
+      grid.innerHTML = `<div class="col-span-full py-6 text-center text-sm text-slate-500 dark:text-slate-400">No se encontraron torneos para "${escapeHtml(
+        query
+      )}".</div>`;
       return;
     }
 
     grid.innerHTML = '';
     for (const item of filtered) {
-      const isActive = opts.currentGame === item.game && opts.currentLeague === item.leagueId;
+      const isActive =
+        !opts.isInitialOnboarding &&
+        opts.currentGame === item.game &&
+        (item.tournamentId
+          ? opts.currentTournamentId === item.tournamentId
+          : !opts.currentTournamentId && opts.currentLeague === item.leagueId);
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `w-full text-left px-3.5 py-3 rounded-xl border transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
@@ -106,22 +257,20 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
       const accentColor =
         item.game === 'lol'
           ? 'text-amber-700 dark:text-[#fde68a]'
-          : item.game === 'valorant'
-            ? 'text-rose-700 dark:text-[#fda4af]'
-            : 'text-sky-700 dark:text-[#93c5fd]';
+          : 'text-rose-700 dark:text-[#fda4af]';
 
       btn.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <span class="text-sm font-semibold truncate">${item.label}</span>
-          <span class="text-xs font-medium ${accentColor} shrink-0">${
-            item.game === 'lol' ? 'LoL' : item.game === 'valorant' ? 'VAL' : 'Global'
-          }</span>
+          <span class="text-sm font-semibold truncate">${escapeHtml(item.label)}</span>
+          <span class="text-xs font-medium ${accentColor} shrink-0">${escapeHtml(item.badge)}</span>
         </div>
-        <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">${item.subtitle}</div>
+        <div class="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(
+          item.subtitle
+        )}</div>
       `;
 
       btn.addEventListener('click', () => {
-        opts.onSelect(item.game, item.leagueId);
+        opts.onSelect(item.game, item.leagueId, item.tournamentId);
       });
       grid.appendChild(btn);
     }

@@ -46,12 +46,6 @@ function dynamicPwaManifestPlugin(basePath: string): Plugin {
             type: 'image/png',
             purpose: 'maskable',
           },
-          {
-            src: `${basePath}icon.svg`,
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any',
-          },
         ],
       },
       null,

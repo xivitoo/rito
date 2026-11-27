@@ -1,0 +1,375 @@
+{
+  "seriesId": "grid-3006369",
+  "updatedAt": "2026-11-27T12:32:25.440Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "summit",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "grid-3006369-m1-A-11864",
+          "name": "Dambi",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 17,
+          "deaths": 21,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-A-32955",
+          "name": "Xross",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 13,
+          "deaths": 12,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-A-318",
+          "name": "Rb",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Harbor",
+          "kills": 21,
+          "deaths": 16,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-A-11866",
+          "name": "Francis",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 25,
+          "deaths": 17,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-A-11868",
+          "name": "Ivy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 13,
+          "deaths": 15,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3006369-m1-B-13488",
+          "name": "happywei",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 20,
+          "deaths": 17,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-B-13566",
+          "name": "Lysoar",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 22,
+          "deaths": 17,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-B-2399",
+          "name": "WsLeo",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 13,
+          "deaths": 14,
+          "assists": 12,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-B-2421",
+          "name": "NoMan",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 8,
+          "deaths": 23,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m1-B-1727",
+          "name": "Rarga",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 18,
+          "deaths": 18,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 10
+        },
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 7
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 9
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes detonadas",
+          "count": 5
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 9
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 9
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "sunset",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 11,
+      "playersA": [
+        {
+          "id": "grid-3006369-m2-A-11864",
+          "name": "Dambi",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 12,
+          "deaths": 17,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-A-32955",
+          "name": "Xross",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 19,
+          "deaths": 14,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-A-318",
+          "name": "Rb",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 15,
+          "deaths": 16,
+          "assists": 9,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-A-11866",
+          "name": "Francis",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Yoru",
+          "kills": 25,
+          "deaths": 14,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-A-11868",
+          "name": "Ivy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Cypher",
+          "kills": 18,
+          "deaths": 18,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3006369-m2-B-13488",
+          "name": "happywei",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Cypher",
+          "kills": 18,
+          "deaths": 16,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-B-13566",
+          "name": "Lysoar",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 14,
+          "deaths": 17,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-B-2399",
+          "name": "WsLeo",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 14,
+          "deaths": 19,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-B-2421",
+          "name": "NoMan",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 16,
+          "deaths": 18,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3006369-m2-B-1727",
+          "name": "Rarga",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Yoru",
+          "kills": 17,
+          "deaths": 19,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 13
+        },
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 14
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 10
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes detonadas",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 7
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes detonadas",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 18
+        }
+      ]
+    }
+  ]
+}

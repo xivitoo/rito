@@ -15,123 +15,45 @@ export interface ScheduleLoadResult {
   errorMessage?: string;
 }
 
-function createEmergencyLocalSchedule(): ScheduleData {
-  const now = Date.now();
-  const iso = (h: number) => new Date(now + h * 3600 * 1000).toISOString();
+function createEmptySchedule(): ScheduleData {
   return {
-    updatedAt: new Date(now).toISOString(),
-    sourceMode: 'local-backup',
-    venues: [
-      {
-        id: 'london',
-        city: 'Londres',
-        country: 'Reino Unido',
-        arena: 'The O2 Arena',
-        lat: 51.503,
-        lng: 0.0032,
-        timezone: 'Europe/London',
-        leagues: ['Worlds'],
-        description: 'Sede internacional de League of Legends Worlds.',
-      },
-      {
-        id: 'berlin',
-        city: 'Berlín',
-        country: 'Alemania',
-        arena: 'Riot Games Arena EMEA',
-        lat: 52.52,
-        lng: 13.405,
-        timezone: 'Europe/Berlin',
-        leagues: ['LEC', 'VCT EMEA'],
-        description: 'Sede europea oficial de LEC y VCT EMEA.',
-      },
-      {
-        id: 'seoul',
-        city: 'Seúl',
-        country: 'Corea del Sur',
-        arena: 'LoL Park',
-        lat: 37.5665,
-        lng: 126.978,
-        timezone: 'Asia/Seoul',
-        leagues: ['LCK', 'VCT Pacific'],
-        description: 'Sede principal de la LCK.',
-      },
-      {
-        id: 'los-angeles',
-        city: 'Los Ángeles',
-        country: 'Estados Unidos',
-        arena: 'Riot Games Arena LA',
-        lat: 34.0522,
-        lng: -118.2437,
-        timezone: 'America/Los_Angeles',
-        leagues: ['LCS', 'VCT Americas'],
-        description: 'Sede oficial de LCS y VCT Americas.',
-      },
-    ],
-    leagues: [
-      {id: 'worlds', name: 'Worlds', game: 'lol', region: 'Global', venueId: 'london'},
-      {id: 'champions', name: 'Champions', game: 'valorant', region: 'Global', venueId: 'berlin'},
-    ],
-    tournaments: [
-      {
-        tournamentId: 'worlds-backup',
-        tournamentName: 'Worlds · Respaldo local',
-        leagueId: 'worlds',
-        game: 'lol',
-        venueId: 'london',
-        season: '2026',
-        rounds: [
-          {
-            id: 'final-1-backup',
-            label: 'Gran Final',
-            group: 'final',
-            order: 1,
-            seriesIds: ['backup-worlds-gf'],
-          },
-        ],
-      },
-    ],
-    series: [
-      {
-        id: 'backup-worlds-gf',
-        game: 'lol',
-        leagueId: 'worlds',
-        leagueName: 'Worlds',
-        tournamentId: 'worlds-backup',
-        tournamentName: 'Worlds · Respaldo local',
-        stage: 'Gran Final',
-        roundLabel: 'Gran Final',
-        bracketGroup: 'final',
-        bracketRoundOrder: 1,
-        bracketSlot: 0,
-        format: 'Bo5',
-        status: 'upcoming',
-        startTime: iso(6),
-        venueId: 'london',
-        city: 'Londres',
-        teamA: {id: 't1', name: 'T1', shortName: 'T1', region: 'LCK', seed: 1},
-        teamB: {id: 'g2', name: 'G2 Esports', shortName: 'G2', region: 'LEC', seed: 1},
-        scoreA: 0,
-        scoreB: 0,
-      },
-    ],
+    updatedAt: new Date().toISOString(),
+    sourceMode: 'no-data',
+    venues: [],
+    leagues: [],
+    tournaments: [],
+    series: [],
   };
 }
 
+const MIN_REFRESH_INTERVAL_MS = 60 * 1000;
+let lastNetworkFetchMs = 0;
+
 export async function loadSchedule(forceNetwork = false): Promise<ScheduleLoadResult> {
   const cached = getCachedSchedule();
+  const now = Date.now();
+  const hasUsableCache = Boolean(cached && cached.data.sourceMode === 'live-feed' && cached.data.series.length > 0);
+  const withinCooldown = hasUsableCache && now - lastNetworkFetchMs < MIN_REFRESH_INTERVAL_MS;
 
-  if (!forceNetwork && cached && cached.isFresh) {
-    // Still prefer newly generated static JSON in background if online, or return fresh directly
-    // Wait: prompt specifies "Prioriza los JSON recién generados (public/data/schedule.json); guarda una copia en localStorage con marca de tiempo (válida 10 minutos)."
-    // Let's try fetching fresh JSON first with a short timeout; if network fails, fall back immediately to valid cache!
+  // Enforce strict >= 1 minute minimum interval: never fire redundant GRID refreshes faster than 60s
+  if (withinCooldown && cached) {
+    return {
+      schedule: cached.data,
+      status: 'updated',
+    };
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
+  const timeout = setTimeout(() => controller.abort(), 22000);
 
   try {
-    const res = await fetch(`${BASE_URL}data/schedule.json`, {
-      cache: forceNetwork ? 'reload' : 'no-cache',
+    const canAskServerRefresh =
+      forceNetwork && (!hasUsableCache || now - lastNetworkFetchMs >= MIN_REFRESH_INTERVAL_MS);
+    const url = canAskServerRefresh
+      ? `${BASE_URL}data/schedule.json?refresh=1`
+      : `${BASE_URL}data/schedule.json`;
+    const res = await fetch(url, {
+      cache: 'no-cache',
       signal: controller.signal,
     });
     clearTimeout(timeout);
@@ -145,14 +67,17 @@ export async function loadSchedule(forceNetwork = false): Promise<ScheduleLoadRe
       throw new Error('Formato inválido');
     }
 
-    setCachedSchedule(data);
+    lastNetworkFetchMs = Date.now();
+    if (data.series.length > 0) {
+      setCachedSchedule(data);
+    }
     return {
       schedule: data,
-      status: 'updated',
+      status: data.sourceMode === 'no-data' && data.series.length === 0 ? 'offline-backup' : 'updated',
     };
   } catch {
     clearTimeout(timeout);
-    if (cached) {
+    if (cached && cached.data.series.length > 0) {
       return {
         schedule: cached.data,
         status: cached.isFresh ? 'cached' : 'offline-backup',
@@ -160,7 +85,7 @@ export async function loadSchedule(forceNetwork = false): Promise<ScheduleLoadRe
       };
     }
     return {
-      schedule: createEmergencyLocalSchedule(),
+      schedule: createEmptySchedule(),
       status: 'error',
       errorMessage: 'No se pudieron cargar los datos en este momento.',
     };
@@ -176,34 +101,8 @@ export function getOfflineFallbackSchedule(): ScheduleLoadResult {
     };
   }
   return {
-    schedule: createEmergencyLocalSchedule(),
+    schedule: createEmptySchedule(),
     status: 'offline-backup',
-  };
-}
-
-function buildSynthesizedDetail(series: SeriesSummary): MatchDetail {
-  return {
-    seriesId: series.id,
-    updatedAt: new Date().toISOString(),
-    maps: [
-      {
-        mapNumber: 1,
-        mapName: series.game === 'lol' ? 'Grieta del Invocador · Partida 1' : 'Ascent',
-        durationLabel: '31:40',
-        status: series.status,
-        winnerSide: series.scoreA >= series.scoreB ? 'A' : 'B',
-        scoreA: series.game === 'lol' ? 14 : 13,
-        scoreB: series.game === 'lol' ? 9 : 8,
-        playersA: [],
-        playersB: [],
-        economyCurve: [
-          {step: 0, label: '0', diff: 0},
-          {step: 10, label: '10', diff: 1400},
-          {step: 20, label: '20', diff: 3200},
-        ],
-        events: [],
-      },
-    ],
   };
 }
 
@@ -230,12 +129,20 @@ export async function loadMatchDetail(series: SeriesSummary): Promise<{
     if (cached) {
       return {detail: cached.data, fromBackup: true};
     }
-    return {detail: buildSynthesizedDetail(series), fromBackup: true};
+    return {
+      detail: {
+        seriesId: series.id,
+        updatedAt: new Date().toISOString(),
+        maps: [],
+      },
+      fromBackup: false,
+    };
   }
 }
 
 export function formatLocalMatchTime(isoDate: string): string {
   try {
+    if (!isoDate) return 'Fecha por confirmar';
     const date = new Date(isoDate);
     if (Number.isNaN(date.getTime())) return 'Fecha por confirmar';
 
@@ -268,10 +175,10 @@ export function formatLocalMatchTime(isoDate: string): string {
 
 export function formatCountdown(isoDate: string): string {
   const target = new Date(isoDate).getTime();
-  if (Number.isNaN(target)) return 'Próximo';
+  if (Number.isNaN(target)) return 'Programado';
   const diff = target - Date.now();
   if (diff <= 0) {
-    return Math.abs(diff) < 3 * 3600 * 1000 ? 'En breve' : 'Programado';
+    return Math.abs(diff) < 2 * 3600 * 1000 ? 'Por iniciar' : 'Programado';
   }
   const totalMinutes = Math.floor(diff / 60000);
   const days = Math.floor(totalMinutes / (60 * 24));

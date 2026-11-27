@@ -1,0 +1,537 @@
+{
+  "seriesId": "grid-3003306",
+  "updatedAt": "2026-11-27T12:32:25.436Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "ascent",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 3,
+      "playersA": [
+        {
+          "id": "grid-3003306-m1-A-18296",
+          "name": "SereNa1",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 17,
+          "deaths": 8,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-A-17048",
+          "name": "UR",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 19,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-A-3247",
+          "name": "Moco",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Astra",
+          "kills": 11,
+          "deaths": 10,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-A-137204",
+          "name": "YuRinChi",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 13,
+          "deaths": 8,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-A-155174",
+          "name": "suzu",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 11,
+          "deaths": 9,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003306-m1-B-138476",
+          "name": "DaNa",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 7,
+          "deaths": 15,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-B-15674",
+          "name": "332",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Cypher",
+          "kills": 13,
+          "deaths": 13,
+          "assists": 0,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-B-15281",
+          "name": "h4ste",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 5,
+          "deaths": 15,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-B-3365",
+          "name": "Yamzzi",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 10,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m1-B-17051",
+          "name": "miNt",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Phoenix",
+          "kills": 6,
+          "deaths": 14,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 10
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 4
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 4
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 4
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "sunset",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 4,
+      "scoreB": 13,
+      "playersA": [
+        {
+          "id": "grid-3003306-m2-A-18296",
+          "name": "SereNa1",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 17,
+          "deaths": 14,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-A-17048",
+          "name": "UR",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 11,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-A-3247",
+          "name": "Moco",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 4,
+          "deaths": 16,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-A-137204",
+          "name": "YuRinChi",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 7,
+          "deaths": 17,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-A-155174",
+          "name": "suzu",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 8,
+          "deaths": 15,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003306-m2-B-138476",
+          "name": "DaNa",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 21,
+          "deaths": 7,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-B-15674",
+          "name": "332",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 19,
+          "deaths": 9,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-B-15281",
+          "name": "h4ste",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 11,
+          "deaths": 12,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-B-3365",
+          "name": "Yamzzi",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 15,
+          "deaths": 9,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m2-B-17051",
+          "name": "miNt",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Phoenix",
+          "kills": 11,
+          "deaths": 10,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 3
+        },
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 24
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 9
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 5
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes detonadas",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "abyss",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 8,
+      "playersA": [
+        {
+          "id": "grid-3003306-m3-A-18296",
+          "name": "SereNa1",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Yoru",
+          "kills": 18,
+          "deaths": 11,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-A-17048",
+          "name": "UR",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 17,
+          "deaths": 17,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-A-3247",
+          "name": "Moco",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Harbor",
+          "kills": 19,
+          "deaths": 13,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-A-137204",
+          "name": "YuRinChi",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 15,
+          "deaths": 14,
+          "assists": 8,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-A-155174",
+          "name": "suzu",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 11,
+          "deaths": 12,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003306-m3-B-138476",
+          "name": "DaNa",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 16,
+          "deaths": 16,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-B-15674",
+          "name": "332",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 18,
+          "deaths": 18,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-B-15281",
+          "name": "h4ste",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Harbor",
+          "kills": 13,
+          "deaths": 15,
+          "assists": 8,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-B-3365",
+          "name": "Yamzzi",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 10,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003306-m3-B-17051",
+          "name": "miNt",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Yoru",
+          "kills": 10,
+          "deaths": 16,
+          "assists": 1,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 4
+        },
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 21
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 7
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 6
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 25
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 import type {GameFilter, GameTitle} from './types';
 
 export const BASE_URL = import.meta.env.BASE_URL || '/';
-export const LOGO_PATH = `${BASE_URL}assets/aistudio/rito_8868dc38.jpg`;
-export const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutos
+export const LOGO_PATH = `${BASE_URL}assets/aistudio/Gemini_Generated_Image_p45fqfp45fqfp45f_54ff0a91.jpg`;
+export const CACHE_TTL_MS = 60 * 1000; // 1 minuto (límite de frecuencia mínima)
 
 export const QUICK_PICK_FILTERS: Array<{
   id: string;
@@ -11,9 +11,8 @@ export const QUICK_PICK_FILTERS: Array<{
   game: GameFilter;
   leagueId: string;
 }> = [
-  {id: 'all', label: 'Todos', subtitle: 'LoL y VALORANT global', game: 'all', leagueId: 'all'},
-  {id: 'lol', label: 'League of Legends', subtitle: 'Worlds, LEC, LCK, LCS', game: 'lol', leagueId: 'all'},
-  {id: 'valorant', label: 'VALORANT', subtitle: 'Champions, Masters, VCT', game: 'valorant', leagueId: 'all'},
+  {id: 'lol', label: 'League of Legends', subtitle: 'Todos los torneos de LoL', game: 'lol', leagueId: 'all'},
+  {id: 'valorant', label: 'VALORANT', subtitle: 'Todos los torneos de VALORANT', game: 'valorant', leagueId: 'all'},
   {id: 'worlds', label: 'Worlds', subtitle: 'Campeonato Mundial LoL', game: 'lol', leagueId: 'worlds'},
   {id: 'lec', label: 'LEC', subtitle: 'EMEA · Berlín', game: 'lol', leagueId: 'lec'},
   {id: 'lck', label: 'LCK', subtitle: 'Corea · Seúl', game: 'lol', leagueId: 'lck'},

@@ -179,8 +179,12 @@ export class CanvasMatchCharts {
     const padX = w < 640 ? 16 : 36;
     const contentW = Math.max(240, w - padX * 2);
 
-    if (!this.map || this.series.status === 'upcoming' || this.map.economyCurve.length < 2) {
-      // Upcoming or no curve available: draw crisp pre-match preview card on canvas
+    const hasCurve = Boolean(this.map && this.map.economyCurve.length >= 2);
+    const hasPlayers = Boolean(
+      this.map && (this.map.playersA.length > 0 || this.map.playersB.length > 0)
+    );
+
+    if (!this.map || this.series.status === 'upcoming' || (!hasCurve && !hasPlayers)) {
       const cardH = 190;
       const cardY = Math.max(topOffset, (h - cardH) / 2);
       ctx.beginPath();
@@ -208,7 +212,9 @@ export class CanvasMatchCharts {
       ctx.font = '400 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = this.isDark ? '#94a3b8' : '#475569';
       ctx.fillText(
-        'La curva económica y comparativa por jugador aparecerán en cuanto comience la partida.',
+        this.series.status === 'upcoming'
+          ? 'Los gráficos reales aparecerán cuando comience la partida.'
+          : 'No hay telemetría temporal o de jugadores disponible para este mapa.',
         w / 2,
         cardY + 132,
         contentW - 40
@@ -237,173 +243,174 @@ export class CanvasMatchCharts {
         : 'rgba(14, 116, 144, 0.14)';
 
     const availH = Math.max(300, h - topOffset - (w < 1024 ? 96 : 28));
-    const chart1H = Math.round(availH * 0.48);
-    const chart2H = availH - chart1H - 16;
+    const chart1H = hasCurve ? Math.round(availH * (hasPlayers ? 0.48 : 0.88)) : 0;
+    const chart2H = hasCurve ? availH - chart1H - 16 : availH;
 
-    // --- PANEL 1: Economy / Gold Differential Curve ---
-    const p1X = padX;
-    const p1Y = topOffset;
-    ctx.beginPath();
-    ctx.roundRect(p1X, p1Y, contentW, chart1H, 16);
-    ctx.fillStyle = this.isDark ? '#242c3c' : '#ffffff';
-    ctx.fill();
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = this.isDark ? '#343e52' : 'rgba(203, 213, 225, 0.85)';
-    ctx.stroke();
-
-    // Header
-    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-    ctx.fillText(
-      isLol ? 'Diferencial de oro por minuto' : 'Ventaja económica por ronda',
-      p1X + 16,
-      p1Y + 22
-    );
-
-    ctx.font = '600 12px "JetBrains Mono", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillStyle = colorA;
-    ctx.fillText(`▲ ${this.series.teamA.shortName}`, p1X + contentW - 84, p1Y + 22);
-    ctx.fillStyle = colorB;
-    ctx.fillText(`▼ ${this.series.teamB.shortName}`, p1X + contentW - 16, p1Y + 22);
-
-    const plotX = p1X + 54;
-    const plotY = p1Y + 44;
-    const plotW = Math.max(120, contentW - 76);
-    const plotH = Math.max(80, chart1H - 72);
-    this.curveBounds = {x: plotX, y: plotY, w: plotW, h: plotH};
-
-    const curve = this.map.economyCurve;
-    const maxAbs = Math.max(2000, ...curve.map((pt) => Math.abs(pt.diff)));
-    const zeroY = plotY + plotH / 2;
-
-    // Zero line + guide lines
-    ctx.setLineDash([4, 4]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = this.isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(100, 116, 139, 0.25)';
-    ctx.beginPath();
-    ctx.moveTo(plotX, zeroY);
-    ctx.lineTo(plotX + plotW, zeroY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    ctx.font = '500 10px "JetBrains Mono", monospace';
-    ctx.textAlign = 'right';
-    ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
-    const maxK = `${(maxAbs / 1000).toFixed(1)}k`;
-    ctx.fillText(`+${maxK}`, plotX - 8, plotY + 6);
-    ctx.fillText('0', plotX - 8, zeroY);
-    ctx.fillText(`-${maxK}`, plotX - 8, plotY + plotH - 6);
-
-    const pts = curve.map((pt, idx) => ({
-      x: plotX + (idx / Math.max(1, curve.length - 1)) * plotW,
-      y: zeroY - (pt.diff / maxAbs) * (plotH / 2 - 8),
-      data: pt,
-    }));
-
-    // Positive area clip (Team A)
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(plotX, plotY, plotW, zeroY - plotY);
-    ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, zeroY);
-    pts.forEach((p) => ctx.lineTo(p.x, p.y));
-    ctx.lineTo(pts[pts.length - 1].x, zeroY);
-    ctx.closePath();
-    ctx.fillStyle = fillA;
-    ctx.fill();
-    ctx.restore();
-
-    // Negative area clip (Team B)
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(plotX, zeroY, plotW, plotY + plotH - zeroY);
-    ctx.clip();
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, zeroY);
-    pts.forEach((p) => ctx.lineTo(p.x, p.y));
-    ctx.lineTo(pts[pts.length - 1].x, zeroY);
-    ctx.closePath();
-    ctx.fillStyle = fillB;
-    ctx.fill();
-    ctx.restore();
-
-    // Curve stroke
-    ctx.beginPath();
-    pts.forEach((p, idx) => {
-      if (idx === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    });
-    ctx.lineWidth = 2.4;
-    ctx.strokeStyle = this.isDark ? '#e2e8f0' : '#1e293b';
-    ctx.stroke();
-
-    // X-axis tick labels
-    ctx.font = '500 10px "JetBrains Mono", monospace';
-    ctx.textAlign = 'center';
-    ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
-    const labelStep = Math.max(1, Math.floor(pts.length / 6));
-    pts.forEach((p, idx) => {
-      if (idx % labelStep === 0 || idx === pts.length - 1) {
-        ctx.fillText(p.data.label, p.x, plotY + plotH + 14);
-      }
-    });
-
-    // Event markers along the curve
-    for (const ev of this.map.events) {
-      const closestIdx = curve.reduce(
-        (best, c, idx) =>
-          Math.abs(c.step - ev.step) < Math.abs(curve[best].step - ev.step) ? idx : best,
-        0
-      );
-      const anchor = pts[closestIdx];
-      if (!anchor) continue;
+    if (hasCurve) {
+      // --- PANEL 1: Economy / Gold Differential Curve ---
+      const p1X = padX;
+      const p1Y = topOffset;
       ctx.beginPath();
-      ctx.arc(anchor.x, anchor.y, 4.2, 0, Math.PI * 2);
-      ctx.fillStyle = ev.teamSide === 'A' ? colorA : colorB;
+      ctx.roundRect(p1X, p1Y, contentW, chart1H, 16);
+      ctx.fillStyle = this.isDark ? '#242c3c' : '#ffffff';
       ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = this.isDark ? '#242c3c' : '#ffffff';
-      ctx.stroke();
-    }
-
-    // Hover crosshair tooltip on curve
-    if (this.hoveredCurveIndex !== null && pts[this.hoveredCurveIndex]) {
-      const hp = pts[this.hoveredCurveIndex];
-      ctx.beginPath();
-      ctx.moveTo(hp.x, plotY);
-      ctx.lineTo(hp.x, plotY + plotH);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = this.isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.35)';
+      ctx.strokeStyle = this.isDark ? '#343e52' : 'rgba(203, 213, 225, 0.85)';
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.arc(hp.x, hp.y, 5.5, 0, Math.PI * 2);
-      ctx.fillStyle = hp.data.diff >= 0 ? colorA : colorB;
-      ctx.fill();
+      ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillText(
+        isLol ? 'Diferencial de oro por minuto' : 'Ventaja económica por ronda',
+        p1X + 16,
+        p1Y + 22
+      );
 
-      const leader = hp.data.diff >= 0 ? this.series.teamA.shortName : this.series.teamB.shortName;
-      const tipText = `${hp.data.label} · ${leader} +${Math.abs(hp.data.diff).toLocaleString('es-ES')}`;
-      ctx.font = '600 11px "JetBrains Mono", monospace';
-      const tw = ctx.measureText(tipText).width + 18;
-      const tx = Math.min(p1X + contentW - tw - 10, Math.max(p1X + 10, hp.x - tw / 2));
-      const ty = plotY + 4;
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = colorA;
+      ctx.fillText(`▲ ${this.series.teamA.shortName}`, p1X + contentW - 84, p1Y + 22);
+      ctx.fillStyle = colorB;
+      ctx.fillText(`▼ ${this.series.teamB.shortName}`, p1X + contentW - 16, p1Y + 22);
+
+      const plotX = p1X + 54;
+      const plotY = p1Y + 44;
+      const plotW = Math.max(120, contentW - 76);
+      const plotH = Math.max(80, chart1H - 72);
+      this.curveBounds = {x: plotX, y: plotY, w: plotW, h: plotH};
+
+      const curve = this.map.economyCurve;
+      const maxAbs = Math.max(1000, ...curve.map((pt) => Math.abs(pt.diff)));
+      const zeroY = plotY + plotH / 2;
+
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = this.isDark ? 'rgba(148, 163, 184, 0.25)' : 'rgba(100, 116, 139, 0.25)';
+      ctx.beginPath();
+      ctx.moveTo(plotX, zeroY);
+      ctx.lineTo(plotX + plotW, zeroY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      const maxK = `${(maxAbs / 1000).toFixed(1)}k`;
+      ctx.fillText(`+${maxK}`, plotX - 8, plotY + 6);
+      ctx.fillText('0', plotX - 8, zeroY);
+      ctx.fillText(`-${maxK}`, plotX - 8, plotY + plotH - 6);
+
+      const pts = curve.map((pt, idx) => ({
+        x: plotX + (idx / Math.max(1, curve.length - 1)) * plotW,
+        y: zeroY - (pt.diff / maxAbs) * (plotH / 2 - 8),
+        data: pt,
+      }));
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plotX, plotY, plotW, zeroY - plotY);
+      ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, zeroY);
+      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, zeroY);
+      ctx.closePath();
+      ctx.fillStyle = fillA;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plotX, zeroY, plotW, plotY + plotH - zeroY);
+      ctx.clip();
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, zeroY);
+      pts.forEach((p) => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(pts[pts.length - 1].x, zeroY);
+      ctx.closePath();
+      ctx.fillStyle = fillB;
+      ctx.fill();
+      ctx.restore();
 
       ctx.beginPath();
-      ctx.roundRect(tx, ty, tw, 24, 7);
-      ctx.fillStyle = this.isDark ? '#2a3346' : '#0f172a';
-      ctx.fill();
-      ctx.fillStyle = '#f8fafc';
+      pts.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = this.isDark ? '#e2e8f0' : '#1e293b';
+      ctx.stroke();
+
+      ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(tipText, tx + tw / 2, ty + 12);
+      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      const labelStep = Math.max(1, Math.floor(pts.length / 6));
+      pts.forEach((p, idx) => {
+        if (idx % labelStep === 0 || idx === pts.length - 1) {
+          ctx.fillText(p.data.label, p.x, plotY + plotH + 14);
+        }
+      });
+
+      for (const ev of this.map.events) {
+        const closestIdx = curve.reduce(
+          (best, c, idx) =>
+            Math.abs(c.step - ev.step) < Math.abs(curve[best].step - ev.step) ? idx : best,
+          0
+        );
+        const anchor = pts[closestIdx];
+        if (!anchor) continue;
+        ctx.beginPath();
+        ctx.arc(anchor.x, anchor.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = ev.teamSide === 'A' ? colorA : colorB;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = this.isDark ? '#242c3c' : '#ffffff';
+        ctx.stroke();
+      }
+
+      if (this.hoveredCurveIndex !== null && pts[this.hoveredCurveIndex]) {
+        const hp = pts[this.hoveredCurveIndex];
+        ctx.beginPath();
+        ctx.moveTo(hp.x, plotY);
+        ctx.lineTo(hp.x, plotY + plotH);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = this.isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.35)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(hp.x, hp.y, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = hp.data.diff >= 0 ? colorA : colorB;
+        ctx.fill();
+
+        const leader = hp.data.diff >= 0 ? this.series.teamA.shortName : this.series.teamB.shortName;
+        const tipText = `${hp.data.label} · ${leader} +${Math.abs(hp.data.diff).toLocaleString('es-ES')}`;
+        ctx.font = '600 11px "JetBrains Mono", monospace';
+        const tw = ctx.measureText(tipText).width + 18;
+        const tx = Math.min(p1X + contentW - tw - 10, Math.max(p1X + 10, hp.x - tw / 2));
+        const ty = plotY + 4;
+
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tw, 24, 7);
+        ctx.fillStyle = this.isDark ? '#2a3346' : '#0f172a';
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'center';
+        ctx.fillText(tipText, tx + tw / 2, ty + 12);
+      }
+    } else {
+      this.curveBounds = {x: 0, y: 0, w: 0, h: 0};
     }
 
-    // --- PANEL 2: Player Comparative Bars (KDA / Damage / ACS or Gold) ---
+    if (!hasPlayers) {
+      ctx.restore();
+      return;
+    }
+
+    // --- PANEL 2: Player Comparative Bars ---
     const p2X = padX;
-    const p2Y = p1Y + chart1H + 16;
+    const p2Y = hasCurve ? topOffset + chart1H + 16 : topOffset;
     ctx.beginPath();
     ctx.roundRect(p2X, p2Y, contentW, chart2H, 16);
     ctx.fillStyle = this.isDark ? '#242c3c' : '#ffffff';
@@ -412,27 +419,47 @@ export class CanvasMatchCharts {
     ctx.strokeStyle = this.isDark ? '#343e52' : 'rgba(203, 213, 225, 0.85)';
     ctx.stroke();
 
-    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-    ctx.fillText(
-      isLol ? 'Comparativa por jugador · Daño y Oro' : 'Comparativa por jugador · ACS y K/D/A',
-      p2X + 16,
-      p2Y + 22
-    );
-
-    this.barHitRects = [];
     const playersA = this.map.playersA;
     const playersB = this.map.playersB;
-    const rowsCount = Math.max(playersA.length, playersB.length, 1);
-    const maxStat = Math.max(
-      1,
-      ...[...playersA, ...playersB].map((p) => (isLol ? p.damage : p.primaryStat))
-    );
+    const allPlayers = [...playersA, ...playersB];
+    const hasDamage = allPlayers.some((p) => (p.damage ?? 0) > 0);
+    const hasPrimary = allPlayers.some((p) => (p.primaryStat ?? 0) > 0);
+    const metricValue = (p: PlayerMatchStats) => {
+      if (isLol) {
+        if (hasDamage && p.damage != null) return p.damage;
+        if (hasPrimary && p.primaryStat != null) return p.primaryStat;
+        return p.kills * 2 + p.assists;
+      }
+      if (hasPrimary && p.primaryStat != null) return p.primaryStat;
+      if (hasDamage && p.damage != null) return p.damage;
+      return p.kills * 2 + p.assists;
+    };
 
-    const rowsTop = p2Y + 40;
-    const rowsAreaH = Math.max(100, chart2H - 52);
-    const rowH = Math.min(34, rowsAreaH / rowsCount);
+    const panelTitle = isLol
+      ? hasDamage
+        ? 'Comparativa por jugador · Daño y K/D/A'
+        : hasPrimary
+          ? 'Comparativa por jugador · Oro y K/D/A'
+          : 'Comparativa por jugador · Participaciones (K+A)'
+      : hasPrimary
+        ? 'Comparativa por jugador · ACS y K/D/A'
+        : hasDamage
+          ? 'Comparativa por jugador · Daño y K/D/A'
+          : 'Comparativa por jugador · Participaciones (K+A)';
+
+    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+    ctx.fillText(panelTitle, p2X + 16, p2Y + 22);
+
+    this.barHitRects = [];
+    const rowsCount = Math.max(playersA.length, playersB.length, 1);
+    const maxStat = Math.max(1, ...allPlayers.map(metricValue));
+
+    const rowsTop = p2Y + 42;
+    const rowsAreaH = Math.max(100, chart2H - 54);
+    const rowH = Math.min(44, rowsAreaH / rowsCount);
     const halfW = (contentW - 44) / 2;
     const centerGapX = p2X + contentW / 2;
 
@@ -442,9 +469,9 @@ export class CanvasMatchCharts {
       const pB = playersB[i];
 
       if (pA) {
-        const valA = isLol ? pA.damage : pA.primaryStat;
+        const valA = metricValue(pA);
         const barMaxW = Math.max(40, halfW - 115);
-        const bw = Math.max(12, (valA / maxStat) * barMaxW);
+        const bw = Math.max(10, (valA / maxStat) * barMaxW);
         const bx = centerGapX - 10 - bw;
         const by = ry + 5;
         const bh = Math.max(14, rowH - 11);
@@ -477,9 +504,9 @@ export class CanvasMatchCharts {
       }
 
       if (pB) {
-        const valB = isLol ? pB.damage : pB.primaryStat;
+        const valB = metricValue(pB);
         const barMaxW = Math.max(40, halfW - 115);
-        const bw = Math.max(12, (valB / maxStat) * barMaxW);
+        const bw = Math.max(10, (valB / maxStat) * barMaxW);
         const bx = centerGapX + 10;
         const by = ry + 5;
         const bh = Math.max(14, rowH - 11);
@@ -512,13 +539,21 @@ export class CanvasMatchCharts {
       }
     }
 
-    // Tooltip for hovered player bar
     if (this.hoveredBar && this.pointerX !== null && this.pointerY !== null) {
       const p = this.hoveredBar.player;
-      const metric = isLol
-        ? `Oro ${p.primaryStat.toLocaleString('es-ES')} · Daño ${p.damage.toLocaleString('es-ES')}`
-        : `ACS ${p.primaryStat} · ADR ${p.damage} · Econ ${p.secondaryStat}`;
-      const label = `${this.hoveredBar.teamShort} ${p.name} (${p.championOrAgent}) · ${p.kills}/${p.deaths}/${p.assists} · ${metric}`;
+      const metricParts: string[] = [];
+      if (p.primaryStat != null) {
+        metricParts.push(isLol ? `Oro ${p.primaryStat.toLocaleString('es-ES')}` : `ACS ${p.primaryStat}`);
+      }
+      if (p.damage != null) {
+        metricParts.push(isLol ? `Daño ${p.damage.toLocaleString('es-ES')}` : `ADR ${p.damage}`);
+      }
+      if (p.secondaryStat != null) {
+        metricParts.push(isLol ? `CS ${p.secondaryStat}` : `Econ ${p.secondaryStat}`);
+      }
+      const champPart = p.championOrAgent ? ` (${p.championOrAgent})` : '';
+      const suffix = metricParts.length ? ` · ${metricParts.join(' · ')}` : '';
+      const label = `${this.hoveredBar.teamShort} ${p.name}${champPart} · ${p.kills}/${p.deaths}/${p.assists}${suffix}`;
       ctx.font = '500 11px "JetBrains Mono", monospace';
       const tw = ctx.measureText(label).width + 20;
       const tx = Math.min(w - tw - 12, Math.max(12, this.pointerX - tw / 2));

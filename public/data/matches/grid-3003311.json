@@ -1,0 +1,370 @@
+{
+  "seriesId": "grid-3003311",
+  "updatedAt": "2026-11-27T12:32:25.436Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "lotus",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 7,
+      "scoreB": 13,
+      "playersA": [
+        {
+          "id": "grid-3003311-m1-A-39825",
+          "name": "Tok1o",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 16,
+          "deaths": 14,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-A-39801",
+          "name": "None",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Waylay",
+          "kills": 20,
+          "deaths": 15,
+          "assists": 8,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-A-161",
+          "name": "antg",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Tejo",
+          "kills": 13,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-A-3139",
+          "name": "Ponix",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 8,
+          "deaths": 15,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-A-1443",
+          "name": "micaela",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 13,
+          "deaths": 13,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003311-m1-B-1089",
+          "name": "Noia",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Viper",
+          "kills": 14,
+          "deaths": 16,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-B-136782",
+          "name": "vanitas",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Vyse",
+          "kills": 16,
+          "deaths": 12,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-B-876",
+          "name": "alexis",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 10,
+          "deaths": 14,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-B-1003",
+          "name": "dodonut",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 20,
+          "deaths": 15,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m1-B-142941",
+          "name": "glowstick",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 11,
+          "deaths": 13,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Desactivaciones",
+          "count": 14
+        },
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 2
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 6
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 10
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes detonadas",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "sunset",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 6,
+      "scoreB": 13,
+      "playersA": [
+        {
+          "id": "grid-3003311-m2-A-39825",
+          "name": "Tok1o",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 17,
+          "deaths": 17,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-A-39801",
+          "name": "None",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 12,
+          "deaths": 13,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-A-161",
+          "name": "antg",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 9,
+          "deaths": 15,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-A-3139",
+          "name": "Ponix",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 6,
+          "deaths": 12,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-A-1443",
+          "name": "micaela",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 6,
+          "deaths": 13,
+          "assists": 0,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003311-m2-B-1089",
+          "name": "Noia",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 15,
+          "deaths": 8,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-B-136782",
+          "name": "vanitas",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 11,
+          "deaths": 10,
+          "assists": 8,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-B-876",
+          "name": "alexis",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 15,
+          "deaths": 13,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-B-1003",
+          "name": "dodonut",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 18,
+          "deaths": 10,
+          "assists": 12,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003311-m2-B-142941",
+          "name": "glowstick",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 11,
+          "deaths": 9,
+          "assists": 9,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 7
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 6
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes detonadas",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 4
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes detonadas",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

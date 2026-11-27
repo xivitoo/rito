@@ -1,0 +1,834 @@
+{
+  "seriesId": "grid-3012986",
+  "updatedAt": "2026-11-27T12:32:25.433Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Summoner's Rift",
+      "durationLabel": "38:56",
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 19,
+      "scoreB": 4,
+      "playersA": [
+        {
+          "id": "grid-3012986-m1-A-21335",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Olaf",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 13,
+          "primaryStat": 14000,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-A-21233",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Lee Sin",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 13,
+          "primaryStat": 14800,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-A-22132",
+          "name": "Duro",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Nami",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 16,
+          "primaryStat": 9495,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-A-22958",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Syndra",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 11,
+          "primaryStat": 14662,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-A-22090",
+          "name": "Ruler",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Corki",
+          "kills": 7,
+          "deaths": 0,
+          "assists": 8,
+          "primaryStat": 21548,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3012986-m1-B-27265",
+          "name": "Viper",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Kalista",
+          "kills": 1,
+          "deaths": 5,
+          "assists": 3,
+          "primaryStat": 15080,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-B-25485",
+          "name": "ON",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Renata Glasc",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 4,
+          "primaryStat": 7786,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-B-21575",
+          "name": "Knight",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Locke",
+          "kills": 2,
+          "deaths": 2,
+          "assists": 1,
+          "primaryStat": 13416,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-B-20759",
+          "name": "Xun",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Jarvan IV",
+          "kills": 1,
+          "deaths": 4,
+          "assists": 3,
+          "primaryStat": 11752,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m1-B-24854",
+          "name": "Bin",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "K'Sante",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 1,
+          "primaryStat": 11227,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Cangrejos",
+          "count": 6
+        },
+        {
+          "teamSide": "A",
+          "label": "Torres",
+          "count": 44
+        },
+        {
+          "teamSide": "A",
+          "label": "Larvas del Vacío",
+          "count": 2
+        },
+        {
+          "teamSide": "A",
+          "label": "Barones",
+          "count": 3
+        },
+        {
+          "teamSide": "A",
+          "label": "Dragones",
+          "count": 2
+        },
+        {
+          "teamSide": "A",
+          "label": "destroyFortifier",
+          "count": 2
+        },
+        {
+          "teamSide": "A",
+          "label": "destroyNexus",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Cangrejos",
+          "count": 7
+        },
+        {
+          "teamSide": "B",
+          "label": "Dragones",
+          "count": 10
+        },
+        {
+          "teamSide": "B",
+          "label": "Torres",
+          "count": 22
+        },
+        {
+          "teamSide": "B",
+          "label": "Larvas del Vacío",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Heraldos",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "Summoner's Rift",
+      "durationLabel": "53:13",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 14,
+      "scoreB": 19,
+      "playersA": [
+        {
+          "id": "grid-3012986-m2-A-21335",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Vayne",
+          "kills": 3,
+          "deaths": 4,
+          "assists": 3,
+          "primaryStat": 17550,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-A-21233",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Cho'Gath",
+          "kills": 2,
+          "deaths": 5,
+          "assists": 3,
+          "primaryStat": 13055,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-A-22132",
+          "name": "Duro",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Karma",
+          "kills": 1,
+          "deaths": 2,
+          "assists": 11,
+          "primaryStat": 10688,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-A-22958",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Orianna",
+          "kills": 2,
+          "deaths": 6,
+          "assists": 5,
+          "primaryStat": 16343,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-A-22090",
+          "name": "Ruler",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Ezreal",
+          "kills": 6,
+          "deaths": 2,
+          "assists": 5,
+          "primaryStat": 21522,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3012986-m2-B-27265",
+          "name": "Viper",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Ziggs",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 13,
+          "primaryStat": 20392,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-B-25485",
+          "name": "ON",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Camille",
+          "kills": 1,
+          "deaths": 8,
+          "assists": 10,
+          "primaryStat": 10699,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-B-21575",
+          "name": "Knight",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Cassiopeia",
+          "kills": 4,
+          "deaths": 1,
+          "assists": 12,
+          "primaryStat": 16708,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-B-20759",
+          "name": "Xun",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Naafiri",
+          "kills": 8,
+          "deaths": 1,
+          "assists": 9,
+          "primaryStat": 19022,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m2-B-24854",
+          "name": "Bin",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Gnar",
+          "kills": 3,
+          "deaths": 2,
+          "assists": 6,
+          "primaryStat": 17374,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Torres",
+          "count": 29
+        },
+        {
+          "teamSide": "A",
+          "label": "Cangrejos",
+          "count": 9
+        },
+        {
+          "teamSide": "A",
+          "label": "Larvas del Vacío",
+          "count": 1
+        },
+        {
+          "teamSide": "A",
+          "label": "Heraldos",
+          "count": 1
+        },
+        {
+          "teamSide": "A",
+          "label": "Dragones",
+          "count": 8
+        },
+        {
+          "teamSide": "A",
+          "label": "Barones",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Cangrejos",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Torres",
+          "count": 56
+        },
+        {
+          "teamSide": "B",
+          "label": "Larvas del Vacío",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Dragones",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Barones",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyFortifier",
+          "count": 4
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyNexus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "mapNumber": 3,
+      "mapName": "Summoner's Rift",
+      "durationLabel": "37:36",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 8,
+      "scoreB": 20,
+      "playersA": [
+        {
+          "id": "grid-3012986-m3-A-21335",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Ambessa",
+          "kills": 0,
+          "deaths": 3,
+          "assists": 2,
+          "primaryStat": 12310,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-A-21233",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Wukong",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 11590,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-A-22132",
+          "name": "Duro",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Rakan",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 5,
+          "primaryStat": 8479,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-A-22958",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Annie",
+          "kills": 4,
+          "deaths": 6,
+          "assists": 1,
+          "primaryStat": 12285,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-A-22090",
+          "name": "Ruler",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Jhin",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 3,
+          "primaryStat": 16042,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3012986-m3-B-27265",
+          "name": "Viper",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Taliyah",
+          "kills": 6,
+          "deaths": 1,
+          "assists": 11,
+          "primaryStat": 16057,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-B-25485",
+          "name": "ON",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Alistar",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 16,
+          "primaryStat": 9184,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-B-21575",
+          "name": "Knight",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Viktor",
+          "kills": 5,
+          "deaths": 2,
+          "assists": 11,
+          "primaryStat": 14150,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-B-20759",
+          "name": "Xun",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Vi",
+          "kills": 4,
+          "deaths": 3,
+          "assists": 12,
+          "primaryStat": 15158,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m3-B-24854",
+          "name": "Bin",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Jax",
+          "kills": 3,
+          "deaths": 1,
+          "assists": 10,
+          "primaryStat": 13041,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Cangrejos",
+          "count": 6
+        },
+        {
+          "teamSide": "A",
+          "label": "Dragones",
+          "count": 4
+        },
+        {
+          "teamSide": "A",
+          "label": "Torres",
+          "count": 33
+        },
+        {
+          "teamSide": "A",
+          "label": "Heraldos",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Cangrejos",
+          "count": 7
+        },
+        {
+          "teamSide": "B",
+          "label": "Larvas del Vacío",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "Torres",
+          "count": 54
+        },
+        {
+          "teamSide": "B",
+          "label": "Dragones",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Barones",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyFortifier",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyNexus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "mapNumber": 4,
+      "mapName": "Summoner's Rift",
+      "durationLabel": "42:55",
+      "status": "finished",
+      "winnerSide": "B",
+      "scoreA": 11,
+      "scoreB": 21,
+      "playersA": [
+        {
+          "id": "grid-3012986-m4-A-21335",
+          "name": "Kiin",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Aurora",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 6,
+          "primaryStat": 12783,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-A-21233",
+          "name": "Canyon",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Pantheon",
+          "kills": 0,
+          "deaths": 5,
+          "assists": 5,
+          "primaryStat": 12026,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-A-22132",
+          "name": "Duro",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Lulu",
+          "kills": 0,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 9073,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-A-22958",
+          "name": "Chovy",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Akali",
+          "kills": 5,
+          "deaths": 4,
+          "assists": 1,
+          "primaryStat": 15880,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-A-22090",
+          "name": "Ruler",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Xayah",
+          "kills": 6,
+          "deaths": 3,
+          "assists": 4,
+          "primaryStat": 20803,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3012986-m4-B-27265",
+          "name": "Viper",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Yunara",
+          "kills": 6,
+          "deaths": 4,
+          "assists": 9,
+          "primaryStat": 21746,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-B-25485",
+          "name": "ON",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neeko",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 13,
+          "primaryStat": 10401,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-B-21575",
+          "name": "Knight",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Twisted Fate",
+          "kills": 2,
+          "deaths": 1,
+          "assists": 17,
+          "primaryStat": 17204,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-B-20759",
+          "name": "Xun",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Nocturne",
+          "kills": 3,
+          "deaths": 3,
+          "assists": 11,
+          "primaryStat": 14713,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3012986-m4-B-24854",
+          "name": "Bin",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Gwen",
+          "kills": 8,
+          "deaths": 2,
+          "assists": 9,
+          "primaryStat": 16480,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Torres",
+          "count": 35
+        },
+        {
+          "teamSide": "A",
+          "label": "Cangrejos",
+          "count": 6
+        },
+        {
+          "teamSide": "A",
+          "label": "Dragones",
+          "count": 8
+        },
+        {
+          "teamSide": "A",
+          "label": "Larvas del Vacío",
+          "count": 3
+        },
+        {
+          "teamSide": "A",
+          "label": "Barones",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Cangrejos",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Torres",
+          "count": 51
+        },
+        {
+          "teamSide": "B",
+          "label": "Heraldos",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Dragones",
+          "count": 6
+        },
+        {
+          "teamSide": "B",
+          "label": "Barones",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyFortifier",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "destroyNexus",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

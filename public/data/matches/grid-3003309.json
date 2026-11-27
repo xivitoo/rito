@@ -1,0 +1,360 @@
+{
+  "seriesId": "grid-3003309",
+  "updatedAt": "2026-11-27T12:32:25.436Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "split",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 7,
+      "playersA": [
+        {
+          "id": "grid-3003309-m1-A-1266",
+          "name": "joojina",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 19,
+          "deaths": 12,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-A-132",
+          "name": "isaa",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Viper",
+          "kills": 13,
+          "deaths": 10,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-A-168",
+          "name": "daiki",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 20,
+          "deaths": 10,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-A-41138",
+          "name": "jelly",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 17,
+          "deaths": 14,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-A-152",
+          "name": "bizerra",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Phoenix",
+          "kills": 12,
+          "deaths": 13,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003309-m1-B-10755",
+          "name": "amy",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Viper",
+          "kills": 13,
+          "deaths": 17,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-B-111816",
+          "name": "Akita",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 14,
+          "deaths": 16,
+          "assists": 6,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-B-1119",
+          "name": "mimi",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Yoru",
+          "kills": 7,
+          "deaths": 18,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-B-1104",
+          "name": "Eva",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 14,
+          "deaths": 16,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m1-B-1297",
+          "name": "Vania",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 11,
+          "deaths": 14,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 11
+        },
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 8
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes detonadas",
+          "count": 3
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Desactivaciones",
+          "count": 29
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "mapNumber": 2,
+      "mapName": "sunset",
+      "durationLabel": null,
+      "status": "finished",
+      "winnerSide": "A",
+      "scoreA": 13,
+      "scoreB": 8,
+      "playersA": [
+        {
+          "id": "grid-3003309-m2-A-1266",
+          "name": "joojina",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 11,
+          "deaths": 13,
+          "assists": 10,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-A-132",
+          "name": "isaa",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Cypher",
+          "kills": 23,
+          "deaths": 10,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-A-168",
+          "name": "daiki",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Sova",
+          "kills": 13,
+          "deaths": 11,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-A-41138",
+          "name": "jelly",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 21,
+          "deaths": 13,
+          "assists": 2,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-A-152",
+          "name": "bizerra",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Phoenix",
+          "kills": 12,
+          "deaths": 11,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-3003309-m2-B-10755",
+          "name": "amy",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Chamber",
+          "kills": 14,
+          "deaths": 15,
+          "assists": 4,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-B-111816",
+          "name": "Akita",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Neon",
+          "kills": 7,
+          "deaths": 19,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-B-1119",
+          "name": "mimi",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Sage",
+          "kills": 8,
+          "deaths": 17,
+          "assists": 3,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-B-1104",
+          "name": "Eva",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Fade",
+          "kills": 14,
+          "deaths": 15,
+          "assists": 5,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-3003309-m2-B-1297",
+          "name": "Vania",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Omen",
+          "kills": 15,
+          "deaths": 14,
+          "assists": 7,
+          "primaryStat": null,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Orbes ulti",
+          "count": 13
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes plantadas",
+          "count": 9
+        },
+        {
+          "teamSide": "A",
+          "label": "Spikes detonadas",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes plantadas",
+          "count": 8
+        },
+        {
+          "teamSide": "B",
+          "label": "Orbes ulti",
+          "count": 7
+        },
+        {
+          "teamSide": "B",
+          "label": "Spikes detonadas",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

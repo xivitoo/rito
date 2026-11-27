@@ -48,14 +48,14 @@
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-  scrollbar-gutter: stable;
-  scroll-padding-bottom: 1rem;
+  scroll-behavior: smooth;
+  scroll-padding-bottom: 1.5rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 116, 139, 0.22) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.24) transparent;
 }
 
 .native-scroll:hover {
-  scrollbar-color: rgba(100, 116, 139, 0.38) transparent;
+  scrollbar-color: rgba(100, 116, 139, 0.42) transparent;
 }
 
 .native-scroll::-webkit-scrollbar {
@@ -73,29 +73,28 @@
 }
 
 .native-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.38);
+  background-color: rgba(100, 116, 139, 0.4);
 }
 
 .dark .native-scroll {
-  scrollbar-color: rgba(148, 163, 184, 0.16) transparent;
+  scrollbar-color: rgba(148, 163, 184, 0.18) transparent;
 }
 
 .dark .native-scroll:hover {
-  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  scrollbar-color: rgba(148, 163, 184, 0.34) transparent;
 }
 
 .dark .native-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.16);
+  background-color: rgba(148, 163, 184, 0.18);
 }
 
 .dark .native-scroll:hover::-webkit-scrollbar-thumb {
-  background-color: rgba(148, 163, 184, 0.3);
+  background-color: rgba(148, 163, 184, 0.34);
 }
 
 @media (pointer: coarse) {
   .native-scroll {
     scrollbar-width: none;
-    scrollbar-gutter: auto;
   }
   .native-scroll::-webkit-scrollbar {
     display: none;

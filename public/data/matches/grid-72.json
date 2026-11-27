@@ -1,0 +1,182 @@
+{
+  "seriesId": "grid-72",
+  "updatedAt": "2026-11-27T12:32:25.431Z",
+  "maps": [
+    {
+      "mapNumber": 1,
+      "mapName": "Summoner's Rift",
+      "durationLabel": "11:33",
+      "status": "live",
+      "scoreA": 3,
+      "scoreB": 2,
+      "playersA": [
+        {
+          "id": "grid-72-m1-A-20038",
+          "name": "Lucid",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Qiyana",
+          "kills": 2,
+          "deaths": 0,
+          "assists": 0,
+          "primaryStat": 5147,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-A-26409",
+          "name": "ShowMaker",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Akali",
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0,
+          "primaryStat": 3856,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-A-21400",
+          "name": "Smash",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Corki",
+          "kills": 0,
+          "deaths": 1,
+          "assists": 2,
+          "primaryStat": 3745,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-A-22799",
+          "name": "Career",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Rell",
+          "kills": 0,
+          "deaths": 0,
+          "assists": 2,
+          "primaryStat": 2859,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-A-28994",
+          "name": "Siwoo",
+          "teamSide": "A",
+          "role": null,
+          "championOrAgent": "Rumble",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0,
+          "primaryStat": 4151,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "playersB": [
+        {
+          "id": "grid-72-m1-B-27265",
+          "name": "Viper",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Cassiopeia",
+          "kills": 1,
+          "deaths": 1,
+          "assists": 0,
+          "primaryStat": 3918,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-B-25485",
+          "name": "ON",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Nautilus",
+          "kills": 0,
+          "deaths": 1,
+          "assists": 1,
+          "primaryStat": 2763,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-B-21575",
+          "name": "Knight",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Galio",
+          "kills": 1,
+          "deaths": 0,
+          "assists": 0,
+          "primaryStat": 4338,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-B-20759",
+          "name": "Xun",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Naafiri",
+          "kills": 0,
+          "deaths": 0,
+          "assists": 0,
+          "primaryStat": 3767,
+          "damage": null,
+          "secondaryStat": null
+        },
+        {
+          "id": "grid-72-m1-B-24854",
+          "name": "Bin",
+          "teamSide": "B",
+          "role": null,
+          "championOrAgent": "Ambessa",
+          "kills": 0,
+          "deaths": 1,
+          "assists": 0,
+          "primaryStat": 3822,
+          "damage": null,
+          "secondaryStat": null
+        }
+      ],
+      "economyCurve": [],
+      "events": [],
+      "objectivesSummary": [
+        {
+          "teamSide": "A",
+          "label": "Cangrejos",
+          "count": 3
+        },
+        {
+          "teamSide": "A",
+          "label": "Larvas del Vacío",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Cangrejos",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Torres",
+          "count": 1
+        },
+        {
+          "teamSide": "B",
+          "label": "Dragones",
+          "count": 2
+        },
+        {
+          "teamSide": "B",
+          "label": "Larvas del Vacío",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

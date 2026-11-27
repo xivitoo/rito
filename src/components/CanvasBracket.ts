@@ -31,13 +31,14 @@ export class CanvasBracket {
   private onSelectSeries: (series: SeriesSummary) => void;
   private onStageInteract?: () => void;
 
-  private tournament: TournamentBracket | null = null;
+  private tournaments: TournamentBracket[] = [];
   private seriesList: SeriesSummary[] = [];
   private selectedSeriesId: string | null = null;
   private hoveredSeriesId: string | null = null;
 
   private nodes: BracketNodeRect[] = [];
   private nodeById = new Map<string, BracketNodeRect>();
+  private tournamentHeaders: Array<{title: string; x: number; y: number; game: 'lol' | 'valorant'}> = [];
   private roundHeaders: Array<{label: string; x: number; y: number; group: string}> = [];
   private bounds = {minX: 0, minY: 0, maxX: 800, maxY: 500};
 
@@ -112,7 +113,11 @@ export class CanvasBracket {
   }
 
   public setBracket(tournament: TournamentBracket | null, allSeries: SeriesSummary[], autoFit = true): void {
-    this.tournament = tournament;
+    this.setBrackets(tournament ? [tournament] : [], allSeries, autoFit);
+  }
+
+  public setBrackets(tournaments: TournamentBracket[], allSeries: SeriesSummary[], autoFit = true): void {
+    this.tournaments = tournaments;
     this.seriesList = allSeries;
     this.computeLayout();
     if (autoFit) {
@@ -153,7 +158,8 @@ export class CanvasBracket {
     const padBottom = this.width < 640 ? 150 : 56;
     const availW = Math.max(200, this.width - padX * 2);
     const availH = Math.max(180, this.height - padTop - padBottom);
-    const nextZoom = Math.max(0.42, Math.min(1.12, Math.min(availW / bw, availH / bh)));
+    const minZoom = this.tournaments.length > 1 ? 0.28 : 0.42;
+    const nextZoom = Math.max(minZoom, Math.min(1.12, Math.min(availW / bw, availH / bh)));
     const centerX = (this.bounds.minX + this.bounds.maxX) / 2;
     const centerY = (this.bounds.minY + this.bounds.maxY) / 2;
     const nextCamX = this.width / 2 - centerX * nextZoom;
@@ -181,84 +187,116 @@ export class CanvasBracket {
   private computeLayout(): void {
     this.nodes = [];
     this.nodeById.clear();
+    this.tournamentHeaders = [];
     this.roundHeaders = [];
 
-    if (!this.tournament) {
+    if (this.tournaments.length === 0) {
       this.bounds = {minX: 0, minY: 0, maxX: 400, maxY: 200};
       return;
     }
 
     const byId = new Map(this.seriesList.map((s) => [s.id, s]));
-    const rounds = this.tournament.rounds;
-    const upperRounds = rounds.filter((r) => r.group === 'upper').sort((a, b) => a.order - b.order);
-    const lowerRounds = rounds.filter((r) => r.group === 'lower').sort((a, b) => a.order - b.order);
-    const finalRounds = rounds.filter((r) => r.group === 'final').sort((a, b) => a.order - b.order);
+    let cursorY = 44;
 
-    const upperBaseY = 44;
-    let maxUpperBottom = upperBaseY + NODE_H;
+    for (const tournament of this.tournaments) {
+      const rounds = tournament.rounds;
+      const upperRounds = rounds.filter((r) => r.group === 'upper').sort((a, b) => a.order - b.order);
+      const lowerRounds = rounds.filter((r) => r.group === 'lower').sort((a, b) => a.order - b.order);
+      const finalRounds = rounds.filter((r) => r.group === 'final').sort((a, b) => a.order - b.order);
 
-    // Position Upper Bracket rounds
-    upperRounds.forEach((round, colIdx) => {
-      const x = colIdx * (NODE_W + COL_GAP);
-      const count = round.seriesIds.length;
-      const stepY = (NODE_H + ROW_GAP) * Math.pow(2, colIdx);
-      const firstOffset = colIdx === 0 ? 0 : ((Math.pow(2, colIdx) - 1) * (NODE_H + ROW_GAP)) / 2;
+      const hasAnySeries = rounds.some((r) => r.seriesIds.some((sid) => byId.has(sid)));
+      if (!hasAnySeries) continue;
 
-      this.roundHeaders.push({label: round.label, x, y: upperBaseY - 26, group: 'upper'});
-
-      round.seriesIds.forEach((sid, idx) => {
-        const s = byId.get(sid);
-        if (!s) return;
-        const y = upperBaseY + firstOffset + idx * stepY;
-        const rect: BracketNodeRect = {series: s, x, y, w: NODE_W, h: NODE_H};
-        this.nodes.push(rect);
-        this.nodeById.set(s.id, rect);
-        maxUpperBottom = Math.max(maxUpperBottom, y + NODE_H);
+      this.tournamentHeaders.push({
+        title: tournament.tournamentName,
+        x: 0,
+        y: cursorY,
+        game: tournament.game,
       });
-      if (count === 0) {
-        maxUpperBottom = Math.max(maxUpperBottom, upperBaseY + NODE_H);
-      }
-    });
 
-    // Position Lower Bracket rounds below Upper
-    const lowerBaseY = upperRounds.length > 0 ? maxUpperBottom + GROUP_GAP + 28 : upperBaseY;
-    lowerRounds.forEach((round, colIdx) => {
-      const x = colIdx * (NODE_W + COL_GAP);
-      this.roundHeaders.push({label: round.label, x, y: lowerBaseY - 26, group: 'lower'});
+      const hasTreeLinks = rounds.some((r) =>
+        r.seriesIds.some((sid) => Boolean(byId.get(sid)?.nextSeriesId))
+      );
 
-      round.seriesIds.forEach((sid, idx) => {
-        const s = byId.get(sid);
-        if (!s) return;
-        const y = lowerBaseY + idx * (NODE_H + ROW_GAP);
-        const rect: BracketNodeRect = {series: s, x, y, w: NODE_W, h: NODE_H};
-        this.nodes.push(rect);
-        this.nodeById.set(s.id, rect);
+      const upperBaseY = cursorY + 52;
+      let maxUpperBottom = upperBaseY + NODE_H;
+      let sectionBottom = maxUpperBottom;
+      const sectionNodes: BracketNodeRect[] = [];
+
+      // Position Upper Bracket / Chronological columns
+      upperRounds.forEach((round, colIdx) => {
+        const x = colIdx * (NODE_W + COL_GAP);
+        const count = round.seriesIds.length;
+        const clampedExp = Math.min(colIdx, 3);
+        const stepY = hasTreeLinks ? (NODE_H + ROW_GAP) * Math.pow(2, clampedExp) : NODE_H + ROW_GAP;
+        const firstOffset =
+          hasTreeLinks && colIdx > 0
+            ? ((Math.pow(2, clampedExp) - 1) * (NODE_H + ROW_GAP)) / 2
+            : 0;
+
+        this.roundHeaders.push({label: round.label, x, y: upperBaseY - 24, group: 'upper'});
+
+        round.seriesIds.forEach((sid, idx) => {
+          const s = byId.get(sid);
+          if (!s) return;
+          const y = upperBaseY + firstOffset + idx * stepY;
+          const rect: BracketNodeRect = {series: s, x, y, w: NODE_W, h: NODE_H};
+          this.nodes.push(rect);
+          sectionNodes.push(rect);
+          this.nodeById.set(s.id, rect);
+          maxUpperBottom = Math.max(maxUpperBottom, y + NODE_H);
+          sectionBottom = Math.max(sectionBottom, y + NODE_H);
+        });
+        if (count === 0) {
+          maxUpperBottom = Math.max(maxUpperBottom, upperBaseY + NODE_H);
+        }
       });
-    });
 
-    // Position Grand Final column to the right
-    const maxCols = Math.max(upperRounds.length, lowerRounds.length, 0);
-    finalRounds.forEach((round, idx) => {
-      const x = (maxCols + idx) * (NODE_W + COL_GAP);
-      // Center vertically relative to upper/lower or upper nodes
-      let y = upperBaseY;
-      if (this.nodes.length > 0) {
-        const ys = this.nodes.map((n) => n.y);
-        const minNodeY = Math.min(...ys);
-        const maxNodeY = Math.max(...ys);
-        y = (minNodeY + maxNodeY) / 2;
-      }
-      this.roundHeaders.push({label: round.label, x, y: y - 26, group: 'final'});
+      // Position Lower Bracket rounds below Upper
+      const lowerBaseY = upperRounds.length > 0 ? maxUpperBottom + GROUP_GAP + 28 : upperBaseY;
+      lowerRounds.forEach((round, colIdx) => {
+        const x = colIdx * (NODE_W + COL_GAP);
+        this.roundHeaders.push({label: round.label, x, y: lowerBaseY - 24, group: 'lower'});
 
-      round.seriesIds.forEach((sid, sIdx) => {
-        const s = byId.get(sid);
-        if (!s) return;
-        const nodeY = y + sIdx * (NODE_H + ROW_GAP);
-        const rect: BracketNodeRect = {series: s, x, y: nodeY, w: NODE_W, h: NODE_H};
-        this.nodes.push(rect);
-        this.nodeById.set(s.id, rect);
+        round.seriesIds.forEach((sid, idx) => {
+          const s = byId.get(sid);
+          if (!s) return;
+          const y = lowerBaseY + idx * (NODE_H + ROW_GAP);
+          const rect: BracketNodeRect = {series: s, x, y, w: NODE_W, h: NODE_H};
+          this.nodes.push(rect);
+          sectionNodes.push(rect);
+          this.nodeById.set(s.id, rect);
+          sectionBottom = Math.max(sectionBottom, y + NODE_H);
+        });
       });
-    });
+
+      // Position Grand Final column to the right
+      const maxCols = Math.max(upperRounds.length, lowerRounds.length, 0);
+      finalRounds.forEach((round, idx) => {
+        const x = (maxCols + idx) * (NODE_W + COL_GAP);
+        let y = upperBaseY;
+        if (sectionNodes.length > 0) {
+          const ys = sectionNodes.map((n) => n.y);
+          const minNodeY = Math.min(...ys);
+          const maxNodeY = Math.max(...ys);
+          y = (minNodeY + maxNodeY) / 2;
+        }
+        this.roundHeaders.push({label: round.label, x, y: y - 24, group: 'final'});
+
+        round.seriesIds.forEach((sid, sIdx) => {
+          const s = byId.get(sid);
+          if (!s) return;
+          const nodeY = y + sIdx * (NODE_H + ROW_GAP);
+          const rect: BracketNodeRect = {series: s, x, y: nodeY, w: NODE_W, h: NODE_H};
+          this.nodes.push(rect);
+          sectionNodes.push(rect);
+          this.nodeById.set(s.id, rect);
+          sectionBottom = Math.max(sectionBottom, nodeY + NODE_H);
+        });
+      });
+
+      cursorY = sectionBottom + 78;
+    }
 
     if (this.nodes.length === 0) {
       this.bounds = {minX: 0, minY: 0, maxX: 400, maxY: 200};
@@ -269,9 +307,12 @@ export class CanvasBracket {
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
+    for (const h of this.tournamentHeaders) {
+      minY = Math.min(minY, h.y - 12);
+    }
     for (const n of this.nodes) {
       minX = Math.min(minX, n.x);
-      minY = Math.min(minY, n.y - 34);
+      minY = Math.min(minY, n.y - 40);
       maxX = Math.max(maxX, n.x + n.w);
       maxY = Math.max(maxY, n.y + n.h);
     }
@@ -519,16 +560,31 @@ export class CanvasBracket {
     ctx.translate(this.camX, this.camY);
     ctx.scale(this.zoom, this.zoom);
 
-    if (!this.tournament || this.nodes.length === 0) {
+    if (this.tournaments.length === 0 || this.nodes.length === 0) {
       ctx.restore();
       ctx.save();
       ctx.scale(this.dpr, this.dpr);
       ctx.fillStyle = this.isDark ? '#94a3b8' : '#475569';
       ctx.font = '500 14px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Selecciona un torneo para ver su cuadro de playoffs', w / 2, h / 2);
+      ctx.fillText('No hay cuadros disponibles para este filtro', w / 2, h / 2);
       ctx.restore();
       return;
+    }
+
+    // 0. Draw tournament section headers
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    for (const th of this.tournamentHeaders) {
+      const colors = getGameBadgeColors(th.game, this.isDark);
+      ctx.fillStyle = colors.accent;
+      ctx.beginPath();
+      ctx.arc(th.x + 5, th.y + 4, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillText(th.title, th.x + 16, th.y + 4);
     }
 
     // 1. Draw connector lines between rounds

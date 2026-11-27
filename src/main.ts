@@ -52,7 +52,8 @@ interface AppState {
 
   theme: ThemeMode;
   gameFilter: GameFilter;
-  leagueFilter: string; // 'all' or leagueId
+  leagueFilter: string; // 'all' or leagueId within active game
+  tournamentFilter: string | null; // null or specific tournamentId within active game
   venueFilter: string | null;
   statusFilter: 'all' | 'live' | 'upcoming' | 'finished';
   searchQuery: string;
@@ -112,21 +113,23 @@ class RitoApp {
     this.root = root;
     const prefs = getPreferences();
     setThemePreference(prefs.theme);
+    const initialGame: GameFilter = prefs.favoriteGame === 'valorant' ? 'valorant' : 'lol';
 
     this.state = {
       schedule: null,
       freshness: 'updated',
       errorBanner: null,
       theme: prefs.theme,
-      gameFilter: prefs.favoriteGame || 'all',
+      gameFilter: initialGame,
       leagueFilter: prefs.favoriteLeague || 'all',
+      tournamentFilter: prefs.favoriteTournament || null,
       venueFilter: null,
       statusFilter: 'all',
       searchQuery: '',
       activeTab: 'schedule',
       stageMode: 'bracket',
       previousStageMode: 'bracket',
-      activeTournamentId: null,
+      activeTournamentId: prefs.favoriteTournament || null,
       selectedSeries: null,
       selectedDetail: null,
       detailLoading: false,
@@ -171,6 +174,62 @@ class RitoApp {
     if (!hasCompletedOnboarding) {
       this.openLeaguePicker(true);
     }
+
+    this.startAutoRefreshLoop();
+  }
+
+  private startAutoRefreshLoop(): void {
+    const runRefresh = async () => {
+      if (document.visibilityState !== 'visible') return;
+      if (this.state.pickerOpen) return;
+      const updatedMs = Date.parse(this.state.schedule?.updatedAt || '') || 0;
+      if (updatedMs > 0 && Date.now() - updatedMs < 60_000) return;
+
+      const res = await loadSchedule(false);
+      if (res.schedule.series.length === 0 && (this.state.schedule?.series.length || 0) > 0) {
+        return;
+      }
+      const prevUpdated = this.state.schedule?.updatedAt;
+      this.state.schedule = res.schedule;
+      this.state.freshness = res.status;
+      this.state.errorBanner = res.errorMessage || null;
+
+      if (this.state.selectedSeries) {
+        const updatedSeries = res.schedule.series.find((s) => s.id === this.state.selectedSeries!.id);
+        if (updatedSeries) {
+          this.state.selectedSeries = updatedSeries;
+          if (updatedSeries.status === 'live') {
+            const {detail, fromBackup} = await loadMatchDetail(updatedSeries);
+            if (this.state.selectedSeries?.id === updatedSeries.id) {
+              this.state.selectedDetail = detail;
+              this.state.detailFromBackup = fromBackup;
+              const currentMap = detail.maps[this.state.selectedMapIndex] || null;
+              this.chartsCanvas?.setData(updatedSeries, currentMap);
+            }
+          }
+        }
+      }
+
+      if (res.schedule.updatedAt !== prevUpdated) {
+        this.renderTopControls();
+        this.renderStatusBanners();
+        this.renderLivePinnedBar();
+        if (!this.state.searchQuery.trim()) {
+          this.syncPanels();
+        }
+        this.syncCanvasData();
+      }
+    };
+
+    window.setInterval(() => {
+      void runRefresh();
+    }, 60_000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        void runRefresh();
+      }
+    });
   }
 
   private renderSplash(): void {
@@ -204,7 +263,7 @@ class RitoApp {
           <div id="desktop-status-banner"></div>
 
           <!-- Scrollable List / Match Detail -->
-          <div id="desktop-panel-scroll" class="flex-1 native-scroll"></div>
+          <div id="desktop-panel-scroll" class="flex-1 min-h-0 native-scroll"></div>
 
           <!-- Pinned Live Followed Series Bar -->
           <div id="desktop-live-pinned"></div>
@@ -220,16 +279,10 @@ class RitoApp {
           <!-- FLOATING TOP BAR OVER MAIN STAGE (Zero narrow max-width limit on desktop) -->
           <div id="stage-top-bar" class="pointer-events-none absolute top-0 left-0 right-0 z-20 px-3 sm:px-5 pt-safe-overlay space-y-2">
             <div class="flex items-start justify-between gap-2 sm:gap-4">
-              <!-- Left Controls -->
+              <!-- Left Controls: Game (LoL | VALORANT) -> View (Cuadro | Mapa) -> Tournament (for active game) -->
               <div class="pointer-events-auto flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  id="btn-league-picker"
-                  class="min-h-[40px] px-3.5 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.98] transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
-                >
-                  <span id="league-picker-label">Todos</span>
-                  <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
-                </button>
+                <!-- 1-Tap Game Switcher (LoL vs VALORANT only, no Todos) -->
+                <div id="game-switcher-top" class="inline-flex items-center p-1 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md shadow-sm"></div>
 
                 <!-- 1-Tap Stage View Switcher -->
                 <div class="inline-flex items-center p-1 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md shadow-sm">
@@ -249,6 +302,16 @@ class RitoApp {
                   </button>
                 </div>
 
+                <!-- Game-Scoped Tournament Selector -->
+                <button
+                  type="button"
+                  id="btn-league-picker"
+                  class="min-h-[40px] max-w-[230px] sm:max-w-[280px] px-3.5 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md text-xs font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.98] transition shadow-sm inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
+                >
+                  <span id="league-picker-label" class="truncate">Torneos</span>
+                  <svg class="w-3.5 h-3.5 shrink-0 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                </button>
+
                 <!-- Return button when Analytics 2D is active -->
                 <button
                   type="button"
@@ -257,9 +320,6 @@ class RitoApp {
                 >
                   ← Volver al Cuadro
                 </button>
-
-                <!-- Inline 1-tap Game Switcher on xl: -->
-                <div id="game-switcher-xl" class="hidden xl:inline-flex items-center p-1 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md shadow-sm"></div>
               </div>
 
               <!-- Right Controls -->
@@ -299,10 +359,8 @@ class RitoApp {
               </div>
             </div>
 
-            <!-- Compact Game Switcher Row on < xl screens + Discreet Status Line -->
+            <!-- Discreet Status Line + Quick Tournament Strip for Active Game -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div id="game-switcher-compact" class="pointer-events-auto xl:hidden inline-flex items-center p-1 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md shadow-sm"></div>
-
               <div class="pointer-events-auto inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-white/85 dark:bg-[#242c3c]/88 backdrop-blur-md px-2.5 py-1 rounded-xl border border-slate-200/70 dark:border-[#343e52] shadow-sm">
                 <span id="stage-status-line"></span>
                 <button
@@ -317,7 +375,7 @@ class RitoApp {
               </div>
             </div>
 
-            <!-- Tournament selector strip inside Bracket mode -->
+            <!-- Tournament selector strip filtered to active game -->
             <div id="bracket-tournament-strip" class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
           </div>
 
@@ -340,27 +398,27 @@ class RitoApp {
           <!-- MOBILE DRAGGABLE BOTTOM SHEET (< lg) -->
           <section
             id="mobile-bottom-sheet"
-            class="lg:hidden fixed left-0 right-0 bottom-[64px] z-30 flex flex-col rounded-t-[24px] border-t border-slate-200/90 dark:border-[#343e52] bg-white/98 dark:bg-[#242c3c]/98 backdrop-blur-xl shadow-[0_-12px_36px_rgba(15,23,42,0.14)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.4)] sheet-transition"
+            class="lg:hidden fixed left-0 right-0 bottom-[64px] z-30 flex flex-col rounded-t-[24px] border-t border-slate-200/90 dark:border-[#343e52] bg-white/98 dark:bg-[#242c3c]/98 backdrop-blur-xl shadow-[0_-12px_36px_rgba(15,23,42,0.14)] dark:shadow-[0_-12px_36px_rgba(0,0,0,0.4)] sheet-transition overflow-hidden"
             style="top: 142px;"
             aria-label="Panel de partidos"
           >
             <!-- Drag Handle & Snap Indicator Button -->
-            <div id="mobile-sheet-handle" class="px-4 pt-2 pb-2 flex items-center justify-between cursor-grab active:cursor-grabbing touch-none border-b border-slate-200/70 dark:border-[#343e52]/70">
-              <div class="w-12"></div>
+            <div id="mobile-sheet-handle" class="px-4 pt-2.5 pb-2 flex items-center justify-between cursor-grab active:cursor-grabbing touch-none border-b border-slate-200/70 dark:border-[#343e52]/70 shrink-0">
+              <div class="w-16"></div>
               <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-[#475569]"></div>
               <button
                 type="button"
                 id="btn-sheet-snap"
                 aria-label="Cambiar altura del panel"
-                class="min-h-[32px] px-2.5 rounded-lg border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#2a3346] text-[11px] font-semibold text-slate-700 dark:text-slate-200 active:scale-[0.98] transition"
+                class="min-h-[32px] px-2.5 rounded-lg border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#2a3346] text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition"
               >
                 Minimizar
               </button>
             </div>
 
-            <div id="mobile-status-banner"></div>
-            <div id="mobile-panel-scroll" class="flex-1 native-scroll"></div>
-            <div id="mobile-live-pinned"></div>
+            <div id="mobile-status-banner" class="shrink-0"></div>
+            <div id="mobile-panel-scroll" class="flex-1 min-h-0 native-scroll"></div>
+            <div id="mobile-live-pinned" class="shrink-0"></div>
           </section>
 
           <!-- MOBILE FIXED BOTTOM 3-TAB BAR (< lg) -->
@@ -548,10 +606,13 @@ class RitoApp {
   private updateMobileSheetTop(): void {
     const sheet = this.mobileSheetEl;
     const topBar = this.root.querySelector<HTMLElement>('#stage-top-bar');
+    const bottomNav = this.root.querySelector<HTMLElement>('#mobile-bottom-tabs');
     if (!sheet || !topBar || window.innerWidth >= 1024) return;
     const rect = topBar.getBoundingClientRect();
+    const navH = bottomNav?.getBoundingClientRect().height || 64;
     const minTop = Math.max(112, Math.min(Math.round(rect.bottom + 8), Math.round(window.innerHeight * 0.34)));
     sheet.style.top = `${minTop}px`;
+    sheet.style.bottom = `${Math.round(navH)}px`;
   }
 
   private applySheetSnap(snap: SheetSnap): void {
@@ -564,12 +625,16 @@ class RitoApp {
     const sheetH = sheet.getBoundingClientRect().height || Math.max(320, window.innerHeight - 200);
     let translate = 0;
     if (snap === 'mid') {
-      translate = Math.round(sheetH * 0.48);
+      translate = Math.round(sheetH * 0.46);
     } else if (snap === 'min') {
-      translate = Math.max(120, sheetH - 84);
+      translate = Math.max(120, sheetH - 82);
     }
     this.sheetTranslateY = translate;
     sheet.style.transform = `translateY(${translate}px)`;
+
+    if (this.listScrollMobile) {
+      this.listScrollMobile.style.paddingBottom = snap === 'mid' ? `${translate + 16}px` : '12px';
+    }
 
     if (btn) {
       btn.textContent = snap === 'full' ? 'Minimizar' : snap === 'mid' ? 'Bajar' : 'Expandir';
@@ -612,18 +677,23 @@ class RitoApp {
     const cleanup = renderLeaguePickerModal({
       root: this.root,
       leagues: this.state.schedule.leagues,
+      tournaments: this.state.schedule.tournaments,
+      series: this.state.schedule.series,
       isInitialOnboarding: isInitial,
       currentGame: this.state.gameFilter,
       currentLeague: this.state.leagueFilter,
-      onSelect: (game, leagueId) => {
+      currentTournamentId: this.state.tournamentFilter,
+      onSelect: (game, leagueId, tournamentId) => {
         this.state.gameFilter = game;
         this.state.leagueFilter = leagueId;
+        this.state.tournamentFilter = tournamentId;
         this.state.venueFilter = null;
-        this.state.activeTournamentId = null;
+        this.state.activeTournamentId = tournamentId;
         this.state.pickerOpen = false;
         savePreferences({
           favoriteGame: game,
           favoriteLeague: leagueId,
+          favoriteTournament: tournamentId,
           hasCompletedOnboarding: true,
         });
         cleanup();
@@ -647,6 +717,12 @@ class RitoApp {
   }
 
   private async openSeries(series: SeriesSummary, fromDeepLink = false): Promise<void> {
+    if (this.state.gameFilter !== series.game) {
+      this.state.tournamentFilter = null;
+      this.state.leagueFilter = 'all';
+      this.state.venueFilter = null;
+    }
+    this.state.gameFilter = series.game;
     this.state.selectedSeries = series;
     this.state.selectedMapIndex = 0;
     this.state.detailLoading = true;
@@ -662,7 +738,12 @@ class RitoApp {
       // Ignore
     }
 
-    document.title = `${series.teamA.shortName} ${series.scoreA}-${series.scoreB} ${series.teamB.shortName} · ${series.leagueName} — rito`;
+    const titleScore =
+      series.status === 'upcoming' ||
+      (series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0)
+        ? 'vs'
+        : `${series.scoreA}-${series.scoreB}`;
+    document.title = `${series.teamA.shortName} ${titleScore} ${series.teamB.shortName} · ${series.leagueName} — rito`;
 
     if (series.tournamentId) {
       this.state.activeTournamentId = series.tournamentId;
@@ -691,7 +772,8 @@ class RitoApp {
 
     return this.state.schedule.series
       .filter((s) => {
-        if (this.state.gameFilter !== 'all' && s.game !== this.state.gameFilter) return false;
+        if (s.game !== this.state.gameFilter) return false;
+        if (this.state.tournamentFilter && s.tournamentId !== this.state.tournamentFilter) return false;
         if (this.state.leagueFilter !== 'all' && s.leagueId !== this.state.leagueFilter) return false;
         if (this.state.venueFilter && s.venueId !== this.state.venueFilter) return false;
         if (this.state.statusFilter !== 'all' && s.status !== this.state.statusFilter) return false;
@@ -714,7 +796,7 @@ class RitoApp {
   private getMatchingTournaments(): TournamentBracket[] {
     if (!this.state.schedule) return [];
     return this.state.schedule.tournaments.filter((t) => {
-      if (this.state.gameFilter !== 'all' && t.game !== this.state.gameFilter) return false;
+      if (t.game !== this.state.gameFilter) return false;
       if (this.state.leagueFilter !== 'all' && t.leagueId !== this.state.leagueFilter) return false;
       return true;
     });
@@ -733,15 +815,19 @@ class RitoApp {
   private renderTopControls(): void {
     const pickerLabel = this.root.querySelector('#league-picker-label');
     if (pickerLabel) {
-      if (this.state.leagueFilter !== 'all') {
-        const lg = this.state.schedule?.leagues.find((l) => l.id === this.state.leagueFilter);
+      if (this.state.tournamentFilter) {
+        const tr = this.state.schedule?.tournaments.find(
+          (t) => t.tournamentId === this.state.tournamentFilter && t.game === this.state.gameFilter
+        );
+        pickerLabel.textContent = tr ? tr.tournamentName : 'Torneo';
+      } else if (this.state.leagueFilter !== 'all') {
+        const lg = this.state.schedule?.leagues.find(
+          (l) => l.id === this.state.leagueFilter && l.game === this.state.gameFilter
+        );
         pickerLabel.textContent = lg ? lg.name : this.state.leagueFilter.toUpperCase();
-      } else if (this.state.gameFilter === 'lol') {
-        pickerLabel.textContent = 'League of Legends';
-      } else if (this.state.gameFilter === 'valorant') {
-        pickerLabel.textContent = 'VALORANT';
       } else {
-        pickerLabel.textContent = 'Todos los torneos';
+        pickerLabel.textContent =
+          this.state.gameFilter === 'lol' ? 'Torneos LoL' : 'Torneos VALORANT';
       }
     }
 
@@ -763,24 +849,23 @@ class RitoApp {
         this.state.previousStageMode === 'map' ? '← Volver al Mapa' : '← Volver al Cuadro';
     }
 
-    // Game switchers (xl & compact)
-    const renderGameSwitcher = (el: Element | null) => {
-      if (!el) return;
+    // Top Game Switcher (LoL vs VALORANT only — NO Todos)
+    const gameSwitcher = this.root.querySelector('#game-switcher-top');
+    if (gameSwitcher) {
       const games: Array<{id: GameFilter; label: string}> = [
-        {id: 'all', label: 'Todos'},
         {id: 'lol', label: 'LoL'},
         {id: 'valorant', label: 'VALORANT'},
       ];
-      el.innerHTML = games
+      gameSwitcher.innerHTML = games
         .map((g) => {
-          const active = this.state.gameFilter === g.id && this.state.leagueFilter === 'all';
+          const active = this.state.gameFilter === g.id;
           return `
             <button
               type="button"
               data-game-switch="${g.id}"
-              class="min-h-[30px] px-2.5 rounded-lg text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 ${
+              class="min-h-[32px] px-3 rounded-lg text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 ${
                 active
-                  ? 'bg-slate-900 dark:bg-[#343e52] text-white dark:text-slate-100'
+                  ? 'bg-slate-900 dark:bg-[#343e52] text-white dark:text-slate-100 shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
               }"
             >
@@ -790,20 +875,20 @@ class RitoApp {
         })
         .join('');
 
-      el.querySelectorAll<HTMLButtonElement>('[data-game-switch]').forEach((btn) => {
+      gameSwitcher.querySelectorAll<HTMLButtonElement>('[data-game-switch]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const g = btn.getAttribute('data-game-switch') as GameFilter;
+          if (g === this.state.gameFilter) return;
           this.state.gameFilter = g;
           this.state.leagueFilter = 'all';
+          this.state.tournamentFilter = null;
+          this.state.venueFilter = null;
           this.state.activeTournamentId = null;
-          savePreferences({favoriteGame: g, favoriteLeague: 'all'});
+          savePreferences({favoriteGame: g, favoriteLeague: 'all', favoriteTournament: null});
           this.syncAll();
         });
       });
-    };
-
-    renderGameSwitcher(this.root.querySelector('#game-switcher-xl'));
-    renderGameSwitcher(this.root.querySelector('#game-switcher-compact'));
+    }
 
     // Theme toggle icon
     const themeBtn = this.root.querySelector('#btn-theme-toggle');
@@ -817,52 +902,88 @@ class RitoApp {
     // Discreet status line (NEVER mentions "API")
     const statusLine = this.root.querySelector('#stage-status-line');
     if (statusLine && this.state.schedule) {
-      const total = this.state.schedule.series.length;
-      const liveCount = this.state.schedule.series.filter((s) => s.status === 'live').length;
+      const gameSeries = this.state.schedule.series.filter((s) => s.game === this.state.gameFilter);
+      const total = gameSeries.length;
+      const liveCount = gameSeries.filter((s) => s.status === 'live').length;
+      const updatedDate = new Date(this.state.schedule.updatedAt);
+      const updatedHHMM = !Number.isNaN(updatedDate.getTime())
+        ? new Intl.DateTimeFormat('es-ES', {hour: '2-digit', minute: '2-digit'}).format(updatedDate)
+        : '';
       const prefix =
-        this.state.freshness === 'offline-backup' || this.state.freshness === 'error'
-          ? 'Offline'
-          : this.state.freshness === 'cached'
-            ? 'Respaldo local'
-            : 'Actualizado';
+        this.state.schedule.sourceMode === 'no-data' && this.state.schedule.series.length === 0
+          ? 'Sin datos aún'
+          : this.state.freshness === 'offline-backup' || this.state.freshness === 'error'
+            ? 'Offline'
+            : this.state.freshness === 'cached'
+              ? 'Respaldo local'
+              : updatedHHMM
+                ? `Actualizado ${updatedHHMM}`
+                : 'Actualizado';
+      const gameShort = this.state.gameFilter === 'lol' ? 'LoL' : 'VALORANT';
       const liveText = liveCount > 0 ? ` · En vivo · ${liveCount} ${liveCount === 1 ? 'serie' : 'series'}` : '';
-      statusLine.textContent = `${prefix} · ${total} partidos${liveText}`;
+      statusLine.textContent = `${prefix} · ${gameShort}: ${total} partidos${liveText}`;
     }
 
-    // Tournament strip in bracket mode
+    // Tournament strip for active game (shown in bracket & map so user can switch tournament of active game in 1 tap)
     const strip = this.root.querySelector('#bracket-tournament-strip');
     if (strip) {
       const tournaments = this.getMatchingTournaments();
-      if (this.state.stageMode !== 'bracket' || tournaments.length <= 1) {
+      if (this.state.stageMode === 'analytics' || tournaments.length === 0) {
         strip.innerHTML = '';
         strip.classList.add('hidden');
       } else {
         strip.classList.remove('hidden');
-        const activeId = this.state.activeTournamentId || tournaments[0]?.tournamentId;
-        strip.innerHTML = tournaments
-          .map((t) => {
-            const isSel = t.tournamentId === activeId;
-            return `
-              <button
-                type="button"
-                data-bracket-tournament="${escapeHtml(t.tournamentId)}"
-                class="min-h-[32px] px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 backdrop-blur-md transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
-                  isSel
-                    ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50/95 dark:bg-[#2a3346]/95 text-sky-900 dark:text-[#93c5fd]'
-                    : 'border-slate-200/80 dark:border-[#343e52] bg-white/85 dark:bg-[#242c3c]/88 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
-                }"
-              >
-                ${escapeHtml(t.tournamentName)}
-              </button>
-            `;
-          })
-          .join('');
+
+        const allChip = `
+          <button
+            type="button"
+            data-bracket-tournament="__all__"
+            class="min-h-[32px] px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 backdrop-blur-md transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
+              !this.state.tournamentFilter
+                ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50/95 dark:bg-[#2a3346]/95 text-sky-900 dark:text-[#93c5fd]'
+                : 'border-slate-200/80 dark:border-[#343e52] bg-white/85 dark:bg-[#242c3c]/88 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
+            }"
+          >
+            Todos los torneos
+          </button>
+        `;
+
+        strip.innerHTML =
+          allChip +
+          tournaments
+            .map((t) => {
+              const isSel = this.state.tournamentFilter === t.tournamentId;
+              return `
+                <button
+                  type="button"
+                  data-bracket-tournament="${escapeHtml(t.tournamentId)}"
+                  class="min-h-[32px] px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 backdrop-blur-md transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
+                    isSel
+                      ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50/95 dark:bg-[#2a3346]/95 text-sky-900 dark:text-[#93c5fd]'
+                      : 'border-slate-200/80 dark:border-[#343e52] bg-white/85 dark:bg-[#242c3c]/88 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
+                  }"
+                >
+                  ${escapeHtml(t.tournamentName)}
+                </button>
+              `;
+            })
+            .join('');
 
         strip.querySelectorAll<HTMLButtonElement>('[data-bracket-tournament]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            this.state.activeTournamentId = btn.getAttribute('data-bracket-tournament');
-            this.renderTopControls();
-            this.syncCanvasData();
+            const tid = btn.getAttribute('data-bracket-tournament');
+            if (tid === '__all__') {
+              this.state.tournamentFilter = null;
+              this.state.activeTournamentId = null;
+              this.state.leagueFilter = 'all';
+              savePreferences({favoriteLeague: 'all', favoriteTournament: null});
+            } else if (tid) {
+              this.state.tournamentFilter = tid;
+              this.state.activeTournamentId = tid;
+              this.state.leagueFilter = 'all';
+              savePreferences({favoriteLeague: 'all', favoriteTournament: tid});
+            }
+            this.syncAll();
           });
         });
       }
@@ -877,14 +998,17 @@ class RitoApp {
       this.root.querySelector('#mobile-status-banner'),
     ];
 
-    const showBanner = this.state.freshness === 'error' || this.state.freshness === 'offline-backup';
+    const noDataYet = this.state.schedule?.sourceMode === 'no-data' && this.state.schedule.series.length === 0;
+    const showBanner = this.state.freshness === 'error' || this.state.freshness === 'offline-backup' || noDataYet;
     const html = showBanner
       ? `
         <div class="mx-4 mt-3 rounded-xl border border-amber-300/80 dark:border-[#fde68a]/30 bg-amber-50/80 dark:bg-[#2a3346] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <span class="text-amber-900 dark:text-[#fde68a] font-medium">${
-            this.state.freshness === 'offline-backup'
-              ? 'Modo Offline · Copia local activa'
-              : escapeHtml(this.state.errorBanner || 'Conexión interrumpida')
+            noDataYet
+              ? 'No hay partidos cargados en este momento. Comprueba la clave de acceso en los secretos del proyecto y pulsa Reintentar.'
+              : this.state.freshness === 'offline-backup'
+                ? 'Modo Offline · Copia local activa'
+                : escapeHtml(this.state.errorBanner || 'Conexión interrumpida')
           }</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" data-action="retry-load" class="px-2.5 py-1 rounded-lg border border-amber-400/60 dark:border-[#fde68a]/40 bg-white dark:bg-[#242c3c] text-amber-900 dark:text-[#fde68a] font-semibold hover:bg-amber-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition">
@@ -1091,9 +1215,11 @@ class RitoApp {
             this.syncAll();
           },
           onLocateInBracket: (series) => {
-            this.state.activeTournamentId = series.tournamentId;
+            this.state.gameFilter = series.game;
+            this.state.tournamentFilter = series.tournamentId || null;
+            this.state.activeTournamentId = series.tournamentId || null;
             this.setStageMode('bracket');
-            this.syncCanvasData();
+            this.syncAll();
             this.bracketCanvas?.focusSeries(series.id);
             if (window.innerWidth < 1024) {
               this.applySheetSnap('min');
@@ -1351,7 +1477,8 @@ class RitoApp {
     const isDark = this.state.theme === 'dark';
     const allSeries = this.state.schedule?.series || [];
     const matchingGame = allSeries.filter((s) => {
-      if (this.state.gameFilter !== 'all' && s.game !== this.state.gameFilter) return false;
+      if (s.game !== this.state.gameFilter) return false;
+      if (this.state.tournamentFilter && s.tournamentId !== this.state.tournamentFilter) return false;
       if (this.state.leagueFilter !== 'all' && s.leagueId !== this.state.leagueFilter) return false;
       return s.status === 'finished' || s.status === 'live';
     });
@@ -1384,47 +1511,51 @@ class RitoApp {
           </div>
         </section>
 
-        <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Mejores rendimientos individuales (MVP)</h2>
-          <div class="space-y-2">
-            ${mvps
-              .map((s, idx) => {
-                const mvp = s.mvp!;
-                const colors = getGameBadgeColors(s.game, isDark);
-                return `
-                  <button
-                    type="button"
-                    data-series-card="${escapeHtml(s.id)}"
-                    class="w-full rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#1e2432]/65 p-3.5 text-left hover:bg-slate-50 dark:hover:bg-[#2a3346]/70 active:scale-[0.99] transition focus-visible:outline-2 focus-visible:outline-sky-500 flex items-center justify-between gap-3"
-                  >
-                    <div class="flex items-center gap-3 min-w-0">
-                      <span class="font-mono-tabular text-xs font-bold text-slate-400 dark:text-slate-500 w-5">#${
-                        idx + 1
-                      }</span>
-                      ${renderTeamMonogram(mvp.teamShort, mvp.teamShort, isDark, 'h-9 w-9')}
-                      <div class="min-w-0">
-                        <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                          ${escapeHtml(mvp.playerName)} <span class="text-xs font-medium text-slate-500 dark:text-slate-400">· ${escapeHtml(mvp.teamShort)}</span>
-                        </div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                          ${escapeHtml(mvp.championOrAgent)} · ${escapeHtml(s.leagueName)}
-                        </div>
-                      </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                      <div class="font-mono-tabular text-xs font-bold" style="color:${colors.accent};">${escapeHtml(
-                        mvp.metricValue
-                      )} ${escapeHtml(mvp.metricLabel)}</div>
-                      <div class="font-mono-tabular text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(
-                        mvp.kda
-                      )}</div>
-                    </div>
-                  </button>
-                `;
-              })
-              .join('')}
-          </div>
-        </section>
+        ${
+          mvps.length > 0
+            ? `<section class="space-y-2.5">
+                <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Mejores rendimientos individuales (MVP)</h2>
+                <div class="space-y-2">
+                  ${mvps
+                    .map((s, idx) => {
+                      const mvp = s.mvp!;
+                      const colors = getGameBadgeColors(s.game, isDark);
+                      return `
+                        <button
+                          type="button"
+                          data-series-card="${escapeHtml(s.id)}"
+                          class="w-full rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#1e2432]/65 p-3.5 text-left hover:bg-slate-50 dark:hover:bg-[#2a3346]/70 active:scale-[0.99] transition focus-visible:outline-2 focus-visible:outline-sky-500 flex items-center justify-between gap-3"
+                        >
+                          <div class="flex items-center gap-3 min-w-0">
+                            <span class="font-mono-tabular text-xs font-bold text-slate-400 dark:text-slate-500 w-5">#${
+                              idx + 1
+                            }</span>
+                            ${renderTeamMonogram(mvp.teamShort, mvp.teamShort, isDark, 'h-9 w-9')}
+                            <div class="min-w-0">
+                              <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                                ${escapeHtml(mvp.playerName)} <span class="text-xs font-medium text-slate-500 dark:text-slate-400">· ${escapeHtml(mvp.teamShort)}</span>
+                              </div>
+                              <div class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                                ${escapeHtml(mvp.championOrAgent)} · ${escapeHtml(s.leagueName)}
+                              </div>
+                            </div>
+                          </div>
+                          <div class="text-right shrink-0">
+                            <div class="font-mono-tabular text-xs font-bold" style="color:${colors.accent};">${escapeHtml(
+                              mvp.metricValue
+                            )} ${escapeHtml(mvp.metricLabel)}</div>
+                            <div class="font-mono-tabular text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(
+                              mvp.kda
+                            )}</div>
+                          </div>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </section>`
+            : ''
+        }
       </div>
     `;
 
@@ -1597,36 +1728,21 @@ class RitoApp {
   private syncCanvasData(): void {
     if (!this.state.schedule) return;
 
-    const tournaments = this.getMatchingTournaments();
-    const chosenTournament =
-      tournaments.find((t) => t.tournamentId === this.state.activeTournamentId) ||
-      tournaments[0] ||
-      this.state.schedule.tournaments[0] ||
-      null;
+    const matchingTournaments = this.getMatchingTournaments();
+    const visibleTournaments = this.state.tournamentFilter
+      ? matchingTournaments.filter((t) => t.tournamentId === this.state.tournamentFilter)
+      : matchingTournaments;
 
-    if (chosenTournament) {
-      this.state.activeTournamentId = chosenTournament.tournamentId;
-    }
+    this.state.activeTournamentId = this.state.tournamentFilter || null;
 
-    this.bracketCanvas?.setBracket(chosenTournament, this.state.schedule.series, true);
+    this.bracketCanvas?.setBrackets(visibleTournaments, this.state.schedule.series, true);
     this.bracketCanvas?.setSelectedSeriesId(this.state.selectedSeries?.id || null);
 
     const visibleSeries = this.getFilteredSeries();
-    const visibleVenues = this.state.schedule.venues.filter((v) => {
-      if (this.state.gameFilter === 'all' && this.state.leagueFilter === 'all') return true;
-      return this.state.schedule!.series.some(
-        (s) =>
-          s.venueId === v.id &&
-          (this.state.gameFilter === 'all' || s.game === this.state.gameFilter) &&
-          (this.state.leagueFilter === 'all' || s.leagueId === this.state.leagueFilter)
-      );
-    });
+    const visibleVenueIds = new Set(visibleSeries.map((s) => s.venueId));
+    const visibleVenues = this.state.schedule.venues.filter((v) => visibleVenueIds.has(v.id));
 
-    this.mapCanvas?.setData(
-      visibleVenues.length ? visibleVenues : this.state.schedule.venues,
-      visibleSeries,
-      this.state.venueFilter
-    );
+    this.mapCanvas?.setData(visibleVenues, visibleSeries, this.state.venueFilter);
   }
 }
 

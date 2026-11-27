@@ -132,15 +132,30 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
     const colPrimary = isLol ? 'Oro' : 'ACS';
     const colSecondary = isLol ? 'CS' : 'Econ';
 
+    const formatPrimary = (val: number | null) => {
+      if (val == null) return '–';
+      return isLol ? `${(val / 1000).toFixed(1)}k` : String(Math.round(val));
+    };
+
+    const formatDamage = (val: number | null) => {
+      if (val == null) return '–';
+      return isLol ? `${(val / 1000).toFixed(1)}k` : String(Math.round(val));
+    };
+
+    const formatSecondary = (val: number | null) => {
+      if (val == null) return '–';
+      return String(Math.round(val));
+    };
+
     return `
       <div class="space-y-2">
         <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
           <span>${escapeHtml(team.name)}</span>
           <span class="font-mono-tabular text-slate-500 dark:text-slate-400">${
-            isLol ? `${side === 'A' ? map.scoreA : map.scoreB} bajas` : `${side === 'A' ? map.scoreA : map.scoreB} rondas`
+            isLol ? `${side === 'A' ? map.scoreA : map.scoreB} pts` : `${side === 'A' ? map.scoreA : map.scoreB} rondas`
           }</span>
         </div>
-        <div class="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-slate-50/70 dark:bg-[#1e2432]/70">
+        <div class="overflow-x-auto no-scrollbar rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-slate-50/70 dark:bg-[#1e2432]/70">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-200/80 dark:border-[#343e52] text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -153,32 +168,37 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
             </thead>
             <tbody class="divide-y divide-slate-200/60 dark:divide-[#343e52]/70 text-xs">
               ${players
-                .map(
-                  (p) => `
+                .map((p) => {
+                  const subParts = [p.championOrAgent, p.role].filter(Boolean) as string[];
+                  return `
                   <tr class="hover:bg-slate-100/70 dark:hover:bg-[#2a3346]/60 transition-colors">
                     <td class="py-2 pl-3 pr-2">
                       <div class="font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap">${escapeHtml(
                         p.name
                       )}</div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(
-                        p.championOrAgent
-                      )} · ${escapeHtml(p.role)}</div>
+                      ${
+                        subParts.length
+                          ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(
+                              subParts.join(' · ')
+                            )}</div>`
+                          : ''
+                      }
                     </td>
                     <td class="py-2 px-2 text-right font-mono-tabular text-slate-800 dark:text-slate-200 whitespace-nowrap">${
                       p.kills
                     }/${p.deaths}/${p.assists}</td>
-                    <td class="py-2 px-2 text-right font-mono-tabular font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">${
-                      isLol ? `${(p.primaryStat / 1000).toFixed(1)}k` : p.primaryStat
-                    }</td>
-                    <td class="py-2 px-2 text-right font-mono-tabular text-slate-600 dark:text-slate-300 whitespace-nowrap">${
-                      isLol ? `${(p.damage / 1000).toFixed(1)}k` : p.damage
-                    }</td>
-                    <td class="py-2 pl-2 pr-3 text-right font-mono-tabular text-slate-500 dark:text-slate-400 whitespace-nowrap">${
+                    <td class="py-2 px-2 text-right font-mono-tabular font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">${formatPrimary(
+                      p.primaryStat
+                    )}</td>
+                    <td class="py-2 px-2 text-right font-mono-tabular text-slate-600 dark:text-slate-300 whitespace-nowrap">${formatDamage(
+                      p.damage
+                    )}</td>
+                    <td class="py-2 pl-2 pr-3 text-right font-mono-tabular text-slate-500 dark:text-slate-400 whitespace-nowrap">${formatSecondary(
                       p.secondaryStat
-                    }</td>
+                    )}</td>
                   </tr>
-                `
-                )
+                `;
+                })
                 .join('')}
             </tbody>
           </table>
@@ -187,9 +207,53 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
     `;
   };
 
+  const renderObjectivesSummary = (map: MapBreakdown) => {
+    const objs = map.objectivesSummary || [];
+    if (!objs.length) return '';
+    const objsA = objs.filter((o) => o.teamSide === 'A');
+    const objsB = objs.filter((o) => o.teamSide === 'B');
+    return `
+      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-3.5 space-y-2">
+        <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100">Objetivos del mapa</h3>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(series.teamA.shortName)}</div>
+            ${
+              objsA.length
+                ? objsA
+                    .map(
+                      (o) =>
+                        `<div class="flex items-center justify-between text-slate-500 dark:text-slate-400"><span>${escapeHtml(
+                          o.label
+                        )}</span><span class="font-mono-tabular font-semibold text-slate-800 dark:text-slate-200">${o.count}</span></div>`
+                    )
+                    .join('')
+                : `<div class="text-slate-400 dark:text-slate-500">Sin registros</div>`
+            }
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(series.teamB.shortName)}</div>
+            ${
+              objsB.length
+                ? objsB
+                    .map(
+                      (o) =>
+                        `<div class="flex items-center justify-between text-slate-500 dark:text-slate-400"><span>${escapeHtml(
+                          o.label
+                        )}</span><span class="font-mono-tabular font-semibold text-slate-800 dark:text-slate-200">${o.count}</span></div>`
+                    )
+                    .join('')
+                : `<div class="text-slate-400 dark:text-slate-500">Sin registros</div>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+  };
+
   const renderEvents = (map: MapBreakdown) => {
     if (!map.events.length) {
-      return `<p class="text-xs text-slate-500 dark:text-slate-400">Sin eventos destacados registrados aún en este mapa.</p>`;
+      return `<p class="text-xs text-slate-500 dark:text-slate-400">No hay cronología detallada registrada para este mapa.</p>`;
     }
 
     return `
@@ -387,8 +451,14 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
             </div>`
           : maps.length === 0
             ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-5 text-center space-y-1.5">
-                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">Serie aún por comenzar</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Cuando arranque el Mapa 1 verás aquí el scoreboard completo, economía y eventos clave.</p>
+                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">${
+                  series.status === 'upcoming' ? 'Serie aún por comenzar' : 'Sin desglose detallado disponible'
+                }</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${
+                  series.status === 'upcoming'
+                    ? 'Cuando arranque el Mapa 1 verás aquí el scoreboard completo y las estadísticas disponibles.'
+                    : 'No se registraron datos detallados por mapa para esta serie.'
+                }</p>
               </div>`
             : `
               <div class="space-y-4">
@@ -418,13 +488,25 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
                       <div class="space-y-4">
                         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                           <span class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(currentMap.mapName)}</span>
-                          <span class="font-mono-tabular">Duración ${escapeHtml(currentMap.durationLabel)}</span>
+                          ${
+                            currentMap.durationLabel
+                              ? `<span class="font-mono-tabular">Duración ${escapeHtml(currentMap.durationLabel)}</span>`
+                              : ''
+                          }
                         </div>
 
-                        <div class="space-y-4">
-                          ${renderPlayersTable(currentMap, 'A')}
-                          ${renderPlayersTable(currentMap, 'B')}
-                        </div>
+                        ${
+                          currentMap.playersA.length === 0 && currentMap.playersB.length === 0
+                            ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-4 text-xs text-slate-500 dark:text-slate-400">
+                                Marcador registrado (${currentMap.scoreA} - ${currentMap.scoreB}). No hay estadísticas individuales por jugador disponibles para este mapa.
+                              </div>`
+                            : `<div class="space-y-4">
+                                ${renderPlayersTable(currentMap, 'A')}
+                                ${renderPlayersTable(currentMap, 'B')}
+                              </div>`
+                        }
+
+                        ${renderObjectivesSummary(currentMap)}
 
                         <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-4 space-y-3">
                           <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100">Todo lo que pasó · Cronología</h3>

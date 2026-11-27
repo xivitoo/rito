@@ -1,4 +1,4 @@
-export type GameFilter = 'all' | 'lol' | 'valorant';
+export type GameFilter = 'lol' | 'valorant';
 export type GameTitle = 'lol' | 'valorant';
 export type MatchStatus = 'live' | 'upcoming' | 'finished';
 export type StageViewMode = 'bracket' | 'map' | 'analytics';
@@ -56,7 +56,7 @@ export interface SeriesSummary {
   bracketRoundOrder: number;
   bracketSlot: number;
   nextSeriesId?: string;
-  format: 'Bo1' | 'Bo3' | 'Bo5';
+  format: 'Bo1' | 'Bo2' | 'Bo3' | 'Bo5';
   status: MatchStatus;
   startTime: string;
   venueId: string;
@@ -90,7 +90,7 @@ export interface TournamentBracket {
 
 export interface ScheduleData {
   updatedAt: string;
-  sourceMode: 'live-feed' | 'local-backup';
+  sourceMode: 'live-feed' | 'no-data';
   venues: VenueInfo[];
   leagues: LeagueInfo[];
   tournaments: TournamentBracket[];
@@ -101,14 +101,14 @@ export interface PlayerMatchStats {
   id: string;
   name: string;
   teamSide: 'A' | 'B';
-  role: string;
-  championOrAgent: string;
+  role?: string | null;
+  championOrAgent?: string | null;
   kills: number;
   deaths: number;
   assists: number;
-  primaryStat: number; // Total Gold (LoL) or ACS (VALORANT)
-  damage: number; // Total damage or DPM
-  secondaryStat: number; // CS (LoL) or Econ Rating (VALORANT)
+  primaryStat: number | null; // Total Gold (LoL) or ACS (VALORANT)
+  damage: number | null; // Total damage or ADR
+  secondaryStat: number | null; // CS (LoL) or Econ Rating (VALORANT)
 }
 
 export type MatchEventType =
@@ -138,10 +138,16 @@ export interface EconomyPoint {
   diff: number; // Positive favors Team A, negative favors Team B
 }
 
+export interface ObjectiveCount {
+  teamSide: 'A' | 'B';
+  label: string;
+  count: number;
+}
+
 export interface MapBreakdown {
   mapNumber: number;
   mapName: string;
-  durationLabel: string;
+  durationLabel?: string | null;
   status: MatchStatus;
   winnerSide?: 'A' | 'B';
   scoreA: number;
@@ -150,6 +156,7 @@ export interface MapBreakdown {
   playersB: PlayerMatchStats[];
   economyCurve: EconomyPoint[];
   events: MatchEvent[];
+  objectivesSummary?: ObjectiveCount[];
 }
 
 export interface MatchDetail {
@@ -171,6 +178,7 @@ export interface FollowEntry {
 export interface UserPreferences {
   favoriteGame?: GameFilter;
   favoriteLeague?: string;
+  favoriteTournament?: string | null;
   hasCompletedOnboarding: boolean;
   theme: ThemeMode;
 }
