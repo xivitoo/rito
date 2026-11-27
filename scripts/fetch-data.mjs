@@ -1056,6 +1056,12 @@ async function fetchFileDownloadArtifacts(apiKey, seriesId, fdTracker) {
   return Object.keys(artifacts).length ? artifacts : null;
 }
 
+const EXCLUDED_TOURNAMENT_RE = /\b(test|testing|prueba|pruebas)\b/i;
+
+function isExcludedTestTournament(...parts) {
+  return parts.some((p) => typeof p === 'string' && EXCLUDED_TOURNAMENT_RE.test(p));
+}
+
 function classifyTournament(node) {
   const titleId = String(node.title?.id || '');
   const titleName = `${node.title?.name || ''} ${node.title?.nameShortened || ''}`.toLowerCase();
@@ -1849,6 +1855,16 @@ async function fetchFromGridIfConfigured(existingSchedule = null) {
       if (!n?.id) continue;
       if (n.type && String(n.type).toUpperCase() === 'SCRIM') continue;
       if (!Array.isArray(n.teams) || n.teams.length < 2) continue;
+      if (
+        isExcludedTestTournament(
+          n.tournament?.name,
+          n.tournament?.nameShortened,
+          n.tournament?.parent?.name,
+          n.tournament?.parent?.nameShortened
+        )
+      ) {
+        continue;
+      }
       dedup.set(String(n.id), n);
     }
 
@@ -1861,7 +1877,9 @@ async function fetchFromGridIfConfigured(existingSchedule = null) {
     }
 
     const existingBySeriesId = new Map(
-      (existingSchedule?.series || []).map((s) => [s.id, s])
+      (existingSchedule?.series || [])
+        .filter((s) => !isExcludedTestTournament(s.tournamentName, s.leagueName, s.stage))
+        .map((s) => [s.id, s])
     );
     const now = Date.now();
 

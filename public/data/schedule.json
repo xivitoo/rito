@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T12:32:25.461Z",
+  "updatedAt": "2026-11-27T13:08:08.128Z",
   "sourceMode": "live-feed",
   "venues": [
     {
@@ -15,36 +15,6 @@
         "VCT Pacific"
       ],
       "description": "Sede principal de la LCK y competiciones de Riot en Corea del Sur."
-    },
-    {
-      "id": "berlin",
-      "city": "Berlín",
-      "country": "Alemania",
-      "arena": "Riot Games Arena EMEA",
-      "lat": 52.52,
-      "lng": 13.405,
-      "timezone": "Europe/Berlin",
-      "leagues": [
-        "LEC",
-        "VCT EMEA",
-        "EMEA Masters"
-      ],
-      "description": "Estudio europeo oficial en Adlershof para LEC y VCT EMEA."
-    },
-    {
-      "id": "los-angeles",
-      "city": "Los Ángeles",
-      "country": "Estados Unidos",
-      "arena": "Riot Games Arena LA",
-      "lat": 34.0522,
-      "lng": -118.2437,
-      "timezone": "America/Los_Angeles",
-      "leagues": [
-        "LCS",
-        "LTA",
-        "VCT Americas"
-      ],
-      "description": "Sede oficial norteamericana para LTA/LCS y VCT Americas."
     },
     {
       "id": "shanghai",
@@ -92,13 +62,6 @@
   ],
   "leagues": [
     {
-      "id": "lol-esports",
-      "name": "GRID-TEST (LoL)",
-      "game": "lol",
-      "region": "Alemania",
-      "venueId": "berlin"
-    },
-    {
       "id": "worlds",
       "name": "Worlds",
       "game": "lol",
@@ -111,13 +74,6 @@
       "game": "lol",
       "region": "Taiwán",
       "venueId": "taipei"
-    },
-    {
-      "id": "vct",
-      "name": "GRID-TEST (VAL)",
-      "game": "valorant",
-      "region": "Estados Unidos",
-      "venueId": "los-angeles"
     },
     {
       "id": "game-changers",
@@ -135,30 +91,6 @@
     }
   ],
   "tournaments": [
-    {
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "leagueId": "lol-esports",
-      "game": "lol",
-      "venueId": "berlin",
-      "season": "2026",
-      "rounds": [
-        {
-          "id": "grid-t-26-r1",
-          "label": "27 nov",
-          "group": "upper",
-          "order": 1,
-          "seriesIds": [
-            "grid-71",
-            "grid-6",
-            "grid-73",
-            "grid-74",
-            "grid-3",
-            "grid-72"
-          ]
-        }
-      ]
-    },
     {
       "tournamentId": "grid-t-831635",
       "tournamentName": "Worlds - 2026 · Knockouts",
@@ -599,198 +531,6 @@
   ],
   "series": [
     {
-      "id": "grid-72",
-      "game": "lol",
-      "leagueId": "lol-esports",
-      "leagueName": "GRID-TEST (LoL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 5,
-      "format": "Bo5",
-      "status": "live",
-      "startTime": "2026-11-27T12:07:34.000Z",
-      "venueId": "berlin",
-      "city": "Berlín",
-      "teamA": {
-        "id": "48179",
-        "name": "Dplus KIA",
-        "shortName": "DK",
-        "region": "GRID-TEST (LoL)"
-      },
-      "teamB": {
-        "id": "356",
-        "name": "BILIBILI GAMING",
-        "shortName": "BLG",
-        "region": "GRID-TEST (LoL)"
-      },
-      "scoreA": 0,
-      "scoreB": 0,
-      "mvp": {
-        "playerName": "Lucid",
-        "teamShort": "DK",
-        "championOrAgent": "Qiyana",
-        "kda": "2.0 KDA",
-        "metricLabel": "Oro",
-        "metricValue": "5.1k"
-      }
-    },
-    {
-      "id": "grid-3",
-      "game": "lol",
-      "leagueId": "lol-esports",
-      "leagueName": "GRID-TEST (LoL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 4,
-      "format": "Bo5",
-      "status": "live",
-      "startTime": "2026-11-27T10:49:07.000Z",
-      "venueId": "berlin",
-      "city": "Berlín",
-      "teamA": {
-        "id": "407",
-        "name": "KT Rolster",
-        "shortName": "KT",
-        "region": "GRID-TEST (LoL)"
-      },
-      "teamB": {
-        "id": "47494",
-        "name": "T1",
-        "shortName": "T1",
-        "region": "GRID-TEST (LoL)"
-      },
-      "scoreA": 0,
-      "scoreB": 1,
-      "mvp": {
-        "playerName": "Faker",
-        "teamShort": "T1",
-        "championOrAgent": "Taliyah",
-        "kda": "22.0 KDA",
-        "metricLabel": "Oro",
-        "metricValue": "16.5k"
-      }
-    },
-    {
-      "id": "grid-74",
-      "game": "lol",
-      "leagueId": "lol-esports",
-      "leagueName": "GRID-TEST (LoL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 3,
-      "format": "Bo5",
-      "status": "upcoming",
-      "startTime": "2026-11-27T10:43:54.000Z",
-      "venueId": "berlin",
-      "city": "Berlín",
-      "teamA": {
-        "id": "56731",
-        "name": "Saigon Warrior",
-        "shortName": "SGW",
-        "region": "GRID-TEST (LoL)"
-      },
-      "teamB": {
-        "id": "59641",
-        "name": "Nothin'Here",
-        "shortName": "NTH",
-        "region": "GRID-TEST (LoL)"
-      },
-      "scoreA": 0,
-      "scoreB": 0
-    },
-    {
-      "id": "grid-73",
-      "game": "lol",
-      "leagueId": "lol-esports",
-      "leagueName": "GRID-TEST (LoL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 2,
-      "format": "Bo5",
-      "status": "live",
-      "startTime": "2026-11-27T10:10:27.000Z",
-      "venueId": "berlin",
-      "city": "Berlín",
-      "teamA": {
-        "id": "47558",
-        "name": "Gen.G Esports",
-        "shortName": "GEN",
-        "region": "GRID-TEST (LoL)"
-      },
-      "teamB": {
-        "id": "47472",
-        "name": "Invictus Gaming",
-        "shortName": "IG",
-        "region": "GRID-TEST (LoL)"
-      },
-      "scoreA": 2,
-      "scoreB": 0,
-      "mvp": {
-        "playerName": "Canyon",
-        "teamShort": "GEN",
-        "championOrAgent": "Qiyana",
-        "kda": "19.0 KDA",
-        "metricLabel": "Oro",
-        "metricValue": "17.5k"
-      }
-    },
-    {
-      "id": "grid-71",
-      "game": "lol",
-      "leagueId": "lol-esports",
-      "leagueName": "GRID-TEST (LoL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 0,
-      "format": "Bo5",
-      "status": "live",
-      "startTime": "2026-11-27T09:13:53.000Z",
-      "venueId": "berlin",
-      "city": "Berlín",
-      "teamA": {
-        "id": "47351",
-        "name": "Cloud9 Kia",
-        "shortName": "C9",
-        "region": "GRID-TEST (LoL)"
-      },
-      "teamB": {
-        "id": "53165",
-        "name": "Karmine Corp",
-        "shortName": "KC",
-        "region": "GRID-TEST (LoL)"
-      },
-      "scoreA": 2,
-      "scoreB": 1,
-      "mvp": {
-        "playerName": "Blaber",
-        "teamShort": "C9",
-        "championOrAgent": "Jarvan IV",
-        "kda": "21.0 KDA",
-        "metricLabel": "Oro",
-        "metricValue": "17.5k"
-      }
-    },
-    {
       "id": "grid-3012986",
       "game": "lol",
       "leagueId": "worlds",
@@ -1157,46 +897,6 @@
         "kda": "17.0 KDA",
         "metricLabel": "Oro",
         "metricValue": "20.8k"
-      }
-    },
-    {
-      "id": "grid-6",
-      "game": "valorant",
-      "leagueId": "vct",
-      "leagueName": "GRID-TEST (VAL)",
-      "tournamentId": "grid-t-26",
-      "tournamentName": "GRID-TEST",
-      "stage": "GRID-TEST",
-      "roundLabel": "27 nov",
-      "bracketGroup": "upper",
-      "bracketRoundOrder": 1,
-      "bracketSlot": 1,
-      "format": "Bo3",
-      "status": "live",
-      "startTime": "2026-11-27T09:30:11.000Z",
-      "venueId": "los-angeles",
-      "city": "Los Ángeles",
-      "teamA": {
-        "id": "3336",
-        "name": "VAL-1",
-        "shortName": "VAL-",
-        "region": "GRID-TEST (VAL)"
-      },
-      "teamB": {
-        "id": "3337",
-        "name": "VAL-2",
-        "shortName": "VAL-",
-        "region": "GRID-TEST (VAL)"
-      },
-      "scoreA": 1,
-      "scoreB": 1,
-      "mvp": {
-        "playerName": "dorothy",
-        "teamShort": "VAL-",
-        "championOrAgent": "Jett",
-        "kda": "2.9 KDA",
-        "metricLabel": "K/D/A",
-        "metricValue": "26/10/3"
       }
     },
     {

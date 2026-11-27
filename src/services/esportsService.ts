@@ -26,11 +26,45 @@ function createEmptySchedule(): ScheduleData {
   };
 }
 
+const EXCLUDED_TOURNAMENT_RE = /\b(test|testing|prueba|pruebas)\b/i;
+
+function isTestOrTrial(text: string): boolean {
+  return EXCLUDED_TOURNAMENT_RE.test(text);
+}
+
+function sanitizeSchedule(data: ScheduleData): ScheduleData {
+  const series = (data.series || []).filter(
+    (s) => !isTestOrTrial(`${s.tournamentName} ${s.leagueName} ${s.stage}`)
+  );
+  const activeLeagueIds = new Set(series.map((s) => s.leagueId));
+  const activeTournamentIds = new Set(series.map((s) => s.tournamentId));
+  const activeVenueIds = new Set(series.map((s) => s.venueId));
+
+  const tournaments = (data.tournaments || []).filter(
+    (t) => !isTestOrTrial(t.tournamentName) && activeTournamentIds.has(t.tournamentId)
+  );
+  const leagues = (data.leagues || []).filter(
+    (l) => !isTestOrTrial(l.name) && activeLeagueIds.has(l.id)
+  );
+  const venues = (data.venues || []).filter((v) => activeVenueIds.has(v.id));
+
+  return {
+    ...data,
+    venues,
+    leagues,
+    tournaments,
+    series,
+  };
+}
+
 const MIN_REFRESH_INTERVAL_MS = 60 * 1000;
 let lastNetworkFetchMs = 0;
 
 export async function loadSchedule(forceNetwork = false): Promise<ScheduleLoadResult> {
-  const cached = getCachedSchedule();
+  const rawCached = getCachedSchedule();
+  const cached = rawCached
+    ? {...rawCached, data: sanitizeSchedule(rawCached.data)}
+    : null;
   const now = Date.now();
   const hasUsableCache = Boolean(cached && cached.data.sourceMode === 'live-feed' && cached.data.series.length > 0);
   const withinCooldown = hasUsableCache && now - lastNetworkFetchMs < MIN_REFRESH_INTERVAL_MS;
@@ -62,11 +96,12 @@ export async function loadSchedule(forceNetwork = false): Promise<ScheduleLoadRe
       throw new Error(`HTTP ${res.status}`);
     }
 
-    const data = (await res.json()) as ScheduleData;
-    if (!data || !Array.isArray(data.series)) {
+    const rawData = (await res.json()) as ScheduleData;
+    if (!rawData || !Array.isArray(rawData.series)) {
       throw new Error('Formato inválido');
     }
 
+    const data = sanitizeSchedule(rawData);
     lastNetworkFetchMs = Date.now();
     if (data.series.length > 0) {
       setCachedSchedule(data);
@@ -96,7 +131,7 @@ export function getOfflineFallbackSchedule(): ScheduleLoadResult {
   const cached = getCachedSchedule();
   if (cached) {
     return {
-      schedule: cached.data,
+      schedule: sanitizeSchedule(cached.data),
       status: 'offline-backup',
     };
   }

@@ -88,8 +88,8 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
       <div class="space-y-2">
         <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${
           opts.isInitialOnboarding
-            ? 'Elige un juego o torneo para empezar'
-            : `Torneos de ${gameTitleLabel}`
+            ? '🎮 Elige un juego o torneo para empezar'
+            : `🏆 Torneos de ${opts.currentGame === 'lol' ? '⚔️ ' : '🎯 '}${gameTitleLabel}`
         }</p>
         <div id="picker-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
@@ -115,18 +115,18 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     const gameCards: PickerItem[] = [
       {
         id: 'game-lol',
-        label: 'League of Legends',
-        subtitle: `${opts.series.filter((s) => s.game === 'lol').length} series disponibles`,
-        badge: 'LoL',
+        label: '⚔️ League of Legends',
+        subtitle: `🎮 ${opts.series.filter((s) => s.game === 'lol').length} series disponibles`,
+        badge: '⚔️ LoL',
         game: 'lol',
         leagueId: 'all',
         tournamentId: null,
       },
       {
         id: 'game-val',
-        label: 'VALORANT',
-        subtitle: `${opts.series.filter((s) => s.game === 'valorant').length} series disponibles`,
-        badge: 'VAL',
+        label: '🎯 VALORANT',
+        subtitle: `🎮 ${opts.series.filter((s) => s.game === 'valorant').length} series disponibles`,
+        badge: '🎯 VAL',
         game: 'valorant',
         leagueId: 'all',
         tournamentId: null,
@@ -138,9 +138,9 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
       const lgName = opts.leagues.find((l) => l.id === t.leagueId)?.name || t.leagueId.toUpperCase();
       return {
         id: `t-${t.tournamentId}`,
-        label: t.tournamentName,
-        subtitle: `${lgName} · ${n} ${n === 1 ? 'serie' : 'series'}`,
-        badge: t.game === 'lol' ? 'LoL' : 'VAL',
+        label: `🏆 ${t.tournamentName}`,
+        subtitle: `📍 ${lgName} · 🎮 ${n} ${n === 1 ? 'serie' : 'series'}`,
+        badge: t.game === 'lol' ? '⚔️ LoL' : '🎯 VAL',
         game: t.game,
         leagueId: 'all',
         tournamentId: t.tournamentId,
@@ -151,9 +151,9 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
       realTournaments.length === 0
         ? QUICK_PICK_FILTERS.filter((q) => q.leagueId !== 'all').map((q) => ({
             id: q.id,
-            label: q.label,
+            label: `🏆 ${q.label}`,
             subtitle: q.subtitle,
-            badge: q.game === 'lol' ? 'LoL' : 'VAL',
+            badge: q.game === 'lol' ? '⚔️ LoL' : '🎯 VAL',
             game: q.game,
             leagueId: q.leagueId,
             tournamentId: null,
@@ -165,12 +165,13 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     // Scoped strictly to opts.currentGame ('lol' or 'valorant')
     const activeGame = opts.currentGame;
     const gameSeriesCount = opts.series.filter((s) => s.game === activeGame).length;
+    const badgeText = activeGame === 'lol' ? '⚔️ LoL' : '🎯 VAL';
 
     const allInGame: PickerItem = {
       id: `all-${activeGame}`,
-      label: `Todos los torneos (${activeGame === 'lol' ? 'LoL' : 'VALORANT'})`,
-      subtitle: `${gameSeriesCount} ${gameSeriesCount === 1 ? 'partido' : 'partidos'} en calendario`,
-      badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+      label: `🌐 Todos los torneos (${activeGame === 'lol' ? 'LoL' : 'VALORANT'})`,
+      subtitle: `📅 ${gameSeriesCount} ${gameSeriesCount === 1 ? 'partido' : 'partidos'} en calendario`,
+      badge: badgeText,
       game: activeGame,
       leagueId: 'all',
       tournamentId: null,
@@ -183,9 +184,9 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
         const lgName = opts.leagues.find((l) => l.id === t.leagueId)?.name || t.leagueId.toUpperCase();
         return {
           id: `t-${t.tournamentId}`,
-          label: t.tournamentName,
-          subtitle: `${lgName} · ${n} ${n === 1 ? 'serie' : 'series'}`,
-          badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+          label: `🏆 ${t.tournamentName}`,
+          subtitle: `📍 ${lgName} · 🎮 ${n} ${n === 1 ? 'serie' : 'series'}`,
+          badge: badgeText,
           game: activeGame,
           leagueId: 'all',
           tournamentId: t.tournamentId,
@@ -198,9 +199,9 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
         const n = opts.series.filter((s) => s.game === activeGame && s.leagueId === l.id).length;
         return {
           id: `lg-${l.id}`,
-          label: l.name,
-          subtitle: `${l.region} · ${n} ${n === 1 ? 'serie' : 'series'}`,
-          badge: activeGame === 'lol' ? 'LoL' : 'VAL',
+          label: `🏅 ${l.name}`,
+          subtitle: `📍 ${l.region} · 🎮 ${n} ${n === 1 ? 'serie' : 'series'}`,
+          badge: badgeText,
           game: activeGame,
           leagueId: l.id,
           tournamentId: null,
