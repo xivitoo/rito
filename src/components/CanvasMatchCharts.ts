@@ -18,7 +18,6 @@ interface BarHitRect {
 }
 
 interface ComparisonRow {
-  emoji: string;
   label: string;
   valA: number;
   valB: number;
@@ -26,19 +25,11 @@ interface ComparisonRow {
   textB: string;
 }
 
-function getObjectiveEmoji(label: string): string {
+function normalizeObjectiveLabel(label: string): string {
   const l = label.toLowerCase();
-  if (l.includes('drag')) return '🐉';
-  if (l.includes('bar') || l.includes('nash')) return '👑';
-  if (l.includes('torr') || l.includes('tower') || l.includes('turret')) return '🗼';
-  if (l.includes('herald')) return '🔮';
-  if (l.includes('vac') || l.includes('grub') || l.includes('larv')) return '🟣';
-  if (l.includes('inhib')) return '💎';
-  if (l.includes('spike') || l.includes('plant')) return '⚡';
-  if (l.includes('desact') || l.includes('defus')) return '🛡️';
-  if (l.includes('primera') || l.includes('first')) return '🩸';
-  if (l.includes('baja') || l.includes('kill') || l.includes('ases')) return '⚔️';
-  return '🎯';
+  if (l === 'destroyfortifier' || l.includes('fortifier')) return 'Fortificaciones';
+  if (l === 'destroynexus' || l.includes('nexus')) return 'Nexo';
+  return label;
 }
 
 export class CanvasMatchCharts {
@@ -258,7 +249,7 @@ export class CanvasMatchCharts {
       ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
       ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(
-        `${this.series.game === 'lol' ? '⚔️' : '🎯'} ${this.series.teamA.name} vs ${this.series.teamB.name}`,
+        `${this.series.teamA.name} vs ${this.series.teamB.name}`,
         w / 2,
         cardY + 58
       );
@@ -266,7 +257,7 @@ export class CanvasMatchCharts {
       ctx.font = '600 13px "JetBrains Mono", monospace';
       ctx.fillStyle = getGameBadgeColors(this.series.game, this.isDark).accent;
       ctx.fillText(
-        `⏳ ${formatCountdown(this.series.startTime)} · 🕒 ${formatLocalMatchTime(this.series.startTime)}`,
+        `${formatCountdown(this.series.startTime)} · ${formatLocalMatchTime(this.series.startTime)}`,
         w / 2,
         cardY + 96
       );
@@ -275,8 +266,8 @@ export class CanvasMatchCharts {
       ctx.fillStyle = this.isDark ? '#94a3b8' : '#475569';
       ctx.fillText(
         this.series.status === 'upcoming'
-          ? '📊 Los gráficos en vivo aparecerán cuando comience el Mapa 1.'
-          : '📊 No hay telemetría detallada disponible para este mapa.',
+          ? 'Los gráficos en vivo aparecerán cuando comience el Mapa 1.'
+          : 'No hay telemetría detallada disponible para este mapa.',
         w / 2,
         cardY + 134,
         contentW - 40
@@ -305,7 +296,6 @@ export class CanvasMatchCharts {
         ? 'rgba(180, 83, 9, 0.14)'
         : 'rgba(14, 116, 144, 0.14)';
 
-    // Apply scroll transform for clean overflow handling on compact screens
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, topOffset - 4, w, h - topOffset + 4);
@@ -315,47 +305,51 @@ export class CanvasMatchCharts {
     let cursorY = topOffset;
     this.barHitRects = [];
 
+    const allPlayers = [...this.map.playersA, ...this.map.playersB];
+    const hasPrimary = allPlayers.some((p) => p.primaryStat != null && p.primaryStat > 0);
+    const hasDamage = allPlayers.some((p) => p.damage != null && p.damage > 0);
+    const hasSecondary = allPlayers.some((p) => p.secondaryStat != null && p.secondaryStat > 0);
+
     // --- HEADER SUMMARY STRIP ---
     const headerH = 74;
     this.drawCard(padX, cursorY, contentW, headerH, 16);
 
-    const gameEmoji = isLol ? '⚔️' : '🎯';
-    const durText = this.map.durationLabel ? ` · ⏱️ ${this.map.durationLabel}` : '';
+    const durText = this.map.durationLabel ? ` · ${this.map.durationLabel}` : '';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
     ctx.fillText(
-      `${gameEmoji} ${this.series.leagueName} · 🗺️ Mapa ${this.map.mapNumber}: ${this.map.mapName}${durText}`,
+      `${this.series.leagueName} · Mapa ${this.map.mapNumber}: ${this.map.mapName}${durText}`,
       padX + 16,
       cursorY + 23
     );
 
-    const winCrownA = this.map.winnerSide === 'A' ? '👑 ' : '';
-    const winCrownB = this.map.winnerSide === 'B' ? ' 👑' : '';
+    const winMarkA = this.map.winnerSide === 'A' ? '✓ ' : '';
+    const winMarkB = this.map.winnerSide === 'B' ? ' ✓' : '';
     ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = colorA;
-    ctx.fillText(`${winCrownA}${this.series.teamA.shortName}`, padX + 16, cursorY + 50);
+    ctx.fillText(`${winMarkA}${this.series.teamA.shortName}`, padX + 16, cursorY + 50);
 
     const scoreBoxText = `${this.map.scoreA}  –  ${this.map.scoreB}`;
     ctx.font = '700 16px "JetBrains Mono", monospace';
-    const teamAWidth = ctx.measureText(`${winCrownA}${this.series.teamA.shortName}   `).width + 8;
+    const teamAWidth = ctx.measureText(`${winMarkA}${this.series.teamA.shortName}   `).width + 8;
     ctx.fillStyle = this.isDark ? '#f8fafc' : '#0f172a';
     ctx.fillText(scoreBoxText, padX + 16 + teamAWidth, cursorY + 50);
     const scoreWidth = ctx.measureText(`${scoreBoxText}   `).width;
     ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = colorB;
-    ctx.fillText(`${this.series.teamB.shortName}${winCrownB}`, padX + 16 + teamAWidth + scoreWidth, cursorY + 50);
+    ctx.fillText(`${this.series.teamB.shortName}${winMarkB}`, padX + 16 + teamAWidth + scoreWidth, cursorY + 50);
 
-    // Quick summary badges on right of header (if wide enough)
     const killsA = this.map.playersA.reduce((acc, p) => acc + p.kills, 0);
     const killsB = this.map.playersB.reduce((acc, p) => acc + p.kills, 0);
     if (contentW >= 540 && (killsA > 0 || killsB > 0)) {
       const goldA = this.map.playersA.reduce((acc, p) => acc + (p.primaryStat || 0), 0);
       const goldB = this.map.playersB.reduce((acc, p) => acc + (p.primaryStat || 0), 0);
-      const summaryRight = isLol && (goldA > 0 || goldB > 0)
-        ? `⚔️ ${killsA} vs ${killsB} Bajas   ·   💰 ${(goldA / 1000).toFixed(1)}k vs ${(goldB / 1000).toFixed(1)}k`
-        : `⚔️ ${killsA} vs ${killsB} Bajas`;
+      const summaryRight =
+        isLol && hasPrimary && (goldA > 0 || goldB > 0)
+          ? `Bajas ${killsA} – ${killsB}   ·   Oro ${(goldA / 1000).toFixed(1)}k – ${(goldB / 1000).toFixed(1)}k`
+          : `Bajas ${killsA} – ${killsB}`;
       ctx.font = '600 12px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
       ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
@@ -379,7 +373,7 @@ export class CanvasMatchCharts {
       ctx.textBaseline = 'middle';
       ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
       ctx.fillText(
-        isLol ? '💰 Diferencial de oro por minuto' : '⚡ Ventaja económica por ronda',
+        isLol ? 'Diferencial de oro por minuto' : 'Ventaja económica por ronda',
         padX + 16,
         cursorY + 22
       );
@@ -389,7 +383,7 @@ export class CanvasMatchCharts {
       ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
       if (contentW >= 520) {
         ctx.fillText(
-          `🔝 Máx: ${peakLeader} +${Math.abs(peakPt.diff).toLocaleString('es-ES')}`,
+          `Máx: ${peakLeader} +${Math.abs(peakPt.diff).toLocaleString('es-ES')}`,
           padX + contentW - 175,
           cursorY + 22
         );
@@ -507,7 +501,7 @@ export class CanvasMatchCharts {
         ctx.fill();
 
         const leader = hp.data.diff >= 0 ? this.series.teamA.shortName : this.series.teamB.shortName;
-        const tipText = `🕒 ${hp.data.label} · ${leader} +${Math.abs(hp.data.diff).toLocaleString('es-ES')}`;
+        const tipText = `${hp.data.label} · ${leader} +${Math.abs(hp.data.diff).toLocaleString('es-ES')}`;
         ctx.font = '600 11px "JetBrains Mono", monospace';
         const tw = ctx.measureText(tipText).width + 20;
         const tx = Math.min(padX + contentW - tw - 10, Math.max(padX + 10, hp.x - tw / 2));
@@ -526,20 +520,19 @@ export class CanvasMatchCharts {
     } else {
       this.curveBounds = {x: 0, y: 0, w: 0, h: 0};
 
-      // --- ALTERNATIVE PANEL 1: Clean Team & Objectives Tug-of-War Comparison ---
+      // --- ALTERNATIVE PANEL 1: Only real stats + objectives available from the feed ---
       const compRows: ComparisonRow[] = [];
       const kA = this.map.playersA.reduce((s, p) => s + p.kills, 0);
       const kB = this.map.playersB.reduce((s, p) => s + p.kills, 0);
       if (kA > 0 || kB > 0) {
-        compRows.push({emoji: '⚔️', label: 'Bajas', valA: kA, valB: kB, textA: String(kA), textB: String(kB)});
+        compRows.push({label: 'Bajas', valA: kA, valB: kB, textA: String(kA), textB: String(kB)});
       }
 
       const pA = this.map.playersA.reduce((s, p) => s + (p.primaryStat || 0), 0);
       const pB = this.map.playersB.reduce((s, p) => s + (p.primaryStat || 0), 0);
-      if (pA > 0 || pB > 0) {
+      if (hasPrimary && (pA > 0 || pB > 0)) {
         if (isLol) {
           compRows.push({
-            emoji: '💰',
             label: 'Oro total',
             valA: pA,
             valB: pB,
@@ -550,7 +543,6 @@ export class CanvasMatchCharts {
           const avgA = Math.round(pA / Math.max(1, this.map.playersA.length));
           const avgB = Math.round(pB / Math.max(1, this.map.playersB.length));
           compRows.push({
-            emoji: '⚡',
             label: 'ACS medio',
             valA: avgA,
             valB: avgB,
@@ -562,9 +554,8 @@ export class CanvasMatchCharts {
 
       const dA = this.map.playersA.reduce((s, p) => s + (p.damage || 0), 0);
       const dB = this.map.playersB.reduce((s, p) => s + (p.damage || 0), 0);
-      if (dA > 0 || dB > 0) {
+      if (hasDamage && (dA > 0 || dB > 0)) {
         compRows.push({
-          emoji: '💥',
           label: 'Daño',
           valA: dA,
           valB: dB,
@@ -575,15 +566,15 @@ export class CanvasMatchCharts {
 
       const objMap = new Map<string, {a: number; b: number}>();
       for (const o of this.map.objectivesSummary || []) {
-        const cur = objMap.get(o.label) || {a: 0, b: 0};
-        if (o.teamSide === 'A') cur.a = o.count;
-        else cur.b = o.count;
-        objMap.set(o.label, cur);
+        const cleanLabel = normalizeObjectiveLabel(o.label);
+        const cur = objMap.get(cleanLabel) || {a: 0, b: 0};
+        if (o.teamSide === 'A') cur.a += o.count;
+        else cur.b += o.count;
+        objMap.set(cleanLabel, cur);
       }
       for (const [label, counts] of objMap.entries()) {
         if (compRows.length >= 6) break;
         compRows.push({
-          emoji: getObjectiveEmoji(label),
           label,
           valA: counts.a,
           valB: counts.b,
@@ -600,7 +591,7 @@ export class CanvasMatchCharts {
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-        ctx.fillText('🎯 Balance del mapa · Equipos y objetivos', padX + 16, cursorY + 22);
+        ctx.fillText('Balance del mapa · Equipos y objetivos', padX + 16, cursorY + 22);
 
         ctx.font = '700 11px "JetBrains Mono", monospace';
         ctx.textAlign = 'right';
@@ -619,13 +610,11 @@ export class CanvasMatchCharts {
           const wA = (row.valA / total) * barAreaMaxW;
           const wB = (row.valB / total) * barAreaMaxW;
 
-          // Center metric label
           ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
-          ctx.fillText(`${row.emoji} ${row.label}`, midX, ry + 10, 108);
+          ctx.fillText(row.label, midX, ry + 10, 108);
 
-          // Left track & bar (Team A)
           const trackAX = midX - 58 - barAreaMaxW;
           ctx.beginPath();
           ctx.roundRect(trackAX, ry + 4, barAreaMaxW, 12, 6);
@@ -642,7 +631,6 @@ export class CanvasMatchCharts {
           ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
           ctx.fillText(row.textA, trackAX - 8, ry + 10);
 
-          // Right track & bar (Team B)
           const trackBX = midX + 58;
           ctx.beginPath();
           ctx.roundRect(trackBX, ry + 4, barAreaMaxW, 12, 6);
@@ -663,47 +651,46 @@ export class CanvasMatchCharts {
       }
     }
 
-    // --- PANEL 2: Clear Side-by-Side / Stacked Player Breakdown ---
+    // --- PANEL 2: Player Breakdown (strictly using only available metrics) ---
     if (hasPlayers) {
       const playersA = this.map.playersA;
       const playersB = this.map.playersB;
-      const allPlayers = [...playersA, ...playersB];
-      const hasDamage = allPlayers.some((p) => (p.damage ?? 0) > 0);
-      const hasPrimary = allPlayers.some((p) => (p.primaryStat ?? 0) > 0);
 
       const metricValue = (p: PlayerMatchStats) => {
         if (isLol) {
           if (hasDamage && p.damage != null) return p.damage;
           if (hasPrimary && p.primaryStat != null) return p.primaryStat;
-          return p.kills * 2 + p.assists;
+          return (p.kills * 2 + p.assists) / Math.max(1, p.deaths);
         }
         if (hasPrimary && p.primaryStat != null) return p.primaryStat;
         if (hasDamage && p.damage != null) return p.damage;
-        return p.kills * 2 + p.assists;
+        return p.kills > 0 ? p.kills : (p.kills * 2 + p.assists) / Math.max(1, p.deaths);
       };
 
-      const formatShortMetric = (p: PlayerMatchStats) => {
+      const formatRightLabel = (p: PlayerMatchStats) => {
+        const kda = `${p.kills}/${p.deaths}/${p.assists}`;
         if (isLol) {
-          if (hasDamage && p.damage != null) return `💥 ${(p.damage / 1000).toFixed(1)}k`;
-          if (hasPrimary && p.primaryStat != null) return `💰 ${(p.primaryStat / 1000).toFixed(1)}k`;
-          return `⚔️ ${p.kills}/${p.deaths}/${p.assists}`;
+          if (hasDamage && p.damage != null) return `${kda} · ${(p.damage / 1000).toFixed(1)}k daño`;
+          if (hasPrimary && p.primaryStat != null) return `${kda} · ${(p.primaryStat / 1000).toFixed(1)}k oro`;
+          return kda;
         }
-        if (hasPrimary && p.primaryStat != null) return `⚡ ${Math.round(p.primaryStat)}`;
-        if (hasDamage && p.damage != null) return `💥 ${Math.round(p.damage)}`;
-        return `⚔️ ${p.kills}/${p.deaths}/${p.assists}`;
+        if (hasPrimary && p.primaryStat != null) return `${kda} · ${Math.round(p.primaryStat)} ACS`;
+        if (hasDamage && p.damage != null) return `${kda} · ${Math.round(p.damage)} daño`;
+        return `${kda} · ${p.kills} bajas`;
       };
 
-      const panelTitle = isLol
-        ? hasDamage
-          ? '👥 Rendimiento por jugador · 💥 Daño y ⚔️ K/D/A'
-          : hasPrimary
-            ? '👥 Rendimiento por jugador · 💰 Oro y ⚔️ K/D/A'
-            : '👥 Rendimiento por jugador · ⚔️ K/D/A'
-        : hasPrimary
-          ? '👥 Rendimiento por jugador · ⚡ ACS y ⚔️ K/D/A'
-          : hasDamage
-            ? '👥 Rendimiento por jugador · 💥 Daño y ⚔️ K/D/A'
-            : '👥 Rendimiento por jugador · ⚔️ K/D/A';
+      const titleMetricParts: string[] = [];
+      if (isLol) {
+        if (hasDamage) titleMetricParts.push('Daño');
+        if (hasPrimary) titleMetricParts.push('Oro');
+        if (hasSecondary) titleMetricParts.push('CS');
+      } else {
+        if (hasPrimary) titleMetricParts.push('ACS');
+        if (hasDamage) titleMetricParts.push('Daño');
+        if (hasSecondary) titleMetricParts.push('Econ');
+      }
+      titleMetricParts.push('K/D/A');
+      const panelTitle = `Rendimiento por jugador · ${titleMetricParts.join(' y ')}`;
 
       const maxStat = Math.max(1, ...allPlayers.map(metricValue));
       const isTwoCol = contentW >= 700;
@@ -735,7 +722,7 @@ export class CanvasMatchCharts {
         ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'left';
         ctx.fillStyle = barColor;
-        ctx.fillText(`🛡️ ${teamName}`, colX, colY + 12, colW);
+        ctx.fillText(teamName, colX, colY + 12, colW);
 
         players.forEach((p, idx) => {
           const ry = colY + teamHeaderH + idx * rowH;
@@ -743,7 +730,6 @@ export class CanvasMatchCharts {
           const val = metricValue(p);
           const ratio = Math.max(0.06, Math.min(1, val / maxStat));
 
-          // Row subtle container on hover
           if (isHovered) {
             ctx.beginPath();
             ctx.roundRect(colX - 6, ry, colW + 12, rowH - 4, 10);
@@ -751,23 +737,17 @@ export class CanvasMatchCharts {
             ctx.fill();
           }
 
-          // Top line of player row: Name (Champ/Agent) on left, K/D/A + metric on right
           const champText = p.championOrAgent ? ` · ${p.championOrAgent}` : '';
           ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'left';
           ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-          ctx.fillText(`${p.name}${champText}`, colX, ry + 11, colW - 140);
+          ctx.fillText(`${p.name}${champText}`, colX, ry + 11, colW - 145);
 
           ctx.font = '600 11px "JetBrains Mono", monospace';
           ctx.textAlign = 'right';
           ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
-          ctx.fillText(
-            `${p.kills}/${p.deaths}/${p.assists}  ·  ${formatShortMetric(p)}`,
-            colX + colW,
-            ry + 11
-          );
+          ctx.fillText(formatRightLabel(p), colX + colW, ry + 11);
 
-          // Bottom line of player row: Clean progress bar
           const barY = ry + 24;
           const barH = 9;
           ctx.beginPath();
@@ -800,7 +780,6 @@ export class CanvasMatchCharts {
         const rightX = leftX + colW + innerGap;
         const colTop = cursorY + 46;
 
-        // Vertical divider
         ctx.beginPath();
         ctx.moveTo(leftX + colW + innerGap / 2, colTop);
         ctx.lineTo(leftX + colW + innerGap / 2, cursorY + panelH - 16);
@@ -828,22 +807,21 @@ export class CanvasMatchCharts {
 
     ctx.restore();
 
-    // Floating player tooltip drawn in screen space above scroll clip
     if (this.hoveredBar && this.pointerX !== null && this.pointerY !== null) {
       const p = this.hoveredBar.player;
       const metricParts: string[] = [];
-      if (p.primaryStat != null) {
-        metricParts.push(isLol ? `💰 Oro ${p.primaryStat.toLocaleString('es-ES')}` : `⚡ ACS ${p.primaryStat}`);
+      if (hasPrimary && p.primaryStat != null) {
+        metricParts.push(isLol ? `Oro ${p.primaryStat.toLocaleString('es-ES')}` : `ACS ${p.primaryStat}`);
       }
-      if (p.damage != null) {
-        metricParts.push(isLol ? `💥 Daño ${p.damage.toLocaleString('es-ES')}` : `💥 ADR ${p.damage}`);
+      if (hasDamage && p.damage != null) {
+        metricParts.push(isLol ? `Daño ${p.damage.toLocaleString('es-ES')}` : `ADR ${p.damage}`);
       }
-      if (p.secondaryStat != null) {
-        metricParts.push(isLol ? `🌾 CS ${p.secondaryStat}` : `💎 Econ ${p.secondaryStat}`);
+      if (hasSecondary && p.secondaryStat != null) {
+        metricParts.push(isLol ? `CS ${p.secondaryStat}` : `Econ ${p.secondaryStat}`);
       }
       const champPart = p.championOrAgent ? ` (${p.championOrAgent})` : '';
       const suffix = metricParts.length ? ` · ${metricParts.join(' · ')}` : '';
-      const label = `${this.hoveredBar.teamShort} · ${p.name}${champPart} · ⚔️ ${p.kills}/${p.deaths}/${p.assists}${suffix}`;
+      const label = `${this.hoveredBar.teamShort} · ${p.name}${champPart} · ${p.kills}/${p.deaths}/${p.assists}${suffix}`;
       ctx.font = '500 11px "JetBrains Mono", monospace';
       const tw = ctx.measureText(label).width + 22;
       const tx = Math.min(w - tw - 12, Math.max(12, this.pointerX - tw / 2));

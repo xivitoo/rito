@@ -291,14 +291,14 @@ class RitoApp {
                     data-stage-mode="bracket"
                     class="min-h-[32px] px-3 rounded-lg text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
                   >
-                    🏆 Cuadro
+                    Cuadro
                   </button>
                   <button
                     type="button"
                     data-stage-mode="map"
                     class="min-h-[32px] px-3 rounded-lg text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
                   >
-                    🌍 Mapa
+                    Mapa
                   </button>
                 </div>
 
@@ -330,7 +330,7 @@ class RitoApp {
                   title="Centrar vista"
                   class="min-h-[40px] px-3 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
                 >
-                  <span aria-hidden="true">🎯</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
                   <span class="hidden sm:inline">Centrar</span>
                 </button>
 
@@ -338,7 +338,7 @@ class RitoApp {
                   class="hidden md:inline-flex items-center min-h-[40px] px-3 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md text-[11px] font-mono-tabular text-slate-600 dark:text-slate-300 shadow-sm whitespace-nowrap"
                   title="Zona horaria detectada automáticamente"
                 >
-                  🕒 ${escapeHtml(tzLabel)}
+                  ${escapeHtml(tzLabel)}
                 </span>
 
                 <button
@@ -353,7 +353,7 @@ class RitoApp {
                   id="btn-pwa-install"
                   class="min-h-[40px] px-3 rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-white/90 dark:bg-[#242c3c]/92 backdrop-blur-md text-xs font-semibold text-sky-700 dark:text-[#93c5fd] hover:bg-slate-100 dark:hover:bg-[#2a3346] active:scale-[0.98] transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500"
                 >
-                  <span aria-hidden="true">📲</span>
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                   <span class="hidden sm:inline">Instalar</span>
                 </button>
               </div>
@@ -637,7 +637,7 @@ class RitoApp {
     }
 
     if (btn) {
-      btn.textContent = snap === 'full' ? '⬇️ Minimizar' : snap === 'mid' ? '↕️ Bajar' : '⬆️ Expandir';
+      btn.textContent = snap === 'full' ? 'Minimizar' : snap === 'mid' ? 'Bajar' : 'Expandir';
     }
   }
 
@@ -819,15 +819,15 @@ class RitoApp {
         const tr = this.state.schedule?.tournaments.find(
           (t) => t.tournamentId === this.state.tournamentFilter && t.game === this.state.gameFilter
         );
-        pickerLabel.textContent = `🏆 ${tr ? tr.tournamentName : 'Torneo'}`;
+        pickerLabel.textContent = tr ? tr.tournamentName : 'Torneo';
       } else if (this.state.leagueFilter !== 'all') {
         const lg = this.state.schedule?.leagues.find(
           (l) => l.id === this.state.leagueFilter && l.game === this.state.gameFilter
         );
-        pickerLabel.textContent = `🏅 ${lg ? lg.name : this.state.leagueFilter.toUpperCase()}`;
+        pickerLabel.textContent = lg ? lg.name : this.state.leagueFilter.toUpperCase();
       } else {
         pickerLabel.textContent =
-          this.state.gameFilter === 'lol' ? '🏆 Torneos LoL' : '🏆 Torneos VALORANT';
+          this.state.gameFilter === 'lol' ? 'Torneos LoL' : 'Torneos VALORANT';
       }
     }
 
@@ -846,15 +846,15 @@ class RitoApp {
     if (exitAnalyticsBtn) {
       exitAnalyticsBtn.classList.toggle('hidden', this.state.stageMode !== 'analytics');
       exitAnalyticsBtn.textContent =
-        this.state.previousStageMode === 'map' ? '← 🌍 Volver al Mapa' : '← 🏆 Volver al Cuadro';
+        this.state.previousStageMode === 'map' ? '← Volver al Mapa' : '← Volver al Cuadro';
     }
 
     // Top Game Switcher (LoL vs VALORANT only — NO Todos)
     const gameSwitcher = this.root.querySelector('#game-switcher-top');
     if (gameSwitcher) {
       const games: Array<{id: GameFilter; label: string}> = [
-        {id: 'lol', label: '⚔️ LoL'},
-        {id: 'valorant', label: '🎯 VALORANT'},
+        {id: 'lol', label: 'LoL'},
+        {id: 'valorant', label: 'VALORANT'},
       ];
       gameSwitcher.innerHTML = games
         .map((g) => {
@@ -911,15 +911,15 @@ class RitoApp {
         : '';
       const prefix =
         this.state.schedule.sourceMode === 'no-data' && this.state.schedule.series.length === 0
-          ? '⚪ Sin datos aún'
+          ? 'Sin datos aún'
           : this.state.freshness === 'offline-backup' || this.state.freshness === 'error'
-            ? '🔴 Offline'
+            ? 'Offline'
             : this.state.freshness === 'cached'
-              ? '🟠 Respaldo local'
+              ? 'Respaldo local'
               : updatedHHMM
-                ? `🟢 Actualizado ${updatedHHMM}`
-                : '🟢 Actualizado';
-      const gameShort = this.state.gameFilter === 'lol' ? '⚔️ LoL' : '🎯 VALORANT';
+                ? `Actualizado ${updatedHHMM}`
+                : 'Actualizado';
+      const gameShort = this.state.gameFilter === 'lol' ? 'LoL' : 'VALORANT';
       const liveText = liveCount > 0 ? ` · 🔴 En vivo (${liveCount})` : '';
       statusLine.textContent = `${prefix} · ${gameShort}: ${total} partidos${liveText}`;
     }
@@ -944,7 +944,7 @@ class RitoApp {
                 : 'border-slate-200/80 dark:border-[#343e52] bg-white/85 dark:bg-[#242c3c]/88 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
             }"
           >
-            🌐 Todos los torneos
+            Todos los torneos
           </button>
         `;
 
@@ -963,7 +963,7 @@ class RitoApp {
                       : 'border-slate-200/80 dark:border-[#343e52] bg-white/85 dark:bg-[#242c3c]/88 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
                   }"
                 >
-                  🏆 ${escapeHtml(t.tournamentName)}
+                  ${escapeHtml(t.tournamentName)}
                 </button>
               `;
             })
@@ -1005,19 +1005,19 @@ class RitoApp {
         <div class="mx-4 mt-3 rounded-xl border border-amber-300/80 dark:border-[#fde68a]/30 bg-amber-50/80 dark:bg-[#2a3346] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <span class="text-amber-900 dark:text-[#fde68a] font-medium">${
             noDataYet
-              ? '⚠️ No hay partidos cargados en este momento. Pulsa Reintentar.'
+              ? 'No hay partidos cargados en este momento. Pulsa Reintentar.'
               : this.state.freshness === 'offline-backup'
-                ? '🟠 Modo Offline · Copia local activa'
-                : `⚠️ ${escapeHtml(this.state.errorBanner || 'Conexión interrumpida')}`
+                ? 'Modo Offline · Copia local activa'
+                : escapeHtml(this.state.errorBanner || 'Conexión interrumpida')
           }</span>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" data-action="retry-load" class="px-2.5 py-1 rounded-lg border border-amber-400/60 dark:border-[#fde68a]/40 bg-white dark:bg-[#242c3c] text-amber-900 dark:text-[#fde68a] font-semibold hover:bg-amber-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition">
-              🔄 Reintentar
+              Reintentar
             </button>
             ${
               this.state.freshness === 'error'
                 ? `<button type="button" data-action="use-offline" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#242c3c] text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition">
-                    💾 Ver respaldo Offline
+                    Ver respaldo Offline
                   </button>`
                 : ''
             }
@@ -1050,17 +1050,17 @@ class RitoApp {
     const tabs: Array<{id: SidebarTab; label: string; icon: string}> = [
       {
         id: 'schedule',
-        label: '📅 Calendario',
+        label: 'Calendario',
         icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>`,
       },
       {
         id: 'results',
-        label: '🏆 Resultados',
+        label: 'Resultados',
         icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0 0 10 0V4H7v8Zm-2-6h2m10 0h2"/></svg>`,
       },
       {
         id: 'following',
-        label: '⭐ Seguidos',
+        label: 'Seguidos',
         icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9L12 3Z"/></svg>`,
       },
     ];
@@ -1150,8 +1150,8 @@ class RitoApp {
             <span class="font-semibold text-rose-700 dark:text-[#fda4af] shrink-0">🔴 En vivo</span>
             <span class="font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(
               liveFollowed.teamA.shortName
-            )} 🆚 ${escapeHtml(liveFollowed.teamB.shortName)}</span>
-            <span class="text-slate-500 dark:text-slate-400 truncate">· 🏆 ${escapeHtml(liveFollowed.leagueName)}</span>
+            )} vs ${escapeHtml(liveFollowed.teamB.shortName)}</span>
+            <span class="text-slate-500 dark:text-slate-400 truncate">· ${escapeHtml(liveFollowed.leagueName)}</span>
           </div>
           <span class="font-mono-tabular text-xs font-bold text-slate-900 dark:text-slate-100 shrink-0">${
             liveFollowed.scoreA
@@ -1259,10 +1259,10 @@ class RitoApp {
       : null;
 
     const statusOptions: Array<{id: AppState['statusFilter']; label: string}> = [
-      {id: 'all', label: '📋 Todos'},
+      {id: 'all', label: 'Todos'},
       {id: 'live', label: '🔴 En vivo'},
-      {id: 'upcoming', label: '⏳ Próximos'},
-      {id: 'finished', label: '🏁 Final'},
+      {id: 'upcoming', label: 'Próximos'},
+      {id: 'finished', label: 'Resultados'},
     ];
 
     container.innerHTML = `
@@ -1274,7 +1274,7 @@ class RitoApp {
               type="search"
               data-action="schedule-search"
               value="${escapeHtml(this.state.searchQuery)}"
-              placeholder="🔍 Buscar equipo, liga, torneo o sede..."
+              placeholder="Buscar equipo, liga, torneo o sede..."
               class="w-full h-10 pl-10 pr-4 rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-[#93c5fd]"
             />
           </div>
@@ -1287,7 +1287,7 @@ class RitoApp {
                   <button
                     type="button"
                     data-status-filter="${opt.id}"
-                    class="flex-1 min-h-[32px] px-1.5 rounded-lg text-[11px] font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 ${
+                    class="flex-1 min-h-[32px] px-2 rounded-lg text-xs font-semibold transition active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sky-500 ${
                       active
                         ? 'bg-white dark:bg-[#2a3346] text-slate-900 dark:text-slate-100 shadow-sm'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -1303,8 +1303,8 @@ class RitoApp {
           ${
             activeVenue
               ? `<div class="flex items-center justify-between px-3 py-2 rounded-xl border border-sky-200 dark:border-[#343e52] bg-sky-50/70 dark:bg-[#2a3346] text-xs">
-                  <span class="font-medium text-slate-800 dark:text-slate-100">📍 Sede: ${escapeHtml(activeVenue.city)} (${escapeHtml(activeVenue.arena)})</span>
-                  <button type="button" data-action="clear-venue" class="font-semibold text-sky-700 dark:text-[#93c5fd] hover:underline">✖️ Quitar</button>
+                  <span class="font-medium text-slate-800 dark:text-slate-100">Sede: ${escapeHtml(activeVenue.city)} (${escapeHtml(activeVenue.arena)})</span>
+                  <button type="button" data-action="clear-venue" class="font-semibold text-sky-700 dark:text-[#93c5fd] hover:underline">Quitar</button>
                 </div>`
               : ''
           }
@@ -1314,7 +1314,7 @@ class RitoApp {
           ${
             filtered.length === 0
               ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#2a3346]/60 p-6 text-center space-y-2">
-                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">🔍 Sin partidos con este filtro</p>
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">Sin partidos con este filtro</p>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Prueba cambiando el estado, el buscador o el torneo activo.</p>
                 </div>`
               : this.renderGroupedSeriesHtml(filtered, isDark)
@@ -1361,8 +1361,8 @@ class RitoApp {
 
     const sections: Array<{title: string; items: SeriesSummary[]}> = [];
     if (live.length) sections.push({title: '🔴 En vivo ahora', items: live});
-    if (upcoming.length) sections.push({title: '⏳ Próximos partidos', items: upcoming});
-    if (finished.length) sections.push({title: '🏁 Resultados recientes', items: finished});
+    if (upcoming.length) sections.push({title: 'Próximos partidos', items: upcoming});
+    if (finished.length) sections.push({title: 'Resultados recientes', items: finished});
 
     return sections
       .map(
@@ -1385,8 +1385,8 @@ class RitoApp {
       s.status === 'live'
         ? '🔴 En vivo'
         : s.status === 'finished'
-          ? '🏁 Final'
-          : `⏳ ${formatCountdown(s.startTime)}`;
+          ? 'Final'
+          : formatCountdown(s.startTime);
 
     const statusColor =
       s.status === 'live'
@@ -1411,10 +1411,10 @@ class RitoApp {
       s.status === 'upcoming'
         ? '– : –'
         : s.status === 'finished' && s.scoreA === 0 && s.scoreB === 0
-          ? '🏁 Final'
+          ? 'Final'
           : `${s.scoreA} - ${s.scoreB}`;
 
-    const gameTag = s.game === 'lol' ? '⚔️ LoL' : '🎯 VAL';
+    const gameTag = s.game === 'lol' ? 'LoL' : 'VAL';
 
     return `
       <article class="rounded-2xl border transition-all duration-150 ${
@@ -1425,11 +1425,11 @@ class RitoApp {
         <button type="button" data-series-card="${escapeHtml(s.id)}" class="w-full p-3.5 text-left space-y-2.5 focus-visible:outline-2 focus-visible:outline-sky-500 rounded-2xl active:scale-[0.985] transition-transform duration-150">
           <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span class="truncate font-medium">
-              <span class="font-semibold" style="color:${colors.text};">${gameTag}</span> · 🏆 ${escapeHtml(
+              <span class="font-semibold" style="color:${colors.text};">${gameTag}</span> · ${escapeHtml(
       s.leagueName
     )} · ${escapeHtml(s.roundLabel)}
             </span>
-            <span class="font-mono-tabular shrink-0">🎮 ${escapeHtml(s.format)}</span>
+            <span class="font-mono-tabular shrink-0">${escapeHtml(s.format)}</span>
           </div>
 
           <div class="flex items-center justify-between gap-2">
@@ -1442,7 +1442,7 @@ class RitoApp {
                     : s.status === 'finished' && s.winnerId
                       ? 'font-medium text-slate-500 dark:text-slate-400'
                       : 'font-semibold text-slate-800 dark:text-slate-100'
-                } truncate">${s.winnerId === s.teamA.id ? '👑 ' : ''}${escapeHtml(s.teamA.name)}</span>
+                } truncate">${escapeHtml(s.teamA.name)}</span>
                 ${teamAFollowed ? `<span class="text-[11px]" title="Equipo seguido">⭐</span>` : ''}
               </div>
               <div class="flex items-center gap-2.5">
@@ -1453,7 +1453,7 @@ class RitoApp {
                     : s.status === 'finished' && s.winnerId
                       ? 'font-medium text-slate-500 dark:text-slate-400'
                       : 'font-semibold text-slate-800 dark:text-slate-100'
-                } truncate">${s.winnerId === s.teamB.id ? '👑 ' : ''}${escapeHtml(s.teamB.name)}</span>
+                } truncate">${escapeHtml(s.teamB.name)}</span>
                 ${teamBFollowed ? `<span class="text-[11px]" title="Equipo seguido">⭐</span>` : ''}
               </div>
             </div>
@@ -1467,8 +1467,8 @@ class RitoApp {
           </div>
 
           <div class="pt-1.5 border-t border-slate-200/60 dark:border-[#343e52]/70 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-            <span>📍 ${escapeHtml(s.city)}</span>
-            <span class="font-mono-tabular">🕒 ${escapeHtml(formatLocalMatchTime(s.startTime))}</span>
+            <span>${escapeHtml(s.city)}</span>
+            <span class="font-mono-tabular">${escapeHtml(formatLocalMatchTime(s.startTime))}</span>
           </div>
         </button>
       </article>
@@ -1503,11 +1503,11 @@ class RitoApp {
     container.innerHTML = `
       <div class="p-4 space-y-5">
         <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">🏆 Resultados y series recientes</h2>
+          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Resultados y series recientes</h2>
           <div class="space-y-2.5">
             ${
               featured.length === 0
-                ? `<p class="text-xs text-slate-500 dark:text-slate-400">🔍 No hay resultados recientes con este filtro.</p>`
+                ? `<p class="text-xs text-slate-500 dark:text-slate-400">No hay resultados recientes con este filtro.</p>`
                 : featured.map((s) => this.renderSeriesCardHtml(s, isDark)).join('')
             }
           </div>
@@ -1516,7 +1516,7 @@ class RitoApp {
         ${
           mvps.length > 0
             ? `<section class="space-y-2.5">
-                <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">🌟 Mejores rendimientos (MVP)</h2>
+                <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Mejores rendimientos (MVP)</h2>
                 <div class="space-y-2">
                   ${mvps
                     .map((s, idx) => {
@@ -1529,16 +1529,16 @@ class RitoApp {
                           class="w-full rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#1e2432]/65 p-3.5 text-left hover:bg-slate-50 dark:hover:bg-[#2a3346]/70 active:scale-[0.99] transition focus-visible:outline-2 focus-visible:outline-sky-500 flex items-center justify-between gap-3"
                         >
                           <div class="flex items-center gap-3 min-w-0">
-                            <span class="font-mono-tabular text-xs font-bold text-slate-400 dark:text-slate-500 w-6">${
-                              idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`
+                            <span class="font-mono-tabular text-xs font-bold text-slate-400 dark:text-slate-500 w-5">#${
+                              idx + 1
                             }</span>
                             ${renderTeamMonogram(mvp.teamShort, mvp.teamShort, isDark, 'h-9 w-9')}
                             <div class="min-w-0">
                               <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
-                                🌟 ${escapeHtml(mvp.playerName)} <span class="text-xs font-medium text-slate-500 dark:text-slate-400">· ${escapeHtml(mvp.teamShort)}</span>
+                                ${escapeHtml(mvp.playerName)} <span class="text-xs font-medium text-slate-500 dark:text-slate-400">· ${escapeHtml(mvp.teamShort)}</span>
                               </div>
                               <div class="text-xs text-slate-500 dark:text-slate-400 truncate">
-                                🎮 ${escapeHtml(mvp.championOrAgent)} · 🏆 ${escapeHtml(s.leagueName)}
+                                ${escapeHtml(mvp.championOrAgent)} · ${escapeHtml(s.leagueName)}
                               </div>
                             </div>
                           </div>
@@ -1546,7 +1546,7 @@ class RitoApp {
                             <div class="font-mono-tabular text-xs font-bold" style="color:${colors.accent};">${escapeHtml(
                               mvp.metricValue
                             )} ${escapeHtml(mvp.metricLabel)}</div>
-                            <div class="font-mono-tabular text-[11px] text-slate-500 dark:text-slate-400">⚔️ ${escapeHtml(
+                            <div class="font-mono-tabular text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(
                               mvp.kda
                             )}</div>
                           </div>
@@ -1593,7 +1593,7 @@ class RitoApp {
     container.innerHTML = `
       <div class="p-4 space-y-5">
         <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">⭐ Series y equipos guardados</h2>
+          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Series y equipos guardados</h2>
           ${
             this.state.follows.length === 0
               ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#1e2432]/65 p-4 text-xs text-slate-500 dark:text-slate-400">
@@ -1610,9 +1610,9 @@ class RitoApp {
                             ${linkedSeries ? `data-series-card="${escapeHtml(linkedSeries.id)}"` : ''}
                             class="min-w-0 flex-1 text-left"
                           >
-                            <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${
-                              item.game === 'lol' ? '⚔️' : '🎯'
-                            } ${escapeHtml(item.label)}</div>
+                            <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(
+                              item.label
+                            )}</div>
                             <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(
                               item.sublabel
                             )} · ${escapeHtml(item.tags.join(' '))}</div>
@@ -1622,7 +1622,7 @@ class RitoApp {
                             data-remove-follow="${escapeHtml(item.kind)}:${escapeHtml(item.id)}"
                             class="min-h-[32px] px-2.5 rounded-lg border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#2a3346] text-[11px] font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition shrink-0"
                           >
-                            🗑️ Quitar
+                            Quitar
                           </button>
                         </div>
                       `;
@@ -1633,7 +1633,7 @@ class RitoApp {
         </section>
 
         <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">⚡ Seguir equipos rápidamente</h2>
+          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Seguir equipos rápidamente</h2>
           <div class="grid grid-cols-2 gap-2">
             ${Array.from(uniqueTeams.values())
               .slice(0, 8)
@@ -1654,9 +1654,9 @@ class RitoApp {
                       <div class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(
                         team.shortName
                       )}</div>
-                      <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${
-                        team.game === 'lol' ? '⚔️' : '🎯'
-                      } ${escapeHtml(team.league)}</div>
+                      <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(
+                        team.league
+                      )}</div>
                     </div>
                     <span class="text-xs shrink-0">${isF ? '⭐' : '+'}</span>
                   </button>
@@ -1667,7 +1667,7 @@ class RitoApp {
         </section>
 
         <section class="space-y-2.5">
-          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">🕒 Últimos partidos consultados</h2>
+          <h2 class="text-xs font-semibold text-slate-600 dark:text-slate-300">Últimos partidos consultados</h2>
           ${
             recentSeries.length === 0
               ? `<p class="text-xs text-slate-500 dark:text-slate-400">Tus partidos abiertos recientemente aparecerán aquí.</p>`

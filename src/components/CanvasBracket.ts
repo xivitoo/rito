@@ -584,7 +584,7 @@ export class CanvasBracket {
 
       ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-      ctx.fillText(`🏆 ${th.title}`, th.x + 16, th.y + 4);
+      ctx.fillText(th.title, th.x + 16, th.y + 4);
     }
 
     // 1. Draw connector lines between rounds
@@ -668,13 +668,13 @@ export class CanvasBracket {
     ctx.font = '600 10.5px "JetBrains Mono", monospace';
     ctx.textBaseline = 'middle';
 
-    let statusText = '⏳ Próximo';
+    let statusText = 'Próximo';
     let statusColor = this.isDark ? '#94a3b8' : '#64748b';
     if (series.status === 'live') {
       statusText = '🔴 EN VIVO';
       statusColor = this.isDark ? '#fda4af' : '#be123c';
     } else if (series.status === 'finished') {
-      statusText = '🏁 Final';
+      statusText = 'Final';
       statusColor = this.isDark ? '#6ee7b7' : '#0f766e';
     }
 
@@ -684,7 +684,7 @@ export class CanvasBracket {
 
     ctx.textAlign = 'right';
     ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
-    ctx.fillText(`🕒 ${formatLocalMatchTime(series.startTime)}`, x + w - 12, topY);
+    ctx.fillText(formatLocalMatchTime(series.startTime), x + w - 12, topY);
 
     // Hairline divider
     ctx.beginPath();
@@ -736,8 +736,7 @@ export class CanvasBracket {
       : this.isDark
         ? '#f1f5f9'
         : '#0f172a';
-    const displayName = isWinner ? `👑 ${team.name}` : team.name;
-    ctx.fillText(displayName, bx + badgeSize + 9, by + badgeSize / 2 + 0.5, w - 90);
+    ctx.fillText(team.name, bx + badgeSize + 9, by + badgeSize / 2 + 0.5, w - 90);
 
     // Score
     ctx.font = '700 14px "JetBrains Mono", monospace';

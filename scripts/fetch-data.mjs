@@ -1168,6 +1168,8 @@ function translateObjectiveLabel(rawType) {
   if (t.includes('scuttler')) return 'Cangrejos';
   if (t.includes('atakhan')) return 'Atakhan';
   if (t.includes('tower') || t.includes('turret')) return 'Torres';
+  if (t.includes('fortifier')) return 'Fortificaciones';
+  if (t.includes('nexus')) return 'Nexo';
   if (t.includes('inhib')) return 'Inhibidores';
   if (t.includes('explodebomb')) return 'Spikes detonadas';
   if (t.includes('plant')) return 'Spikes plantadas';
