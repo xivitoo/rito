@@ -87,21 +87,21 @@ export class PWAInstallManager {
 
     const overlay = document.createElement('div');
     overlay.className =
-      'fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-[#1e2432]/85 backdrop-blur-sm';
+      'fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Instalar aplicación rito');
 
     const guideHtml = this.isIOS
       ? `
-        <ol class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal pl-5">
+        <ol class="mt-3 space-y-2 text-sm text-neutral-600 dark:text-neutral-300 list-decimal pl-5">
           <li>Pulsa el botón <strong>Compartir</strong> en la barra inferior o superior de Safari.</li>
           <li>Desliza hacia abajo y elige <strong>Añadir a pantalla de inicio</strong>.</li>
           <li>Confirma pulsando <strong>Añadir</strong> para abrir rito a pantalla completa.</li>
         </ol>
       `
       : `
-        <ol class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-decimal pl-5">
+        <ol class="mt-3 space-y-2 text-sm text-neutral-600 dark:text-neutral-300 list-decimal pl-5">
           <li>Abre el menú del navegador o busca el icono de instalación en la barra de direcciones.</li>
           <li>Selecciona <strong>Instalar rito</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
           <li>Podrás consultar calendarios, cuadros y tus equipos seguidos incluso sin conexión.</li>
@@ -109,16 +109,16 @@ export class PWAInstallManager {
       `;
 
     overlay.innerHTML = `
-      <div class="w-full max-w-sm rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-5 text-slate-900 dark:text-slate-100 shadow-2xl">
+      <div class="w-full max-w-sm rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 p-5 text-neutral-950 dark:text-neutral-100 shadow-2xl">
         <h3 class="text-base font-semibold">Instalar rito</h3>
-        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
           ${this.isIOS ? 'Guía rápida para Safari en iPhone o iPad' : 'Acceso directo tipo aplicación nativa'}
         </p>
         ${guideHtml}
         <button
           type="button"
           data-action="close-pwa"
-          class="mt-5 w-full min-h-[42px] rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-100 dark:bg-[#2a3346] text-sm font-semibold text-slate-900 dark:text-slate-100 hover:bg-slate-200 dark:hover:bg-[#323d54] active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-sky-500"
+          class="mt-5 w-full min-h-[44px] rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-sm font-semibold active:scale-[0.98] transition duration-150"
         >
           Entendido
         </button>

@@ -1,4 +1,4 @@
-import {getCartoTileUrl, getGameBadgeColors} from '../constants';
+import {getCartoTileUrl} from '../constants';
 import type {SeriesSummary, VenueInfo} from '../types';
 
 const TILE_SIZE = 256;
@@ -92,7 +92,7 @@ export class CanvasMap {
     this.onStageInteract = opts.onStageInteract;
 
     this.canvas = document.createElement('canvas');
-    this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing';
+    this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing mono-filter';
     this.canvas.style.display = 'none';
     this.canvas.setAttribute('aria-label', 'Mapa mundial interactivo de sedes esports');
     this.container.appendChild(this.canvas);
@@ -451,8 +451,8 @@ export class CanvasMap {
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    // Base sea color
-    ctx.fillStyle = this.isDark ? '#1e2432' : '#eef2f6';
+    // Base sea color (strict neutral monochrome)
+    ctx.fillStyle = this.isDark ? '#0f0f0f' : '#f5f5f5';
     ctx.fillRect(0, 0, w, h);
 
     // Tile grid rendering
@@ -480,9 +480,9 @@ export class CanvasMap {
       }
     }
 
-    // Soft pastel wash on dark mode without using ctx.filter
+    // Subtle monochrome wash for contrast
     if (this.isDark) {
-      ctx.fillStyle = 'rgba(30, 36, 50, 0.28)';
+      ctx.fillStyle = 'rgba(15, 15, 15, 0.24)';
       ctx.fillRect(0, 0, w, h);
     }
 
@@ -505,24 +505,25 @@ export class CanvasMap {
       const isSelected = this.selectedVenueId === venue.id;
       const isHovered = this.hoveredVenueId === venue.id;
 
-      // Determine game accent for marker
-      const hasVal = venue.leagues.some((l) => l.includes('VCT') || l === 'Champions' || l === 'Masters');
-      const hasLol = venue.leagues.some((l) => ['Worlds', 'LEC', 'LCK', 'LCS'].includes(l));
-      const lolColors = getGameBadgeColors('lol', this.isDark);
-      const valColors = getGameBadgeColors('valorant', this.isDark);
-      const pinColor = liveCount > 0
-        ? this.isDark
-          ? '#fda4af'
-          : '#be123c'
-        : hasLol && !hasVal
-          ? lolColors.accent
-          : valColors.accent;
+      // Strict monochrome contrast markers
+      const activeTone = this.isDark ? '#ffffff' : '#0a0a0a';
+      const mutedTone = this.isDark ? '#a3a3a3' : '#525252';
+      const pinColor = liveCount > 0 || isSelected ? activeTone : mutedTone;
 
       // Outer halo
       ctx.beginPath();
       ctx.arc(sx, sy, isSelected || isHovered ? 16 : 12, 0, Math.PI * 2);
-      ctx.fillStyle = this.isDark ? 'rgba(147, 197, 253, 0.18)' : 'rgba(15, 23, 42, 0.12)';
+      ctx.fillStyle = this.isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(10, 10, 10, 0.12)';
       ctx.fill();
+
+      // Live monochrome indicator ring (communicated by geometry & contrast, never color)
+      if (liveCount > 0) {
+        ctx.beginPath();
+        ctx.arc(sx, sy, isSelected || isHovered ? 13 : 10, 0, Math.PI * 2);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = activeTone;
+        ctx.stroke();
+      }
 
       // Core pin dot
       ctx.beginPath();
@@ -530,15 +531,15 @@ export class CanvasMap {
       ctx.fillStyle = pinColor;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = this.isDark ? '#1e2432' : '#ffffff';
+      ctx.strokeStyle = this.isDark ? '#0f0f0f' : '#ffffff';
       ctx.stroke();
 
       // Label card right next to pin
       const titleText = venue.city;
-      const subText = `${venue.leagues.join(' · ')}${liveCount > 0 ? ` · ${liveCount} en vivo` : upcomingCount > 0 ? ` · ${upcomingCount} próx.` : ''}`;
+      const subText = `${venue.leagues.join(' · ')}${liveCount > 0 ? ` · EN VIVO (${liveCount})` : upcomingCount > 0 ? ` · ${upcomingCount} próx.` : ''}`;
       ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
       const tw = ctx.measureText(titleText).width;
-      ctx.font = '500 10.5px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '500 10.5px "JetBrains Mono", monospace';
       const sw = ctx.measureText(subText).width;
 
       const cardW = Math.max(tw, sw) + 22;
@@ -550,34 +551,34 @@ export class CanvasMap {
       ctx.roundRect(cardX, cardY, cardW, cardH, 10);
       ctx.fillStyle = this.isDark
         ? isSelected || isHovered
-          ? 'rgba(42, 51, 70, 0.96)'
-          : 'rgba(36, 44, 60, 0.92)'
+          ? 'rgba(28, 28, 28, 0.96)'
+          : 'rgba(23, 23, 23, 0.94)'
         : isSelected || isHovered
           ? 'rgba(255, 255, 255, 0.98)'
-          : 'rgba(255, 255, 255, 0.92)';
+          : 'rgba(255, 255, 255, 0.94)';
       ctx.fill();
       ctx.lineWidth = isSelected ? 1.8 : 1;
       ctx.strokeStyle = isSelected
-        ? pinColor
+        ? activeTone
         : this.isDark
-          ? '#343e52'
-          : 'rgba(203, 213, 225, 0.9)';
+          ? '#262626'
+          : '#e5e5e5';
       ctx.stroke();
 
       ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
       ctx.fillText(titleText, cardX + 10, cardY + 13);
 
-      ctx.font = '500 10.5px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '500 10.5px "JetBrains Mono", monospace';
       ctx.fillStyle = liveCount > 0
         ? this.isDark
-          ? '#fda4af'
-          : '#be123c'
+          ? '#ffffff'
+          : '#0a0a0a'
         : this.isDark
-          ? '#cbd5e1'
-          : '#475569';
+          ? '#a3a3a3'
+          : '#737373';
       ctx.fillText(subText, cardX + 10, cardY + 28);
 
       this.pinRects.push({

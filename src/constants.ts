@@ -21,7 +21,7 @@ export const QUICK_PICK_FILTERS: Array<{
   {id: 'champions', label: 'Champions', subtitle: 'Mundial VALORANT', game: 'valorant', leagueId: 'champions'},
 ];
 
-export const QUICK_FOLLOW_TAGS = ['⭐ Favorito', '🔔 Directo', '🏆 Playoffs'] as const;
+export const QUICK_FOLLOW_TAGS = ['Favorito', 'Directo', 'Playoffs'] as const;
 
 export interface MonogramPalette {
   bgLight: string;
@@ -36,64 +36,34 @@ export interface MonogramPalette {
 
 const MONOGRAM_PALETTES: MonogramPalette[] = [
   {
-    bgLight: '#fef3c7',
-    textLight: '#92400e',
-    borderLight: '#fcd34d',
-    bgDark: 'rgba(253, 230, 138, 0.16)',
-    textDark: '#fde68a',
-    borderDark: 'rgba(253, 230, 138, 0.35)',
-    canvasBg: '#3a352a',
-    canvasText: '#fde68a',
+    bgLight: '#f5f5f5',
+    textLight: '#0a0a0a',
+    borderLight: '#e5e5e5',
+    bgDark: '#1c1c1c',
+    textDark: '#fafafa',
+    borderDark: '#262626',
+    canvasBg: '#262626',
+    canvasText: '#fafafa',
   },
   {
-    bgLight: '#e0f2fe',
-    textLight: '#075985',
-    borderLight: '#7dd3fc',
-    bgDark: 'rgba(147, 197, 253, 0.16)',
-    textDark: '#93c5fd',
-    borderDark: 'rgba(147, 197, 253, 0.35)',
-    canvasBg: '#27364c',
-    canvasText: '#93c5fd',
+    bgLight: '#fafafa',
+    textLight: '#171717',
+    borderLight: '#d4d4d4',
+    bgDark: '#171717',
+    textDark: '#e5e5e5',
+    borderDark: '#404040',
+    canvasBg: '#1c1c1c',
+    canvasText: '#e5e5e5',
   },
   {
-    bgLight: '#ffe4e6',
-    textLight: '#9f1239',
-    borderLight: '#fda4af',
-    bgDark: 'rgba(253, 164, 175, 0.16)',
-    textDark: '#fda4af',
-    borderDark: 'rgba(253, 164, 175, 0.35)',
-    canvasBg: '#3e2934',
-    canvasText: '#fda4af',
-  },
-  {
-    bgLight: '#d1fae5',
-    textLight: '#065f46',
-    borderLight: '#6ee7b7',
-    bgDark: 'rgba(110, 231, 183, 0.16)',
-    textDark: '#6ee7b7',
-    borderDark: 'rgba(110, 231, 183, 0.35)',
-    canvasBg: '#233b39',
-    canvasText: '#6ee7b7',
-  },
-  {
-    bgLight: '#e0e7ff',
-    textLight: '#3730a3',
-    borderLight: '#a5b4fc',
-    bgDark: 'rgba(165, 180, 252, 0.16)',
-    textDark: '#c7d2fe',
-    borderDark: 'rgba(165, 180, 252, 0.35)',
-    canvasBg: '#2b304b',
-    canvasText: '#c7d2fe',
-  },
-  {
-    bgLight: '#f3e8ff',
-    textLight: '#6b21a8',
-    borderLight: '#d8b4fe',
-    bgDark: 'rgba(216, 180, 254, 0.16)',
-    textDark: '#e9d5ff',
-    borderDark: 'rgba(216, 180, 254, 0.35)',
-    canvasBg: '#342c47',
-    canvasText: '#e9d5ff',
+    bgLight: '#e5e5e5',
+    textLight: '#0a0a0a',
+    borderLight: '#d4d4d4',
+    bgDark: '#262626',
+    textDark: '#ffffff',
+    borderDark: '#404040',
+    canvasBg: '#262626',
+    canvasText: '#ffffff',
   },
 ];
 
@@ -121,19 +91,14 @@ export function getInitials(label: string): string {
   return cleaned.slice(0, 3);
 }
 
-export function getGameBadgeColors(game: GameTitle, isDark: boolean): {text: string; accent: string} {
-  if (game === 'lol') {
-    return isDark
-      ? {text: '#fde68a', accent: '#93c5fd'}
-      : {text: '#b45309', accent: '#0369a1'};
-  }
+export function getGameBadgeColors(_game: GameTitle, isDark: boolean): {text: string; accent: string} {
   return isDark
-    ? {text: '#fda4af', accent: '#6ee7b7'}
-    : {text: '#be123c', accent: '#0e7490'};
+    ? {text: '#fafafa', accent: '#ffffff'}
+    : {text: '#0a0a0a', accent: '#171717'};
 }
 
 export function getCartoTileUrl(sub: string, z: number, x: number, y: number, isDark: boolean): string {
-  const style = isDark ? 'dark_all' : 'rastertiles/voyager';
+  const style = isDark ? 'dark_all' : 'light_all';
   const apiKey = (import.meta.env.VITE_CARTODB_API_KEY || '').trim();
   const keyParam = apiKey ? `?key=${encodeURIComponent(apiKey)}` : '';
   return `https://${sub}.basemaps.cartocdn.com/${style}/${z}/${x}/${y}.png${keyParam}`;

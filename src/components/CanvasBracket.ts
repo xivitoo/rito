@@ -1,4 +1,4 @@
-import {getGameBadgeColors, getInitials, getMonogramPalette} from '../constants';
+import {getInitials, getMonogramPalette} from '../constants';
 import {formatLocalMatchTime} from '../services/esportsService';
 import type {SeriesSummary, TournamentBracket} from '../types';
 
@@ -78,7 +78,7 @@ export class CanvasBracket {
     this.onStageInteract = opts.onStageInteract;
 
     this.canvas = document.createElement('canvas');
-    this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing';
+    this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing mono-filter';
     this.canvas.setAttribute('aria-label', 'Cuadro interactivo de playoffs');
     this.container.appendChild(this.canvas);
 
@@ -541,13 +541,13 @@ export class CanvasBracket {
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    // Subtle canvas background with fine dot grid
-    ctx.fillStyle = this.isDark ? '#1e2432' : '#f8fafc';
+    // Strict neutral monochrome canvas background with fine dot grid
+    ctx.fillStyle = this.isDark ? '#0f0f0f' : '#f5f5f5';
     ctx.fillRect(0, 0, w, h);
 
     const gridStep = 36 * this.zoom;
     if (gridStep >= 14) {
-      ctx.fillStyle = this.isDark ? 'rgba(148, 163, 184, 0.08)' : 'rgba(100, 116, 139, 0.12)';
+      ctx.fillStyle = this.isDark ? 'rgba(163, 163, 163, 0.09)' : 'rgba(115, 115, 115, 0.14)';
       const offsetX = ((this.camX % gridStep) + gridStep) % gridStep;
       const offsetY = ((this.camY % gridStep) + gridStep) % gridStep;
       for (let gx = offsetX; gx < w; gx += gridStep) {
@@ -564,7 +564,7 @@ export class CanvasBracket {
       ctx.restore();
       ctx.save();
       ctx.scale(this.dpr, this.dpr);
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#475569';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       ctx.font = '500 14px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('No hay cuadros disponibles para este filtro', w / 2, h / 2);
@@ -576,15 +576,12 @@ export class CanvasBracket {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     for (const th of this.tournamentHeaders) {
-      const colors = getGameBadgeColors(th.game, this.isDark);
-      ctx.fillStyle = colors.accent;
-      ctx.beginPath();
-      ctx.arc(th.x + 5, th.y + 4, 4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = this.isDark ? '#ffffff' : '#0a0a0a';
+      ctx.fillRect(th.x, th.y + 1, 6, 6);
 
       ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
-      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
-      ctx.fillText(th.title, th.x + 16, th.y + 4);
+      ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
+      ctx.fillText(th.title, th.x + 14, th.y + 4);
     }
 
     // 1. Draw connector lines between rounds
@@ -601,17 +598,18 @@ export class CanvasBracket {
       const midX = (x1 + x2) / 2;
 
       const isWinnerPath = Boolean(node.series.winnerId);
-      const colors = getGameBadgeColors(node.series.game, this.isDark);
 
       ctx.beginPath();
       ctx.moveTo(x1, y1);
       ctx.bezierCurveTo(midX, y1, midX, y2, x2, y2);
-      ctx.lineWidth = isWinnerPath ? 2.4 : 1.5;
+      ctx.lineWidth = isWinnerPath ? 2.2 : 1.4;
       ctx.strokeStyle = isWinnerPath
-        ? colors.accent
+        ? this.isDark
+          ? '#ffffff'
+          : '#171717'
         : this.isDark
-          ? 'rgba(148, 163, 184, 0.25)'
-          : 'rgba(100, 116, 139, 0.28)';
+          ? '#262626'
+          : '#d4d4d4';
       ctx.stroke();
     }
 
@@ -620,7 +618,7 @@ export class CanvasBracket {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     for (const header of this.roundHeaders) {
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       ctx.fillText(header.label, header.x + 2, header.y + 8);
     }
 
@@ -637,14 +635,13 @@ export class CanvasBracket {
     const {series, x, y, w, h} = node;
     const isSelected = series.id === this.selectedSeriesId;
     const isHovered = series.id === this.hoveredSeriesId;
-    const gameColors = getGameBadgeColors(series.game, this.isDark);
 
     // Card surface
     this.drawRoundedRect(x, y, w, h, 14);
     ctx.fillStyle = this.isDark
       ? isSelected || isHovered
-        ? '#2a3346'
-        : '#242c3c'
+        ? '#1c1c1c'
+        : '#171717'
       : isSelected || isHovered
         ? '#ffffff'
         : '#ffffff';
@@ -653,14 +650,16 @@ export class CanvasBracket {
     // Card border
     ctx.lineWidth = isSelected ? 2 : 1;
     ctx.strokeStyle = isSelected
-      ? gameColors.accent
+      ? this.isDark
+        ? '#ffffff'
+        : '#171717'
       : isHovered
         ? this.isDark
-          ? '#4b5873'
-          : '#94a3b8'
+          ? '#525252'
+          : '#a3a3a3'
         : this.isDark
-          ? '#343e52'
-          : 'rgba(203, 213, 225, 0.85)';
+          ? '#262626'
+          : '#e5e5e5';
     ctx.stroke();
 
     // Top metadata line: Format · Status · Time
@@ -669,13 +668,13 @@ export class CanvasBracket {
     ctx.textBaseline = 'middle';
 
     let statusText = 'Próximo';
-    let statusColor = this.isDark ? '#94a3b8' : '#64748b';
+    let statusColor = this.isDark ? '#a3a3a3' : '#737373';
     if (series.status === 'live') {
-      statusText = '🔴 EN VIVO';
-      statusColor = this.isDark ? '#fda4af' : '#be123c';
+      statusText = 'EN VIVO';
+      statusColor = this.isDark ? '#ffffff' : '#0a0a0a';
     } else if (series.status === 'finished') {
       statusText = 'Final';
-      statusColor = this.isDark ? '#6ee7b7' : '#0f766e';
+      statusColor = this.isDark ? '#d4d4d4' : '#525252';
     }
 
     ctx.textAlign = 'left';
@@ -683,7 +682,7 @@ export class CanvasBracket {
     ctx.fillText(`${series.format} · ${statusText}`, x + 12, topY);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+    ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
     ctx.fillText(formatLocalMatchTime(series.startTime), x + w - 12, topY);
 
     // Hairline divider
@@ -691,7 +690,7 @@ export class CanvasBracket {
     ctx.moveTo(x + 12, y + 29);
     ctx.lineTo(x + w - 12, y + 29);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.isDark ? 'rgba(52, 62, 82, 0.8)' : 'rgba(226, 232, 240, 0.9)';
+    ctx.strokeStyle = this.isDark ? '#262626' : '#e5e5e5';
     ctx.stroke();
 
     // Team rows
@@ -711,7 +710,7 @@ export class CanvasBracket {
     const ctx = this.ctx;
     const palette = getMonogramPalette(team.id);
 
-    // Deterministic pastel monogram square
+    // Neutral monochrome monogram square
     const badgeSize = 22;
     const bx = x + 12;
     const by = rowY + 2;
@@ -731,25 +730,27 @@ export class CanvasBracket {
     ctx.textAlign = 'left';
     ctx.fillStyle = dimmed
       ? this.isDark
-        ? '#94a3b8'
-        : '#64748b'
+        ? '#737373'
+        : '#737373'
       : this.isDark
-        ? '#f1f5f9'
-        : '#0f172a';
+        ? '#fafafa'
+        : '#0a0a0a';
     ctx.fillText(team.name, bx + badgeSize + 9, by + badgeSize / 2 + 0.5, w - 90);
 
     // Score
     ctx.font = '700 14px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
     ctx.fillStyle = isWinner
-      ? getGameBadgeColors(series.game, this.isDark).accent
+      ? this.isDark
+        ? '#ffffff'
+        : '#0a0a0a'
       : dimmed
         ? this.isDark
-          ? '#64748b'
-          : '#94a3b8'
+          ? '#525252'
+          : '#a3a3a3'
         : this.isDark
-          ? '#e2e8f0'
-          : '#1e293b';
+          ? '#e5e5e5'
+          : '#171717';
     const scoreStr =
       series.status === 'upcoming' ||
       (series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0)

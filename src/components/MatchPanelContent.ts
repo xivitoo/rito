@@ -1,5 +1,4 @@
 import {
-  getGameBadgeColors,
   getInitials,
   getMonogramPalette,
   QUICK_FOLLOW_TAGS,
@@ -14,7 +13,6 @@ import type {
   FollowEntry,
   MapBreakdown,
   MatchDetail,
-  MatchEvent,
   PlayerMatchStats,
   SeriesSummary,
 } from '../types';
@@ -54,29 +52,6 @@ function renderMonogram(id: string, shortName: string, isDark: boolean): string 
   )}</span>`;
 }
 
-function getEventIconAndColor(ev: MatchEvent, isDark: boolean): {icon: string; colorClass: string} {
-  switch (ev.type) {
-    case 'first_blood':
-      return {icon: '•', colorClass: isDark ? 'text-[#fda4af]' : 'text-rose-700'};
-    case 'dragon':
-      return {icon: '•', colorClass: isDark ? 'text-[#fde68a]' : 'text-amber-700'};
-    case 'baron':
-      return {icon: '•', colorClass: isDark ? 'text-[#c4b5fd]' : 'text-indigo-700'};
-    case 'tower':
-      return {icon: '•', colorClass: isDark ? 'text-[#93c5fd]' : 'text-sky-700'};
-    case 'spike_plant':
-      return {icon: '•', colorClass: isDark ? 'text-[#fda4af]' : 'text-rose-700'};
-    case 'spike_defuse':
-      return {icon: '•', colorClass: isDark ? 'text-[#6ee7b7]' : 'text-cyan-700'};
-    case 'eco_round':
-      return {icon: '•', colorClass: isDark ? 'text-[#fde68a]' : 'text-amber-700'};
-    case 'ace':
-      return {icon: '•', colorClass: isDark ? 'text-[#fda4af]' : 'text-rose-700'};
-    default:
-      return {icon: '•', colorClass: isDark ? 'text-[#93c5fd]' : 'text-sky-700'};
-  }
-}
-
 function normalizeObjectiveLabel(label: string): string {
   const l = label.toLowerCase();
   if (l === 'destroyfortifier' || l.includes('fortifier')) return 'Fortificaciones';
@@ -112,7 +87,6 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
   } = opts;
 
   const isLol = series.game === 'lol';
-  const gameColors = getGameBadgeColors(series.game, isDark);
   const follows = getFollows();
   const seriesFollow = follows.find((f) => f.id === series.id && f.kind === 'series');
   const activeTags = seriesFollow?.tags || [];
@@ -124,7 +98,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
 
   const statusLabel =
     series.status === 'live'
-      ? '🔴 En vivo'
+      ? 'EN VIVO'
       : series.status === 'finished'
         ? 'Finalizado'
         : formatCountdown(series.startTime);
@@ -141,10 +115,10 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
 
   const teamScoreBlock =
     series.status === 'upcoming'
-      ? `<span class="font-mono-tabular text-lg font-bold text-slate-500 dark:text-slate-400">vs</span>`
+      ? `<span class="font-mono-tabular text-lg font-bold text-neutral-500 dark:text-neutral-400">vs</span>`
       : series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0
-        ? `<span class="font-mono-tabular text-sm font-semibold text-slate-500 dark:text-slate-400">Finalizado</span>`
-        : `<span class="font-mono-tabular text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">${series.scoreA} <span class="text-slate-400 dark:text-slate-500">-</span> ${series.scoreB}</span>`;
+        ? `<span class="font-mono-tabular text-sm font-semibold text-neutral-500 dark:text-neutral-400">Finalizado</span>`
+        : `<span class="font-mono-tabular text-2xl font-bold tracking-tight text-neutral-950 dark:text-white">${series.scoreA} <span class="text-neutral-400 dark:text-neutral-500">-</span> ${series.scoreB}</span>`;
 
   const getMapAvailableStats = (map: MapBreakdown) => {
     const all = [...map.playersA, ...map.playersB];
@@ -165,12 +139,12 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
     const dA = map.playersA.reduce((s, p) => s + (p.damage || 0), 0);
     const dB = map.playersB.reduce((s, p) => s + (p.damage || 0), 0);
 
-    const cards: Array<{label: string; value: string}> = [];
+    const metrics: Array<{label: string; value: string}> = [];
     if (kA > 0 || kB > 0) {
-      cards.push({label: 'Bajas totales', value: `${kA} – ${kB}`});
+      metrics.push({label: 'Bajas totales', value: `${kA} – ${kB}`});
     }
     if (avail.hasPrimary && (pA > 0 || pB > 0)) {
-      cards.push({
+      metrics.push({
         label: isLol ? 'Oro total' : 'ACS medio',
         value: isLol
           ? `${(pA / 1000).toFixed(1)}k – ${(pB / 1000).toFixed(1)}k`
@@ -180,7 +154,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
       });
     }
     if (avail.hasDamage && (dA > 0 || dB > 0)) {
-      cards.push({
+      metrics.push({
         label: 'Daño total',
         value: isLol
           ? `${(dA / 1000).toFixed(1)}k – ${(dB / 1000).toFixed(1)}k`
@@ -188,19 +162,19 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
       });
     }
 
-    if (cards.length === 0) return '';
+    if (metrics.length === 0) return '';
 
     const gridColsClass =
-      cards.length === 1 ? 'grid-cols-1' : cards.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+      metrics.length === 1 ? 'grid-cols-1' : metrics.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
 
     return `
       <div class="grid ${gridColsClass} gap-2">
-        ${cards
+        ${metrics
           .map(
             (c) => `
-          <div class="rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-slate-50/70 dark:bg-[#1e2432]/70 px-3 py-2 text-center">
-            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400">${escapeHtml(c.label)}</div>
-            <div class="font-mono-tabular text-xs font-bold text-slate-900 dark:text-slate-100 mt-0.5">${escapeHtml(
+          <div class="rounded-xl bg-neutral-50 dark:bg-[#1c1c1c] border border-neutral-200 dark:border-neutral-800 px-3 py-2.5 text-center">
+            <div class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">${escapeHtml(c.label)}</div>
+            <div class="font-mono-tabular text-xs font-bold text-neutral-950 dark:text-white mt-0.5">${escapeHtml(
               c.value
             )}</div>
           </div>
@@ -214,9 +188,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
   const renderPlayersTable = (map: MapBreakdown, side: 'A' | 'B') => {
     const team = side === 'A' ? series.teamA : series.teamB;
     const players = side === 'A' ? map.playersA : map.playersB;
-    if (!players.length) {
-      return '';
-    }
+    if (!players.length) return '';
 
     const avail = getMapAvailableStats(map);
     const isWinner = map.winnerSide === side;
@@ -240,42 +212,42 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
 
     return `
       <div class="space-y-2">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
+        <div class="flex items-center justify-between text-xs font-semibold text-neutral-950 dark:text-neutral-100">
           <span>${escapeHtml(team.name)}${isWinner ? ' · Ganador' : ''}</span>
-          <span class="font-mono-tabular text-slate-500 dark:text-slate-400">${
+          <span class="font-mono-tabular text-neutral-500 dark:text-neutral-400">${
             isLol ? `${side === 'A' ? map.scoreA : map.scoreB} bajas` : `${side === 'A' ? map.scoreA : map.scoreB} rondas`
           }</span>
         </div>
-        <div class="overflow-x-auto no-scrollbar rounded-xl border border-slate-200/80 dark:border-[#343e52] bg-slate-50/70 dark:bg-[#1e2432]/70">
+        <div class="overflow-x-auto no-scrollbar rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#0f0f0f]">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="border-b border-slate-200/80 dark:border-[#343e52] text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                <th class="py-2 pl-3 pr-2">Jugador</th>
-                ${avail.hasKda ? `<th class="py-2 px-2 text-right">K/D/A</th>` : ''}
-                ${avail.hasPrimary ? `<th class="py-2 px-2 text-right">${colPrimary}</th>` : ''}
-                ${avail.hasDamage ? `<th class="py-2 px-2 text-right">Daño</th>` : ''}
-                ${avail.hasSecondary ? `<th class="py-2 pl-2 pr-3 text-right">${colSecondary}</th>` : ''}
+              <tr class="border-b border-neutral-200 dark:border-neutral-800 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                <th class="py-2.5 pl-3 pr-2">Jugador</th>
+                ${avail.hasKda ? `<th class="py-2.5 px-2 text-right">K/D/A</th>` : ''}
+                ${avail.hasPrimary ? `<th class="py-2.5 px-2 text-right">${colPrimary}</th>` : ''}
+                ${avail.hasDamage ? `<th class="py-2.5 px-2 text-right">Daño</th>` : ''}
+                ${avail.hasSecondary ? `<th class="py-2.5 pl-2 pr-3 text-right">${colSecondary}</th>` : ''}
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-200/60 dark:divide-[#343e52]/70 text-xs">
+            <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800 text-xs">
               ${players
                 .map((p) => {
                   const subParts = [p.championOrAgent, p.role].filter(Boolean) as string[];
                   const isMvp = mapMvpId === p.id;
                   return `
-                  <tr class="hover:bg-slate-100/70 dark:hover:bg-[#2a3346]/60 transition-colors">
-                    <td class="py-2 pl-3 pr-2">
-                      <div class="font-semibold text-slate-900 dark:text-slate-100 whitespace-nowrap flex items-center gap-1.5">
+                  <tr class="hover:bg-neutral-100/70 dark:hover:bg-[#1c1c1c] transition duration-150">
+                    <td class="py-2.5 pl-3 pr-2">
+                      <div class="font-semibold text-neutral-950 dark:text-neutral-100 whitespace-nowrap flex items-center gap-1.5">
                         <span>${escapeHtml(p.name)}</span>
                         ${
                           isMvp
-                            ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-[#2a3346] text-amber-800 dark:text-[#fde68a]" title="Mejor rendimiento del mapa">MVP</span>`
+                            ? `<span class="font-mono-tabular text-[10px] font-bold text-neutral-950 dark:text-white" title="Mejor rendimiento del mapa">· MVP</span>`
                             : ''
                         }
                       </div>
                       ${
                         subParts.length
-                          ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(
+                          ? `<div class="text-[11px] text-neutral-500 dark:text-neutral-400 whitespace-nowrap">${escapeHtml(
                               subParts.join(' · ')
                             )}</div>`
                           : ''
@@ -283,26 +255,26 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
                     </td>
                     ${
                       avail.hasKda
-                        ? `<td class="py-2 px-2 text-right font-mono-tabular text-slate-800 dark:text-slate-200 whitespace-nowrap">${p.kills}/${p.deaths}/${p.assists}</td>`
+                        ? `<td class="py-2.5 px-2 text-right font-mono-tabular text-neutral-900 dark:text-neutral-100 whitespace-nowrap">${p.kills}/${p.deaths}/${p.assists}</td>`
                         : ''
                     }
                     ${
                       avail.hasPrimary
-                        ? `<td class="py-2 px-2 text-right font-mono-tabular font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">${formatPrimary(
+                        ? `<td class="py-2.5 px-2 text-right font-mono-tabular font-semibold text-neutral-950 dark:text-white whitespace-nowrap">${formatPrimary(
                             p.primaryStat
                           )}</td>`
                         : ''
                     }
                     ${
                       avail.hasDamage
-                        ? `<td class="py-2 px-2 text-right font-mono-tabular text-slate-600 dark:text-slate-300 whitespace-nowrap">${formatDamage(
+                        ? `<td class="py-2.5 px-2 text-right font-mono-tabular text-neutral-600 dark:text-neutral-300 whitespace-nowrap">${formatDamage(
                             p.damage
                           )}</td>`
                         : ''
                     }
                     ${
                       avail.hasSecondary
-                        ? `<td class="py-2 pl-2 pr-3 text-right font-mono-tabular text-slate-500 dark:text-slate-400 whitespace-nowrap">${formatSecondary(
+                        ? `<td class="py-2.5 pl-2 pr-3 text-right font-mono-tabular text-neutral-500 dark:text-neutral-400 whitespace-nowrap">${formatSecondary(
                             p.secondaryStat
                           )}</td>`
                         : ''
@@ -332,21 +304,21 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
     }
 
     return `
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-3.5 space-y-2.5">
+      <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
-          <h3 class="font-semibold text-slate-800 dark:text-slate-100">Objetivos del mapa</h3>
-          <span class="font-mono-tabular text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(
+          <h3 class="font-semibold text-neutral-950 dark:text-neutral-100">Objetivos del mapa</h3>
+          <span class="font-mono-tabular text-[11px] text-neutral-500 dark:text-neutral-400">${escapeHtml(
             series.teamA.shortName
           )} vs ${escapeHtml(series.teamB.shortName)}</span>
         </div>
-        <div class="space-y-1.5 text-xs">
+        <div class="divide-y divide-neutral-100 dark:divide-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#0f0f0f] text-xs">
           ${Array.from(byLabel.entries())
             .map(
               ([label, counts]) => `
-              <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-slate-50/70 dark:bg-[#1e2432]/65">
-                <span class="font-mono-tabular font-bold w-8 text-left text-slate-900 dark:text-slate-100">${counts.a}</span>
-                <span class="text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(label)}</span>
-                <span class="font-mono-tabular font-bold w-8 text-right text-slate-900 dark:text-slate-100">${counts.b}</span>
+              <div class="flex items-center justify-between px-3 py-2.5">
+                <span class="font-mono-tabular font-bold w-8 text-left text-neutral-950 dark:text-white">${counts.a}</span>
+                <span class="text-neutral-600 dark:text-neutral-300 font-medium">${escapeHtml(label)}</span>
+                <span class="font-mono-tabular font-bold w-8 text-right text-neutral-950 dark:text-white">${counts.b}</span>
               </div>
             `
             )
@@ -360,24 +332,22 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
     if (!map.events.length) return '';
 
     return `
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-4 space-y-3">
-        <h3 class="text-xs font-semibold text-slate-800 dark:text-slate-100">Cronología del mapa</h3>
-        <ol class="space-y-2.5">
+      <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800 space-y-2.5">
+        <h3 class="text-xs font-semibold text-neutral-950 dark:text-neutral-100">Cronología del mapa</h3>
+        <ol class="divide-y divide-neutral-100 dark:divide-neutral-800">
           ${map.events
             .map((ev) => {
-              const meta = getEventIconAndColor(ev, isDark);
               const teamShort = ev.teamSide === 'A' ? series.teamA.shortName : series.teamB.shortName;
               return `
-                <li class="flex items-start gap-2.5 text-xs">
-                  <span class="font-mono-tabular text-[11px] font-semibold text-slate-500 dark:text-slate-400 pt-0.5 w-14 shrink-0">${escapeHtml(
+                <li class="py-2.5 flex items-start gap-3 text-xs">
+                  <span class="font-mono-tabular text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 pt-0.5 w-14 shrink-0">${escapeHtml(
                     ev.timeLabel
                   )}</span>
-                  <span class="shrink-0 pt-0.5 ${meta.colorClass}" aria-hidden="true">${meta.icon}</span>
                   <div class="min-w-0 flex-1">
-                    <div class="font-semibold text-slate-900 dark:text-slate-100">
-                      <span class="${meta.colorClass}">${escapeHtml(teamShort)}</span> · ${escapeHtml(ev.title)}
+                    <div class="font-semibold text-neutral-950 dark:text-neutral-100">
+                      ${escapeHtml(teamShort)} · ${escapeHtml(ev.title)}
                     </div>
-                    <div class="text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(ev.detail)}</div>
+                    <div class="text-neutral-500 dark:text-neutral-400 leading-relaxed">${escapeHtml(ev.detail)}</div>
                   </div>
                 </li>
               `;
@@ -389,38 +359,39 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
   };
 
   container.innerHTML = `
-    <div class="p-4 space-y-5">
+    <div class="divide-y divide-neutral-200 dark:divide-neutral-800">
       <!-- Top back & quick stage actions -->
-      <div class="flex items-center justify-between gap-2">
+      <div class="p-4 flex items-center justify-between gap-2">
         <button
           type="button"
           data-action="back"
-          class="min-h-[38px] px-3 inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#2a3346] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-sky-500 whitespace-nowrap shrink-0"
+          class="min-h-[44px] px-3.5 inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 active:scale-[0.98] transition duration-150 whitespace-nowrap shrink-0"
         >
-          ← Volver
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Volver</span>
         </button>
 
         <div class="flex items-center gap-1.5">
           <button
             type="button"
             data-action="locate-bracket"
-            class="min-h-[36px] px-2.5 rounded-xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-500"
+            class="min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150 whitespace-nowrap shrink-0"
           >
-            Ver cuadro
+            Cuadro
           </button>
           <button
             type="button"
             data-action="locate-map"
-            class="min-h-[36px] px-2.5 rounded-xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sky-500"
+            class="min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150 whitespace-nowrap shrink-0"
           >
-            Ver sede
+            Sede
           </button>
         </div>
       </div>
 
-      <!-- Matchup Hero Card -->
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <!-- Matchup Hero Section -->
+      <div class="p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
           <span class="font-medium truncate">${escapeHtml(series.tournamentName)} · ${escapeHtml(series.roundLabel)}</span>
           <span class="font-mono-tabular shrink-0">${escapeHtml(series.format)}</span>
         </div>
@@ -429,76 +400,80 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
             ${renderMonogram(series.teamA.id, series.teamA.shortName, isDark)}
             <div class="min-w-0">
-              <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(
+              <div class="text-sm font-bold text-neutral-950 dark:text-white truncate">${escapeHtml(
                 series.teamA.name
               )}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(series.teamA.region)}</div>
+              <div class="text-[11px] text-neutral-500 dark:text-neutral-400">${escapeHtml(series.teamA.region)}</div>
             </div>
           </div>
 
           <div class="shrink-0 text-center px-2">
             ${teamScoreBlock}
-            <div class="mt-0.5 text-[11px] font-semibold" style="color:${gameColors.accent};">${escapeHtml(statusLabel)}</div>
+            <div class="mt-0.5 font-mono-tabular text-[11px] font-semibold ${
+              series.status === 'live'
+                ? 'text-neutral-950 dark:text-white'
+                : 'text-neutral-500 dark:text-neutral-400'
+            }">${escapeHtml(statusLabel)}</div>
           </div>
 
           <div class="flex items-center justify-end gap-2.5 min-w-0 flex-1 text-right">
             <div class="min-w-0">
-              <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(
+              <div class="text-sm font-bold text-neutral-950 dark:text-white truncate">${escapeHtml(
                 series.teamB.name
               )}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(series.teamB.region)}</div>
+              <div class="text-[11px] text-neutral-500 dark:text-neutral-400">${escapeHtml(series.teamB.region)}</div>
             </div>
             ${renderMonogram(series.teamB.id, series.teamB.shortName, isDark)}
           </div>
         </div>
 
-        <div class="pt-2 border-t border-slate-200/70 dark:border-[#343e52] flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div class="pt-1 flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
           <span>${escapeHtml(series.city)} · <span class="font-mono-tabular">${escapeHtml(
             formatLocalMatchTime(series.startTime)
           )}</span></span>
           <span>${fromBackup ? 'Respaldo local' : 'Actualizado'}</span>
         </div>
-      </div>
 
-      <!-- Analytics Toggle + Share row -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          data-action="toggle-analytics"
-          class="flex-1 min-h-[40px] px-3 rounded-xl border text-xs font-semibold transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 whitespace-nowrap ${
-            analyticsActive
-              ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50 dark:bg-[#2a3346] text-sky-800 dark:text-[#93c5fd]'
-              : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#323d54]'
-          }"
-        >
-          ${analyticsActive ? 'Ocultar gráficos' : 'Ver gráficos del mapa'}
-        </button>
+        <!-- Analytics Toggle + Share row -->
+        <div class="pt-2 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-action="toggle-analytics"
+            class="flex-1 min-h-[44px] px-3.5 rounded-xl text-xs font-semibold transition duration-150 active:scale-[0.98] whitespace-nowrap ${
+              analyticsActive
+                ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                : 'border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+            }"
+          >
+            ${analyticsActive ? 'Ocultar gráficos' : 'Ver gráficos del mapa'}
+          </button>
 
-        <a
-          href="https://wa.me/?text=${whatsappText}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="min-h-[40px] px-3 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-semibold text-emerald-700 dark:text-[#6ee7b7] hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-sky-500 whitespace-nowrap"
-        >
-          WhatsApp
-        </a>
+          <a
+            href="https://wa.me/?text=${whatsappText}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[44px] px-3.5 inline-flex items-center justify-center rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150 whitespace-nowrap"
+          >
+            WhatsApp
+          </a>
 
-        <button
-          type="button"
-          data-action="copy-link"
-          class="min-h-[40px] px-3 inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#2a3346] text-xs font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-[#323d54] active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-sky-500 whitespace-nowrap"
-        >
-          Copiar enlace
-        </button>
+          <button
+            type="button"
+            data-action="copy-link"
+            class="min-h-[44px] px-3.5 inline-flex items-center justify-center rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#171717] text-xs font-semibold text-neutral-950 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150 whitespace-nowrap"
+          >
+            Copiar enlace
+          </button>
+        </div>
       </div>
 
       <!-- Follow & Quick Tags -->
-      <div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-3.5 space-y-3">
+      <div class="p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-semibold text-slate-700 dark:text-slate-200">Seguir serie y etiquetas</h3>
+          <h3 class="text-xs font-semibold text-neutral-950 dark:text-neutral-100">Seguir serie y etiquetas</h3>
           ${
             activeTags.length > 0
-              ? `<span class="text-[11px] text-slate-500 dark:text-slate-400">${activeTags.length} guardadas</span>`
+              ? `<span class="font-mono-tabular text-[11px] text-neutral-500 dark:text-neutral-400">${activeTags.length} guardadas</span>`
               : ''
           }
         </div>
@@ -509,10 +484,10 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
               <button
                 type="button"
                 data-follow-tag="${escapeHtml(tag)}"
-                class="min-h-[34px] px-2.5 rounded-lg border text-xs font-medium transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
+                class="min-h-[44px] px-3 rounded-xl border text-xs font-medium transition duration-150 active:scale-[0.98] mono-filter ${
                   active
-                    ? 'border-amber-600/50 dark:border-[#fde68a]/60 bg-amber-50 dark:bg-[#2a3346] text-amber-800 dark:text-[#fde68a]'
-                    : 'border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
+                    ? 'border-neutral-900 dark:border-white bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                    : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
                 }"
               >
                 ${escapeHtml(tag)}
@@ -526,7 +501,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
               <button
                 type="button"
                 data-follow-tag="${escapeHtml(custom)}"
-                class="min-h-[34px] px-2.5 rounded-lg border border-sky-600/50 dark:border-[#93c5fd]/60 bg-sky-50 dark:bg-[#2a3346] text-xs font-medium text-sky-800 dark:text-[#93c5fd] hover:opacity-90 active:scale-[0.98] transition"
+                class="min-h-[44px] px-3 rounded-xl border border-neutral-900 dark:border-white bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 text-xs font-medium hover:opacity-90 active:scale-[0.98] transition duration-150 mono-filter"
                 title="Pulsa para quitar etiqueta"
               >
                 ${escapeHtml(custom)} ×
@@ -542,11 +517,11 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
             name="customTag"
             maxlength="28"
             placeholder="Etiqueta personalizada (ej. Revancha)"
-            class="flex-1 h-9 px-3 rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-50 dark:bg-[#1e2432] text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-sky-600 dark:focus:border-[#93c5fd]"
+            class="flex-1 min-h-[44px] px-3 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#0f0f0f] text-xs text-neutral-950 dark:text-neutral-100 placeholder:text-neutral-500 dark:placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 dark:focus:border-white"
           />
           <button
             type="submit"
-            class="h-9 px-3.5 rounded-xl border border-slate-200 dark:border-[#343e52] bg-slate-900 dark:bg-[#2a3346] text-xs font-semibold text-white dark:text-[#93c5fd] hover:bg-slate-800 dark:hover:bg-[#323d54] active:scale-[0.98] transition focus-visible:outline-2 focus-visible:outline-sky-500 whitespace-nowrap"
+            class="min-h-[44px] px-4 rounded-xl bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 text-xs font-semibold active:scale-[0.98] transition duration-150 whitespace-nowrap"
           >
             Guardar
           </button>
@@ -554,81 +529,83 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
       </div>
 
       <!-- Map Tabs + Organized Breakdown -->
-      ${
-        loading
-          ? `<div class="py-10 flex flex-col items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-              <span class="h-5 w-5 rounded-full border-2 border-slate-300 dark:border-slate-600 border-t-sky-600 dark:border-t-[#93c5fd] rito-spinner"></span>
-              <span>Cargando desglose por mapa...</span>
-            </div>`
-          : maps.length === 0
-            ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-5 text-center space-y-1.5">
-                <div class="text-sm font-semibold text-slate-800 dark:text-slate-100">${
-                  series.status === 'upcoming' ? 'Serie aún por comenzar' : 'Sin desglose detallado disponible'
-                }</div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">${
-                  series.status === 'upcoming'
-                    ? 'Cuando arranque el Mapa 1 verás aquí el marcador completo y las estadísticas disponibles.'
-                    : 'No se registraron datos detallados por mapa para esta serie.'
-                }</p>
+      <div class="p-4">
+        ${
+          loading
+            ? `<div class="py-10 flex flex-col items-center justify-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                <span class="h-5 w-5 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white rito-spinner"></span>
+                <span>Cargando desglose por mapa...</span>
               </div>`
-            : `
-              <div class="space-y-4">
-                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                  ${maps
-                    .map(
-                      (m, idx) => `
-                      <button
-                        type="button"
-                        data-map-index="${idx}"
-                        class="min-h-[36px] px-3 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-sky-500 ${
-                          idx === safeMapIdx
-                            ? 'border-sky-600/60 dark:border-[#93c5fd]/60 bg-sky-50 dark:bg-[#2a3346] text-sky-800 dark:text-[#93c5fd]'
-                            : 'border-slate-200 dark:border-[#343e52] bg-white dark:bg-[#242c3c] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#2a3346]'
-                        }"
-                      >
-                        Mapa ${m.mapNumber}
-                      </button>
-                    `
-                    )
-                    .join('')}
-                </div>
+            : maps.length === 0
+              ? `<div class="py-6 text-center space-y-1.5">
+                  <div class="text-sm font-semibold text-neutral-950 dark:text-neutral-100">${
+                    series.status === 'upcoming' ? 'Serie aún por comenzar' : 'Sin desglose detallado disponible'
+                  }</div>
+                  <p class="text-xs text-neutral-500 dark:text-neutral-400">${
+                    series.status === 'upcoming'
+                      ? 'Cuando arranque el Mapa 1 verás aquí el marcador completo y las estadísticas disponibles.'
+                      : 'No se registraron datos detallados por mapa para esta serie.'
+                  }</p>
+                </div>`
+              : `
+                <div class="space-y-4">
+                  <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    ${maps
+                      .map(
+                        (m, idx) => `
+                        <button
+                          type="button"
+                          data-map-index="${idx}"
+                          class="min-h-[44px] px-3.5 rounded-xl border text-xs font-semibold whitespace-nowrap shrink-0 transition duration-150 active:scale-[0.98] ${
+                            idx === safeMapIdx
+                              ? 'border-neutral-900 dark:border-white bg-neutral-900 text-white dark:bg-white dark:text-neutral-950'
+                              : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-[#1c1c1c] text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
+                          }"
+                        >
+                          Mapa ${m.mapNumber}
+                        </button>
+                      `
+                      )
+                      .join('')}
+                  </div>
 
-                ${
-                  currentMap
-                    ? `
-                      <div class="space-y-4">
-                        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                          <span class="font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(currentMap.mapName)}</span>
+                  ${
+                    currentMap
+                      ? `
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+                            <span class="font-semibold text-neutral-950 dark:text-neutral-100">${escapeHtml(currentMap.mapName)}</span>
+                            ${
+                              currentMap.durationLabel
+                                ? `<span class="font-mono-tabular">${escapeHtml(currentMap.durationLabel)}</span>`
+                                : ''
+                            }
+                          </div>
+
+                          ${renderMapSummaryStrip(currentMap)}
+
                           ${
-                            currentMap.durationLabel
-                              ? `<span class="font-mono-tabular">${escapeHtml(currentMap.durationLabel)}</span>`
-                              : ''
+                            currentMap.playersA.length === 0 && currentMap.playersB.length === 0
+                              ? `<div class="py-3 text-xs text-neutral-500 dark:text-neutral-400">
+                                  Marcador registrado (${currentMap.scoreA} - ${currentMap.scoreB}). No hay estadísticas individuales por jugador disponibles para este mapa.
+                                </div>`
+                              : `<div class="space-y-4">
+                                  ${renderPlayersTable(currentMap, 'A')}
+                                  ${renderPlayersTable(currentMap, 'B')}
+                                </div>`
                           }
+
+                          ${renderObjectivesSummary(currentMap)}
+
+                          ${renderEventsSection(currentMap)}
                         </div>
-
-                        ${renderMapSummaryStrip(currentMap)}
-
-                        ${
-                          currentMap.playersA.length === 0 && currentMap.playersB.length === 0
-                            ? `<div class="rounded-2xl border border-slate-200/80 dark:border-[#343e52] bg-white dark:bg-[#242c3c] p-4 text-xs text-slate-500 dark:text-slate-400">
-                                Marcador registrado (${currentMap.scoreA} - ${currentMap.scoreB}). No hay estadísticas individuales por jugador disponibles para este mapa.
-                              </div>`
-                            : `<div class="space-y-4">
-                                ${renderPlayersTable(currentMap, 'A')}
-                                ${renderPlayersTable(currentMap, 'B')}
-                              </div>`
-                        }
-
-                        ${renderObjectivesSummary(currentMap)}
-
-                        ${renderEventsSection(currentMap)}
-                      </div>
-                    `
-                    : ''
-                }
-              </div>
-            `
-      }
+                      `
+                      : ''
+                  }
+                </div>
+              `
+        }
+      </div>
     </div>
   `;
 

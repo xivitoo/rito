@@ -1,4 +1,3 @@
-import {getGameBadgeColors} from '../constants';
 import {formatCountdown, formatLocalMatchTime} from '../services/esportsService';
 import type {MapBreakdown, PlayerMatchStats, SeriesSummary} from '../types';
 
@@ -64,7 +63,7 @@ export class CanvasMatchCharts {
     this.onStageInteract = opts.onStageInteract;
 
     this.canvas = document.createElement('canvas');
-    this.canvas.className = 'block w-full h-full touch-pan-y cursor-crosshair';
+    this.canvas.className = 'block w-full h-full touch-pan-y cursor-crosshair mono-filter';
     this.canvas.style.display = 'none';
     this.canvas.setAttribute('aria-label', 'Gráficos analíticos del partido');
     this.container.appendChild(this.canvas);
@@ -205,10 +204,10 @@ export class CanvasMatchCharts {
     const ctx = this.ctx;
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, radius);
-    ctx.fillStyle = this.isDark ? '#242c3c' : '#ffffff';
+    ctx.fillStyle = this.isDark ? '#171717' : '#ffffff';
     ctx.fill();
     ctx.lineWidth = 1;
-    ctx.strokeStyle = this.isDark ? '#343e52' : 'rgba(203, 213, 225, 0.85)';
+    ctx.strokeStyle = this.isDark ? '#262626' : '#e5e5e5';
     ctx.stroke();
   }
 
@@ -221,7 +220,7 @@ export class CanvasMatchCharts {
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    ctx.fillStyle = this.isDark ? '#1e2432' : '#f8fafc';
+    ctx.fillStyle = this.isDark ? '#0f0f0f' : '#f5f5f5';
     ctx.fillRect(0, 0, w, h);
 
     if (!this.series) {
@@ -246,7 +245,7 @@ export class CanvasMatchCharts {
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
       ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(
         `${this.series.teamA.name} vs ${this.series.teamB.name}`,
@@ -255,7 +254,7 @@ export class CanvasMatchCharts {
       );
 
       ctx.font = '600 13px "JetBrains Mono", monospace';
-      ctx.fillStyle = getGameBadgeColors(this.series.game, this.isDark).accent;
+      ctx.fillStyle = this.isDark ? '#ffffff' : '#171717';
       ctx.fillText(
         `${formatCountdown(this.series.startTime)} · ${formatLocalMatchTime(this.series.startTime)}`,
         w / 2,
@@ -263,7 +262,7 @@ export class CanvasMatchCharts {
       );
 
       ctx.font = '400 13px "Plus Jakarta Sans", sans-serif';
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#475569';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       ctx.fillText(
         this.series.status === 'upcoming'
           ? 'Los gráficos en vivo aparecerán cuando comience el Mapa 1.'
@@ -279,22 +278,11 @@ export class CanvasMatchCharts {
     }
 
     const isLol = this.series.game === 'lol';
-    const colorA = this.isDark ? (isLol ? '#93c5fd' : '#fda4af') : isLol ? '#0369a1' : '#be123c';
-    const colorB = this.isDark ? (isLol ? '#fde68a' : '#6ee7b7') : isLol ? '#b45309' : '#0e7490';
-    const fillA = this.isDark
-      ? isLol
-        ? 'rgba(147, 197, 253, 0.22)'
-        : 'rgba(253, 164, 175, 0.22)'
-      : isLol
-        ? 'rgba(3, 105, 161, 0.14)'
-        : 'rgba(190, 18, 60, 0.14)';
-    const fillB = this.isDark
-      ? isLol
-        ? 'rgba(253, 230, 138, 0.20)'
-        : 'rgba(110, 231, 183, 0.20)'
-      : isLol
-        ? 'rgba(180, 83, 9, 0.14)'
-        : 'rgba(14, 116, 144, 0.14)';
+    // Strict monochrome high-contrast pairing: Team A primary black/white, Team B neutral mid-gray
+    const colorA = this.isDark ? '#ffffff' : '#171717';
+    const colorB = this.isDark ? '#8c8c8c' : '#737373';
+    const fillA = this.isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(23, 23, 23, 0.14)';
+    const fillB = this.isDark ? 'rgba(163, 163, 163, 0.12)' : 'rgba(115, 115, 115, 0.12)';
 
     ctx.save();
     ctx.beginPath();
@@ -318,7 +306,7 @@ export class CanvasMatchCharts {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+    ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
     ctx.fillText(
       `${this.series.leagueName} · Mapa ${this.map.mapNumber}: ${this.map.mapName}${durText}`,
       padX + 16,
@@ -334,7 +322,7 @@ export class CanvasMatchCharts {
     const scoreBoxText = `${this.map.scoreA}  –  ${this.map.scoreB}`;
     ctx.font = '700 16px "JetBrains Mono", monospace';
     const teamAWidth = ctx.measureText(`${winMarkA}${this.series.teamA.shortName}   `).width + 8;
-    ctx.fillStyle = this.isDark ? '#f8fafc' : '#0f172a';
+    ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
     ctx.fillText(scoreBoxText, padX + 16 + teamAWidth, cursorY + 50);
     const scoreWidth = ctx.measureText(`${scoreBoxText}   `).width;
     ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
@@ -352,7 +340,7 @@ export class CanvasMatchCharts {
           : `Bajas ${killsA} – ${killsB}`;
       ctx.font = '600 12px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
+      ctx.fillStyle = this.isDark ? '#d4d4d4' : '#525252';
       ctx.fillText(summaryRight, padX + contentW - 16, cursorY + 48);
     }
 
@@ -371,7 +359,7 @@ export class CanvasMatchCharts {
       ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
       ctx.fillText(
         isLol ? 'Diferencial de oro por minuto' : 'Ventaja económica por ronda',
         padX + 16,
@@ -380,7 +368,7 @@ export class CanvasMatchCharts {
 
       ctx.font = '600 11px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       if (contentW >= 520) {
         ctx.fillText(
           `Máx: ${peakLeader} +${Math.abs(peakPt.diff).toLocaleString('es-ES')}`,
@@ -403,7 +391,7 @@ export class CanvasMatchCharts {
 
       ctx.setLineDash([4, 4]);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = this.isDark ? 'rgba(148, 163, 184, 0.28)' : 'rgba(100, 116, 139, 0.25)';
+      ctx.strokeStyle = this.isDark ? 'rgba(163, 163, 163, 0.25)' : 'rgba(115, 115, 115, 0.25)';
       ctx.beginPath();
       ctx.moveTo(plotX, zeroY);
       ctx.lineTo(plotX + plotW, zeroY);
@@ -412,7 +400,7 @@ export class CanvasMatchCharts {
 
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       const maxK = `${(maxAbs / 1000).toFixed(1)}k`;
       ctx.fillText(`+${maxK}`, plotX - 8, plotY + 6);
       ctx.fillText('0', plotX - 8, zeroY);
@@ -456,12 +444,12 @@ export class CanvasMatchCharts {
         else ctx.lineTo(p.x, p.y);
       });
       ctx.lineWidth = 2.4;
-      ctx.strokeStyle = this.isDark ? '#e2e8f0' : '#1e293b';
+      ctx.strokeStyle = this.isDark ? '#fafafa' : '#171717';
       ctx.stroke();
 
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
-      ctx.fillStyle = this.isDark ? '#94a3b8' : '#64748b';
+      ctx.fillStyle = this.isDark ? '#a3a3a3' : '#737373';
       const labelStep = Math.max(1, Math.floor(pts.length / 6));
       pts.forEach((p, idx) => {
         if (idx % labelStep === 0 || idx === pts.length - 1) {
@@ -482,7 +470,7 @@ export class CanvasMatchCharts {
         ctx.fillStyle = ev.teamSide === 'A' ? colorA : colorB;
         ctx.fill();
         ctx.lineWidth = 1.5;
-        ctx.strokeStyle = this.isDark ? '#242c3c' : '#ffffff';
+        ctx.strokeStyle = this.isDark ? '#171717' : '#ffffff';
         ctx.stroke();
       }
 
@@ -492,7 +480,7 @@ export class CanvasMatchCharts {
         ctx.moveTo(hp.x, plotY);
         ctx.lineTo(hp.x, plotY + plotH);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = this.isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(30, 41, 59, 0.35)';
+        ctx.strokeStyle = this.isDark ? 'rgba(250, 250, 250, 0.4)' : 'rgba(23, 23, 23, 0.3)';
         ctx.stroke();
 
         ctx.beginPath();
@@ -509,9 +497,9 @@ export class CanvasMatchCharts {
 
         ctx.beginPath();
         ctx.roundRect(tx, ty, tw, 24, 8);
-        ctx.fillStyle = this.isDark ? '#2a3346' : '#0f172a';
+        ctx.fillStyle = this.isDark ? '#ffffff' : '#171717';
         ctx.fill();
-        ctx.fillStyle = '#f8fafc';
+        ctx.fillStyle = this.isDark ? '#0a0a0a' : '#ffffff';
         ctx.textAlign = 'center';
         ctx.fillText(tipText, tx + tw / 2, ty + 12);
       }
@@ -590,7 +578,7 @@ export class CanvasMatchCharts {
         ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+        ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
         ctx.fillText('Balance del mapa · Equipos y objetivos', padX + 16, cursorY + 22);
 
         ctx.font = '700 11px "JetBrains Mono", monospace';
@@ -612,13 +600,13 @@ export class CanvasMatchCharts {
 
           ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
+          ctx.fillStyle = this.isDark ? '#d4d4d4' : '#525252';
           ctx.fillText(row.label, midX, ry + 10, 108);
 
           const trackAX = midX - 58 - barAreaMaxW;
           ctx.beginPath();
           ctx.roundRect(trackAX, ry + 4, barAreaMaxW, 12, 6);
-          ctx.fillStyle = this.isDark ? 'rgba(52, 62, 82, 0.55)' : 'rgba(226, 232, 240, 0.8)';
+          ctx.fillStyle = this.isDark ? '#262626' : '#e5e5e5';
           ctx.fill();
           if (wA > 0) {
             ctx.beginPath();
@@ -628,13 +616,13 @@ export class CanvasMatchCharts {
           }
           ctx.font = '700 11px "JetBrains Mono", monospace';
           ctx.textAlign = 'right';
-          ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+          ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
           ctx.fillText(row.textA, trackAX - 8, ry + 10);
 
           const trackBX = midX + 58;
           ctx.beginPath();
           ctx.roundRect(trackBX, ry + 4, barAreaMaxW, 12, 6);
-          ctx.fillStyle = this.isDark ? 'rgba(52, 62, 82, 0.55)' : 'rgba(226, 232, 240, 0.8)';
+          ctx.fillStyle = this.isDark ? '#262626' : '#e5e5e5';
           ctx.fill();
           if (wB > 0) {
             ctx.beginPath();
@@ -643,7 +631,7 @@ export class CanvasMatchCharts {
             ctx.fill();
           }
           ctx.textAlign = 'left';
-          ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+          ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
           ctx.fillText(row.textB, trackBX + barAreaMaxW + 8, ry + 10);
         });
 
@@ -707,7 +695,7 @@ export class CanvasMatchCharts {
       ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+      ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
       ctx.fillText(panelTitle, padX + 16, cursorY + 24);
 
       const drawPlayerColumn = (
@@ -733,32 +721,32 @@ export class CanvasMatchCharts {
           if (isHovered) {
             ctx.beginPath();
             ctx.roundRect(colX - 6, ry, colW + 12, rowH - 4, 10);
-            ctx.fillStyle = this.isDark ? 'rgba(52, 62, 82, 0.45)' : 'rgba(241, 245, 249, 0.9)';
+            ctx.fillStyle = this.isDark ? '#1c1c1c' : '#fafafa';
             ctx.fill();
           }
 
           const champText = p.championOrAgent ? ` · ${p.championOrAgent}` : '';
           ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
           ctx.textAlign = 'left';
-          ctx.fillStyle = this.isDark ? '#f1f5f9' : '#0f172a';
+          ctx.fillStyle = this.isDark ? '#fafafa' : '#0a0a0a';
           ctx.fillText(`${p.name}${champText}`, colX, ry + 11, colW - 145);
 
           ctx.font = '600 11px "JetBrains Mono", monospace';
           ctx.textAlign = 'right';
-          ctx.fillStyle = this.isDark ? '#cbd5e1' : '#334155';
+          ctx.fillStyle = this.isDark ? '#d4d4d4' : '#525252';
           ctx.fillText(formatRightLabel(p), colX + colW, ry + 11);
 
           const barY = ry + 24;
           const barH = 9;
           ctx.beginPath();
           ctx.roundRect(colX, barY, colW, barH, 4.5);
-          ctx.fillStyle = this.isDark ? 'rgba(30, 36, 50, 0.95)' : 'rgba(226, 232, 240, 0.85)';
+          ctx.fillStyle = this.isDark ? '#262626' : '#e5e5e5';
           ctx.fill();
 
           ctx.beginPath();
           ctx.roundRect(colX, barY, Math.max(10, ratio * colW), barH, 4.5);
           ctx.fillStyle = barColor;
-          ctx.globalAlpha = isHovered ? 1 : 0.82;
+          ctx.globalAlpha = isHovered ? 1 : 0.88;
           ctx.fill();
           ctx.globalAlpha = 1;
 
@@ -784,7 +772,7 @@ export class CanvasMatchCharts {
         ctx.moveTo(leftX + colW + innerGap / 2, colTop);
         ctx.lineTo(leftX + colW + innerGap / 2, cursorY + panelH - 16);
         ctx.lineWidth = 1;
-        ctx.strokeStyle = this.isDark ? 'rgba(52, 62, 82, 0.8)' : 'rgba(226, 232, 240, 0.9)';
+        ctx.strokeStyle = this.isDark ? '#262626' : '#e5e5e5';
         ctx.stroke();
 
         drawPlayerColumn(this.series.teamA.name, this.series.teamA.shortName, playersA, leftX, colTop, colW, colorA);
@@ -829,13 +817,13 @@ export class CanvasMatchCharts {
 
       ctx.beginPath();
       ctx.roundRect(tx, ty, tw, 28, 8);
-      ctx.fillStyle = this.isDark ? '#2a3346' : '#0f172a';
+      ctx.fillStyle = this.isDark ? '#ffffff' : '#171717';
       ctx.fill();
-      ctx.strokeStyle = this.isDark ? '#475569' : '#334155';
+      ctx.strokeStyle = this.isDark ? '#262626' : '#0a0a0a';
       ctx.lineWidth = 1;
       ctx.stroke();
 
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = this.isDark ? '#0a0a0a' : '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(label, tx + tw / 2, ty + 14);

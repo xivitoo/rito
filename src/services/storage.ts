@@ -60,7 +60,7 @@ export function setThemePreference(theme: ThemeMode): void {
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#1e2432' : '#f8fafc');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0f0f0f' : '#f5f5f5');
   }
 }
 

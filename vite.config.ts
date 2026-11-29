@@ -19,8 +19,8 @@ function dynamicPwaManifestPlugin(basePath: string): Plugin {
         short_name: 'rito',
         description:
           'Calendario, cuadro de playoffs, sedes internacionales, resultados en vivo y estadísticas detalladas de League of Legends y VALORANT.',
-        theme_color: '#1e2432',
-        background_color: '#1e2432',
+        theme_color: '#0f0f0f',
+        background_color: '#0f0f0f',
         display: 'standalone',
         orientation: 'any',
         start_url: basePath,
