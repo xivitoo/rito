@@ -64,7 +64,7 @@ export class PWAInstallManager {
     // Keep accessible on desktop/browsers where beforeinstallprompt may fire later,
     // or show concise install instructions if clicked before prompt
     this.button.classList.remove('hidden');
-    this.button.title = 'Instalar rito como app';
+    this.button.title = 'Instalar Rito by XivIoT';
   }
 
   private async handleInstallClick(): Promise<void> {
@@ -90,27 +90,27 @@ export class PWAInstallManager {
       'fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-50/98 dark:bg-[#0f0f0f]/98 backdrop-blur-md';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Instalar aplicación rito');
+    overlay.setAttribute('aria-label', 'Instalar aplicación Rito by XivIoT');
 
     const guideHtml = this.isIOS
       ? `
         <ol class="mt-3 space-y-2 text-sm text-neutral-600 dark:text-neutral-300 list-decimal pl-5">
           <li>Pulsa el botón <strong>Compartir</strong> en la barra inferior o superior de Safari.</li>
           <li>Desliza hacia abajo y elige <strong>Añadir a pantalla de inicio</strong>.</li>
-          <li>Confirma pulsando <strong>Añadir</strong> para abrir rito a pantalla completa.</li>
+          <li>Confirma pulsando <strong>Añadir</strong> para abrir Rito by XivIoT a pantalla completa.</li>
         </ol>
       `
       : `
         <ol class="mt-3 space-y-2 text-sm text-neutral-600 dark:text-neutral-300 list-decimal pl-5">
           <li>Abre el menú del navegador o busca el icono de instalación en la barra de direcciones.</li>
-          <li>Selecciona <strong>Instalar rito</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
+          <li>Selecciona <strong>Instalar Rito by XivIoT</strong> o <strong>Añadir a pantalla de inicio</strong>.</li>
           <li>Podrás consultar calendarios, cuadros y tus equipos seguidos incluso sin conexión.</li>
         </ol>
       `;
 
     overlay.innerHTML = `
       <div class="w-full max-w-sm rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 p-5 text-neutral-950 dark:text-neutral-100 shadow-2xl">
-        <h3 class="text-base font-semibold">Instalar rito</h3>
+        <h3 class="text-base font-semibold">Instalar Rito by XivIoT</h3>
         <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
           ${this.isIOS ? 'Guía rápida para Safari en iPhone o iPad' : 'Acceso directo tipo aplicación nativa'}
         </p>

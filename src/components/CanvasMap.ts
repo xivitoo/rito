@@ -94,7 +94,7 @@ export class CanvasMap {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing mono-filter';
     this.canvas.style.display = 'none';
-    this.canvas.setAttribute('aria-label', 'Mapa mundial interactivo de sedes esports');
+    this.canvas.setAttribute('aria-label', 'Mapa mundial interactivo de sedes esports — Rito by XivIoT');
     this.container.appendChild(this.canvas);
 
     const ctx = this.canvas.getContext('2d');

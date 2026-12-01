@@ -40,7 +40,9 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute(
     'aria-label',
-    opts.isInitialOnboarding ? 'Elige tu juego' : 'Selector de torneos'
+    opts.isInitialOnboarding
+      ? 'Elige tu juego — Rito by XivIoT'
+      : 'Selector de torneos — Rito by XivIoT'
   );
 
   const gameTitleLabel = opts.currentGame === 'lol' ? 'League of Legends' : 'VALORANT';
@@ -52,7 +54,7 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
   panel.innerHTML = `
     <header class="flex items-center justify-between px-4 sm:px-6 pt-safe pb-3 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
       <div class="flex items-center">
-        <img src="${LOGO_PATH}" alt="rito" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+        <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
       </div>
       ${
         opts.isInitialOnboarding

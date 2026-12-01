@@ -15,10 +15,10 @@ function dynamicPwaManifestPlugin(basePath: string): Plugin {
     JSON.stringify(
       {
         id: basePath,
-        name: 'rito — LoL & VALORANT Esports',
-        short_name: 'rito',
+        name: 'Rito by XivIoT — LoL & VALORANT Esports',
+        short_name: 'Rito by XivIoT',
         description:
-          'Calendario, cuadro de playoffs, sedes internacionales, resultados en vivo y estadísticas detalladas de League of Legends y VALORANT.',
+          'Calendario en hora local, cuadro de playoffs, sedes internacionales, resultados en vivo y estadísticas detalladas de League of Legends y VALORANT en Rito by XivIoT.',
         theme_color: '#0f0f0f',
         background_color: '#0f0f0f',
         display: 'standalone',

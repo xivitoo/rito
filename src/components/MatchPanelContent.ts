@@ -110,7 +110,7 @@ export function renderMatchPanelContent(opts: MatchPanelOptions): void {
   })();
 
   const whatsappText = encodeURIComponent(
-    `${series.leagueName}: ${series.teamA.name} ${series.scoreA} - ${series.scoreB} ${series.teamB.name} (${series.format}). Mira el desglose completo en rito: ${deepLinkUrl}`
+    `${series.leagueName}: ${series.teamA.name} ${series.scoreA} - ${series.scoreB} ${series.teamB.name} (${series.format}). Mira el desglose completo en Rito by XivIoT: ${deepLinkUrl}`
   );
 
   const teamScoreBlock =

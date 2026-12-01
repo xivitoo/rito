@@ -74,7 +74,9 @@ interface AppState {
   pickerOpen: boolean;
 }
 
-const DEFAULT_TITLE = 'rito — Calendario, Playoffs y Sedes de LoL y VALORANT';
+const DEFAULT_TITLE = 'Rito by XivIoT — Calendario y Playoffs LoL y VALORANT';
+const DEFAULT_DESCRIPTION =
+  'Consulta horarios locales, cuadros de playoffs, sedes internacionales y estadísticas en vivo de LoL y VALORANT en Rito by XivIoT.';
 
 function escapeHtml(str: string): string {
   return str
@@ -236,7 +238,7 @@ class RitoApp {
       <div class="fixed inset-0 flex flex-col items-center justify-center bg-neutral-100 dark:bg-[#0f0f0f] gap-5">
         <img
           src="${LOGO_PATH}"
-          alt="rito"
+          alt="Rito by XivIoT"
           class="h-20 w-20 rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 shadow-lg mono-filter"
         />
         <span class="h-6 w-6 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white rito-spinner" aria-label="Cargando"></span>
@@ -253,8 +255,8 @@ class RitoApp {
         <aside class="hidden lg:flex lg:w-[410px] lg:shrink-0 lg:h-full flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 z-20">
           <!-- Clean solo-logo header -->
           <header class="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center shrink-0">
-            <button type="button" data-action="home-logo" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl active:scale-[0.98] transition duration-150" aria-label="rito inicio">
-              <img src="${LOGO_PATH}" alt="rito" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+            <button type="button" data-action="home-logo" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl active:scale-[0.98] transition duration-150" aria-label="Rito by XivIoT inicio">
+              <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
             </button>
           </header>
 
@@ -273,6 +275,7 @@ class RitoApp {
 
         <!-- MAIN INTERACTIVE STAGE (Full remaining space on desktop, full viewport on mobile) -->
         <main class="relative flex-1 h-full w-full overflow-hidden bg-neutral-100 dark:bg-[#0f0f0f]">
+          <h1 id="seo-h1" class="sr-only">${escapeHtml(DEFAULT_TITLE)}</h1>
           <div id="canvas-stage" class="absolute inset-0"></div>
 
           <!-- FLOATING TOP BAR OVER MAIN STAGE (max-w-4xl centered) -->
@@ -749,7 +752,7 @@ class RitoApp {
       (series.status === 'finished' && series.scoreA === 0 && series.scoreB === 0)
         ? 'vs'
         : `${series.scoreA}-${series.scoreB}`;
-    document.title = `${series.teamA.shortName} ${titleScore} ${series.teamB.shortName} · ${series.leagueName} — rito`;
+    document.title = `${series.teamA.shortName} ${titleScore} ${series.teamB.shortName} · ${series.leagueName} — Rito by XivIoT`;
 
     if (series.tournamentId) {
       this.state.activeTournamentId = series.tournamentId;
@@ -809,6 +812,7 @@ class RitoApp {
   }
 
   private syncAll(): void {
+    this.updateSeoMetadata();
     this.renderTopControls();
     this.renderMobileSheetHeader();
     this.renderBottomTabs();
@@ -817,6 +821,63 @@ class RitoApp {
     this.syncPanels();
     this.syncCanvasData();
     this.syncStageVisibility();
+  }
+
+  private updateSeoMetadata(): void {
+    let title = DEFAULT_TITLE;
+    let description = DEFAULT_DESCRIPTION;
+
+    if (this.state.selectedSeries) {
+      const s = this.state.selectedSeries;
+      const titleScore =
+        s.status === 'upcoming' ||
+        (s.status === 'finished' && s.scoreA === 0 && s.scoreB === 0)
+          ? 'vs'
+          : `${s.scoreA}-${s.scoreB}`;
+      title = `${s.teamA.shortName} ${titleScore} ${s.teamB.shortName} · ${s.leagueName} — Rito by XivIoT`;
+      description = `${s.teamA.name} vs ${s.teamB.name} (${s.format}) en ${s.leagueName}. Horario local, marcador, cuadro y estadísticas por mapa en Rito by XivIoT.`;
+    } else if (this.state.tournamentFilter && this.state.schedule) {
+      const tr = this.state.schedule.tournaments.find(
+        (t) => t.tournamentId === this.state.tournamentFilter && t.game === this.state.gameFilter
+      );
+      if (tr) {
+        const gameName = this.state.gameFilter === 'lol' ? 'League of Legends' : 'VALORANT';
+        title = `${tr.tournamentName} (${gameName}) — Rito by XivIoT`;
+        description = `Calendario en hora local, cuadro de playoffs y resultados de ${tr.tournamentName} (${gameName}) en Rito by XivIoT.`;
+      }
+    } else {
+      const gameLabel = this.state.gameFilter === 'lol' ? 'League of Legends' : 'VALORANT';
+      title = `Rito by XivIoT — Calendario y Playoffs de ${gameLabel}`;
+      description = `Consulta horarios locales, cuadros de playoffs, sedes internacionales y resultados en vivo de ${gameLabel} en Rito by XivIoT.`;
+    }
+
+    document.title = title;
+    const h1El = this.root.querySelector('#seo-h1');
+    if (h1El) h1El.textContent = title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+
+    if (window.location.protocol.startsWith('http')) {
+      const baseOrigin = window.location.origin + window.location.pathname;
+      const canonicalUrl = this.state.selectedSeries
+        ? `${baseOrigin}?partido=${encodeURIComponent(this.state.selectedSeries.id)}`
+        : baseOrigin;
+      const canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (canonicalLink) canonicalLink.setAttribute('href', canonicalUrl);
+      setMeta('meta[property="og:url"]', canonicalUrl);
+      const ogImageUrl = new URL(`${import.meta.env.BASE_URL || '/'}og-cover.png`, window.location.origin).toString();
+      setMeta('meta[property="og:image"]', ogImageUrl);
+      setMeta('meta[name="twitter:image"]', ogImageUrl);
+    }
   }
 
   private renderMobileSheetHeader(): void {

@@ -65,7 +65,7 @@ export class CanvasMatchCharts {
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'block w-full h-full touch-pan-y cursor-crosshair mono-filter';
     this.canvas.style.display = 'none';
-    this.canvas.setAttribute('aria-label', 'Gráficos analíticos del partido');
+    this.canvas.setAttribute('aria-label', 'Gráficos analíticos del partido — Rito by XivIoT');
     this.container.appendChild(this.canvas);
 
     const ctx = this.canvas.getContext('2d');

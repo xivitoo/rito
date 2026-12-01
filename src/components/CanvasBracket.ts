@@ -79,7 +79,7 @@ export class CanvasBracket {
 
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'block w-full h-full touch-none cursor-grab active:cursor-grabbing mono-filter';
-    this.canvas.setAttribute('aria-label', 'Cuadro interactivo de playoffs');
+    this.canvas.setAttribute('aria-label', 'Cuadro interactivo de playoffs — Rito by XivIoT');
     this.container.appendChild(this.canvas);
 
     const ctx = this.canvas.getContext('2d');
