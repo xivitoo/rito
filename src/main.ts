@@ -2,6 +2,7 @@ import './index.css';
 import {CanvasBracket} from './components/CanvasBracket';
 import {CanvasMap} from './components/CanvasMap';
 import {CanvasMatchCharts} from './components/CanvasMatchCharts';
+import {KofiToastManager, renderKofiFooterMarkup} from './components/KofiSupport';
 import {renderLeaguePickerModal} from './components/LeaguePickerModal';
 import {renderMatchPanelContent} from './components/MatchPanelContent';
 import {PWAInstallManager, registerServiceWorker} from './components/PWAInstallManager';
@@ -104,6 +105,7 @@ class RitoApp {
   private mapCanvas: CanvasMap | null = null;
   private chartsCanvas: CanvasMatchCharts | null = null;
   private pwaManager: PWAInstallManager | null = null;
+  private kofiToast: KofiToastManager | null = null;
 
   private listScrollDesktop: HTMLElement | null = null;
   private listScrollMobile: HTMLElement | null = null;
@@ -271,6 +273,9 @@ class RitoApp {
 
           <!-- Fixed Bottom 3-Tab Switcher inside Sidebar -->
           <nav id="desktop-bottom-tabs" class="border-t border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 grid grid-cols-3 p-1.5 gap-1 shrink-0" aria-label="Navegación principal"></nav>
+
+          <!-- Permanent Sidebar Footer with Ko-fi Donation -->
+          ${renderKofiFooterMarkup()}
         </aside>
 
         <!-- MAIN INTERACTIVE STAGE (Full remaining space on desktop, full viewport on mobile) -->
@@ -469,6 +474,12 @@ class RitoApp {
 
     const installBtn = this.root.querySelector<HTMLButtonElement>('#btn-pwa-install')!;
     this.pwaManager = new PWAInstallManager(installBtn);
+
+    const mainStageEl = this.root.querySelector<HTMLElement>('main');
+    if (mainStageEl) {
+      this.kofiToast?.destroy();
+      this.kofiToast = new KofiToastManager(mainStageEl);
+    }
 
     this.bindShellEvents();
     this.setupMobileSheetGestures();
@@ -1335,6 +1346,7 @@ class RitoApp {
             this.renderLivePinnedBar();
           },
         });
+        this.appendMobileFooter(panel);
         continue;
       }
 
@@ -1345,6 +1357,15 @@ class RitoApp {
       } else {
         this.renderFollowingTab(panel);
       }
+    }
+  }
+
+  private appendMobileFooter(container: HTMLElement): void {
+    if (container !== this.listScrollMobile) return;
+    const holder = document.createElement('div');
+    holder.innerHTML = renderKofiFooterMarkup('lg:hidden mt-2');
+    if (holder.firstElementChild) {
+      container.appendChild(holder.firstElementChild);
     }
   }
 
@@ -1447,6 +1468,7 @@ class RitoApp {
     });
 
     this.wireSeriesCards(container, filtered);
+    this.appendMobileFooter(container);
   }
 
   private renderGroupedSeriesHtml(list: SeriesSummary[], isDark: boolean): string {
@@ -1662,6 +1684,7 @@ class RitoApp {
     `;
 
     this.wireSeriesCards(container, [...featured, ...mvps]);
+    this.appendMobileFooter(container);
   }
 
   private renderFollowingTab(container: HTMLElement): void {
@@ -1817,6 +1840,7 @@ class RitoApp {
     });
 
     this.wireSeriesCards(container, allSeries);
+    this.appendMobileFooter(container);
   }
 
   private wireSeriesCards(container: HTMLElement, pool: SeriesSummary[]): void {
