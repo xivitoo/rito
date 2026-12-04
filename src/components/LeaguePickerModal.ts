@@ -1,4 +1,4 @@
-import {LOGO_PATH, QUICK_PICK_FILTERS} from '../constants';
+import {LOGO_PATH, QUICK_PICK_FILTERS, renderBackToSuiteLink} from '../constants';
 import type {GameFilter, LeagueInfo, SeriesSummary, TournamentBracket} from '../types';
 
 export interface LeaguePickerOptions {
@@ -52,17 +52,21 @@ export function renderLeaguePickerModal(opts: LeaguePickerOptions): () => void {
     'w-full max-w-4xl mx-auto h-full flex flex-col overflow-hidden';
 
   panel.innerHTML = `
-    <header class="flex items-center justify-between px-4 sm:px-6 pt-safe pb-3 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
-      <div class="flex items-center">
-        <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+    <header class="flex items-center justify-between gap-3 px-4 sm:px-6 pt-safe pb-3 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+      <div class="min-w-0 flex items-center gap-2.5">
+        <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 shrink-0 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+        <span class="min-w-0 truncate text-sm font-semibold text-neutral-950 dark:text-neutral-100">Rito by XivIoT</span>
       </div>
-      ${
-        opts.isInitialOnboarding
-          ? ''
-          : `<button type="button" data-action="close" aria-label="Cerrar selector" class="h-11 w-11 inline-flex items-center justify-center rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-            </button>`
-      }
+      <div class="flex items-center gap-2 shrink-0">
+        ${renderBackToSuiteLink(false)}
+        ${
+          opts.isInitialOnboarding
+            ? ''
+            : `<button type="button" data-action="close" aria-label="Cerrar selector" class="h-11 w-11 inline-flex items-center justify-center rounded-xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15 text-neutral-950 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-[#1c1c1c] active:scale-[0.98] transition duration-150 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>`
+        }
+      </div>
     </header>
     <div class="flex-1 min-h-0 p-4 sm:p-6 flex flex-col gap-4 overflow-y-auto native-scroll">
       <div>

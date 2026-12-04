@@ -3,6 +3,14 @@ import type {GameFilter, GameTitle} from './types';
 export const BASE_URL = import.meta.env.BASE_URL || '/';
 export const LOGO_PATH = `${BASE_URL}assets/aistudio/Gemini_Generated_Image_p45fqfp45fqfp45f_54ff0a91.jpg`;
 export const CACHE_TTL_MS = 60 * 1000; // 1 minuto (límite de frecuencia mínima)
+export const SUITE_URL = 'https://xivitoo.github.io/';
+
+export function renderBackToSuiteLink(compact = false): string {
+  const sizeClass = compact
+    ? 'min-h-[36px] px-2.5 text-[11px] gap-1.5'
+    : 'min-h-[44px] px-3.5 text-xs gap-2';
+  return `<a href="${SUITE_URL}" aria-label="Volver a la Suite" class="${sizeClass} rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 font-semibold inline-flex items-center whitespace-nowrap shrink-0 active:scale-[0.98] transition duration-150"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span>Volver a la Suite</span></a>`;
+}
 
 export const QUICK_PICK_FILTERS: Array<{
   id: string;

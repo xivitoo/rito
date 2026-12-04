@@ -12,6 +12,7 @@ import {
   getMonogramPalette,
   getUserTimezone,
   LOGO_PATH,
+  renderBackToSuiteLink,
 } from './constants';
 import {
   type DataFreshnessStatus,
@@ -237,13 +238,22 @@ class RitoApp {
 
   private renderSplash(): void {
     this.root.innerHTML = `
-      <div class="fixed inset-0 flex flex-col items-center justify-center bg-neutral-100 dark:bg-[#0f0f0f] gap-5">
-        <img
-          src="${LOGO_PATH}"
-          alt="Rito by XivIoT"
-          class="h-20 w-20 rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 shadow-lg mono-filter"
-        />
-        <span class="h-6 w-6 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white rito-spinner" aria-label="Cargando"></span>
+      <div class="fixed inset-0 flex flex-col bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
+        <header class="w-full max-w-4xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 pt-safe pb-3 shrink-0">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 shrink-0 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+            <span class="min-w-0 truncate text-sm font-semibold">Rito by XivIoT</span>
+          </div>
+          ${renderBackToSuiteLink(false)}
+        </header>
+        <div class="flex-1 flex flex-col items-center justify-center gap-5 pb-12">
+          <img
+            src="${LOGO_PATH}"
+            alt="Rito by XivIoT"
+            class="h-20 w-20 rounded-2xl object-cover border border-neutral-200 dark:border-neutral-800 shadow-lg mono-filter"
+          />
+          <span class="h-6 w-6 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-neutral-900 dark:border-t-white rito-spinner" aria-label="Cargando"></span>
+        </div>
       </div>
     `;
   }
@@ -255,11 +265,13 @@ class RitoApp {
       <div class="relative h-[100dvh] w-full overflow-hidden lg:flex bg-neutral-100 dark:bg-[#0f0f0f] text-neutral-950 dark:text-neutral-100">
         <!-- DESKTOP FIXED LEFT SIDEBAR (lg:+) -->
         <aside class="hidden lg:flex lg:w-[410px] lg:shrink-0 lg:h-full flex-col border-r border-neutral-200 dark:border-neutral-800 bg-white/95 dark:bg-[#171717]/95 z-20">
-          <!-- Clean solo-logo header -->
-          <header class="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center shrink-0">
-            <button type="button" data-action="home-logo" class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl active:scale-[0.98] transition duration-150" aria-label="Rito by XivIoT inicio">
-              <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+          <!-- Clean desktop header: brand left + Volver a la Suite right -->
+          <header class="px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+            <button type="button" data-action="home-logo" class="min-w-0 min-h-[44px] inline-flex items-center gap-2.5 rounded-xl active:scale-[0.98] transition duration-150 text-left" aria-label="Rito by XivIoT inicio">
+              <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-11 w-11 shrink-0 rounded-xl object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+              <span class="min-w-0 truncate text-sm font-semibold text-neutral-950 dark:text-neutral-100">Rito by XivIoT</span>
             </button>
+            ${renderBackToSuiteLink(false)}
           </header>
 
           <!-- Offline / Retry Banner slot -->
@@ -285,7 +297,16 @@ class RitoApp {
 
           <!-- FLOATING TOP BAR OVER MAIN STAGE (max-w-4xl centered) -->
           <div id="stage-top-bar" class="pointer-events-none absolute top-0 inset-x-0 z-20 pt-safe px-3 sm:px-4">
-            <div class="max-w-4xl mx-auto space-y-2">
+            <div class="max-w-4xl mx-auto space-y-1.5 lg:space-y-2">
+              <!-- MOBILE TOP HEADER ROW (< lg): compact brand + Volver a la Suite -->
+              <header class="lg:hidden pointer-events-auto flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-2xl bg-white/92 dark:bg-[#171717]/92 backdrop-blur-md shadow-md ring-1 ring-black/10 dark:ring-white/15">
+                <button type="button" data-action="home-logo" class="min-w-0 inline-flex items-center gap-2 rounded-xl active:scale-[0.98] transition duration-150 text-left" aria-label="Rito by XivIoT inicio">
+                  <img src="${LOGO_PATH}" alt="Rito by XivIoT" class="h-8 w-8 shrink-0 rounded-lg object-cover border border-neutral-200 dark:border-neutral-800 mono-filter" />
+                  <span class="min-w-0 truncate text-xs font-semibold text-neutral-950 dark:text-neutral-100">Rito by XivIoT</span>
+                </button>
+                ${renderBackToSuiteLink(true)}
+              </header>
+
               <!-- ROW 1: Compact primary selector left + square quick-action buttons right -->
               <div class="flex items-center justify-between gap-2">
                 <div class="pointer-events-auto flex items-center gap-2 min-w-0">
@@ -488,16 +509,18 @@ class RitoApp {
   }
 
   private bindShellEvents(): void {
-    this.root.querySelector('[data-action="home-logo"]')?.addEventListener('click', () => {
-      this.state.selectedSeries = null;
-      this.state.selectedDetail = null;
-      this.state.venueFilter = null;
-      this.state.activeTab = 'schedule';
-      if (this.state.stageMode === 'analytics') {
-        this.state.stageMode = this.state.previousStageMode;
-      }
-      document.title = DEFAULT_TITLE;
-      this.syncAll();
+    this.root.querySelectorAll('[data-action="home-logo"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.state.selectedSeries = null;
+        this.state.selectedDetail = null;
+        this.state.venueFilter = null;
+        this.state.activeTab = 'schedule';
+        if (this.state.stageMode === 'analytics') {
+          this.state.stageMode = this.state.previousStageMode;
+        }
+        document.title = DEFAULT_TITLE;
+        this.syncAll();
+      });
     });
 
     this.root.querySelector('#btn-league-picker')?.addEventListener('click', () => {
@@ -630,7 +653,7 @@ class RitoApp {
     if (!sheet || !topBar || window.innerWidth >= 1024) return;
     const rect = topBar.getBoundingClientRect();
     const navH = bottomNav?.getBoundingClientRect().height || 64;
-    const minTop = Math.max(120, Math.min(Math.round(rect.bottom + 8), Math.round(window.innerHeight * 0.36)));
+    const minTop = Math.max(120, Math.min(Math.round(rect.bottom + 8), Math.round(window.innerHeight * 0.45)));
     sheet.style.top = `${minTop}px`;
     sheet.style.bottom = `${Math.round(navH)}px`;
   }
